@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
 
+import { paymentPayloadSchema, paymentRequiredSchema } from '../../src/middleware/validate.js';
 import { x402PaymentRequired } from '../../src/middleware/x402-resource-server.js';
 
 const paymentRequirements = {
@@ -68,10 +69,59 @@ describe('x402PaymentRequired', () => {
       expect(JSON.parse(init?.body as string)).toEqual({
         paymentPayload,
         paymentRequirements: {
+          x402Version: 1,
           ...paymentRequirements,
           maxAmountRequired: '20000',
         },
       });
     }
+  });
+
+  it('sends the facilitator a body its /verify and /settle schemas accept', async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ valid: false, isValid: false, invalidReason: 'stop here' })),
+    );
+
+    const app = new Hono();
+    app.use('/paid', x402PaymentRequired({
+      facilitatorUrl: 'https://facilitator.example',
+      paymentRequirements,
+      fetchFn,
+    }));
+    app.get('/paid', (c) => c.json({ ok: true }));
+
+    await app.request('/paid', {
+      headers: { 'x-402-payment': JSON.stringify(paymentPayload) },
+    });
+
+    const body = JSON.parse(fetchFn.mock.calls[0]?.[1]?.body as string);
+    expect(paymentPayloadSchema.safeParse(body.paymentPayload).success).toBe(true);
+    expect(paymentRequiredSchema.safeParse(body.paymentRequirements).error?.issues).toBeUndefined();
+  });
+
+  it('answers an unpaid request with 402 and requirements a client can parse', async () => {
+    const fetchFn = vi.fn<typeof fetch>();
+
+    const app = new Hono();
+    app.use('/paid', x402PaymentRequired({
+      facilitatorUrl: 'https://facilitator.example',
+      paymentRequirements,
+      fetchFn,
+    }));
+    app.get('/paid', (c) => c.json({ ok: true }));
+
+    const response = await app.request('/paid');
+
+    expect(response.status).toBe(402);
+    expect(await response.json()).toEqual({
+      error: 'Payment Required',
+      paymentRequirements: {
+        x402Version: 1,
+        ...paymentRequirements,
+        maxAmountRequired: '20000',
+      },
+      facilitatorUrl: 'https://facilitator.example',
+    });
+    expect(fetchFn).not.toHaveBeenCalled();
   });
 });

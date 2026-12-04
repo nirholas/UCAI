@@ -4,7 +4,7 @@ import type { PaymentRequirements, VerifyResponse, SettleResponse } from '../typ
 import { logger } from '../utils/logger.js';
 
 interface ResourceServerOptions {
-  /** URL of the facilitator's /verify endpoint */
+  /** Base URL of the facilitator, without a trailing slash (/verify and /settle are appended) */
   facilitatorUrl: string;
   /** Payment requirements to enforce */
   paymentRequirements: PaymentRequirements;
@@ -21,7 +21,11 @@ interface ResourceServerOptions {
  */
 export function x402PaymentRequired(options: ResourceServerOptions): MiddlewareHandler {
   const { facilitatorUrl, paymentRequirements, fetchFn = fetch } = options;
+  // Wire form of the requirements: the shape the facilitator's /verify and
+  // /settle routes validate, with the bigint amount as a decimal string so it
+  // survives JSON encoding.
   const serializedRequirements = {
+    x402Version: 1,
     ...paymentRequirements,
     maxAmountRequired: paymentRequirements.maxAmountRequired.toString(),
   };
@@ -33,7 +37,7 @@ export function x402PaymentRequired(options: ResourceServerOptions): MiddlewareH
       return c.json(
         {
           error: 'Payment Required',
-          paymentRequirements,
+          paymentRequirements: serializedRequirements,
           facilitatorUrl,
         },
         402,
