@@ -49,38 +49,58 @@ function getClient(chainId: SupportedChainId) {
 }
 
 /**
- * Full payment verifier that validates against requirements.
- * Used by tests and the Facilitator.
+ * Check that a payment is the one the resource server asked for.
+ *
+ * A valid signature only proves the payer authorized some transfer. This
+ * binds that transfer to the requirements: same chain, same asset, paid to
+ * payTo, for at least maxAmountRequired, before the requirements expire.
+ * Returns the first mismatch, or null when the payment satisfies them.
+ */
+export function checkPaymentRequirements(
+  payment: X402Payment,
+  requirements: PaymentRequirements,
+): VerifyResult | null {
+  const { chainId, token, authorization } = payment;
+
+  if (chainId !== requirements.chainId) {
+    return { valid: false, reason: 'Chain ID mismatch' };
+  }
+
+  if (token.toLowerCase() !== requirements.asset.toLowerCase()) {
+    return { valid: false, reason: 'Asset mismatch' };
+  }
+
+  if (authorization.to.toLowerCase() !== requirements.payTo.toLowerCase()) {
+    return { valid: false, reason: 'Recipient mismatch' };
+  }
+
+  if (authorization.value < requirements.maxAmountRequired) {
+    return { valid: false, reason: 'Insufficient payment amount' };
+  }
+
+  if (requirements.expiry != null && requirements.expiry <= Math.floor(Date.now() / 1000)) {
+    return { valid: false, reason: 'Payment requirement expired' };
+  }
+
+  return null;
+}
+
+/**
+ * Payment verifier that validates a payment against its requirements
+ * without touching the chain.
  */
 export class PaymentVerifier {
   /**
    * Verify a payment against its requirements.
    *
-   * Checks: chain match, asset match, recipient match, amount, timing,
-   * requirements expiry, EIP-712 signature, and on-chain balance.
+   * Checks: chain match, asset match, recipient match, amount,
+   * requirements expiry, timing, and EIP-712 signature.
    */
   async verify(payment: X402Payment, requirements: PaymentRequirements): Promise<VerifyResult> {
     const { chainId, token, authorization, signature } = payment;
 
-    // Chain ID match
-    if (chainId !== requirements.chainId) {
-      return { valid: false, reason: 'Chain ID mismatch' };
-    }
-
-    // Asset match (case-insensitive)
-    if (token.toLowerCase() !== requirements.asset.toLowerCase()) {
-      return { valid: false, reason: 'Asset mismatch' };
-    }
-
-    // Recipient match
-    if (authorization.to.toLowerCase() !== requirements.payTo.toLowerCase()) {
-      return { valid: false, reason: 'Recipient mismatch' };
-    }
-
-    // Amount sufficient
-    if (authorization.value < requirements.maxAmountRequired) {
-      return { valid: false, reason: 'Insufficient payment amount' };
-    }
+    const mismatch = checkPaymentRequirements(payment, requirements);
+    if (mismatch) return mismatch;
 
     // Timing constraints
     const now = BigInt(Math.floor(Date.now() / 1000));
@@ -89,14 +109,6 @@ export class PaymentVerifier {
     }
     if (authorization.validBefore <= now) {
       return { valid: false, reason: 'Authorization expired' };
-    }
-
-    // Requirements expiry
-    if (requirements.expiry != null) {
-      const nowSec = Math.floor(Date.now() / 1000);
-      if (requirements.expiry <= nowSec) {
-        return { valid: false, reason: 'Payment requirement expired' };
-      }
     }
 
     // Value must be positive
@@ -150,11 +162,18 @@ export class PaymentVerifier {
 }
 
 /**
- * Standalone verify function (legacy API).
- * Verifies signature + timing + on-chain balance but NOT against requirements.
+ * Verify a payment end to end: requirements, timing, EIP-712 signature and
+ * the payer's on-chain balance. This is what the Facilitator runs before it
+ * reports a payment as valid or submits it for settlement.
  */
-export async function verifyPayment(payment: X402Payment): Promise<VerifyResult> {
+export async function verifyPayment(
+  payment: X402Payment,
+  requirements: PaymentRequirements,
+): Promise<VerifyResult> {
   const { chainId, token, authorization, signature } = payment;
+
+  const mismatch = checkPaymentRequirements(payment, requirements);
+  if (mismatch) return mismatch;
 
   try {
     getChainConfig(chainId);

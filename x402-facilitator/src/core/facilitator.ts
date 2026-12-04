@@ -79,16 +79,16 @@ export class Facilitator {
   }
 
   /**
-   * Verify a payment without settling.
+   * Verify a payment against the resource server's requirements without settling.
    */
   async verify(
     payment: X402Payment,
-    _requirements?: PaymentRequirements,
+    requirements: PaymentRequirements,
   ): Promise<VerifyResponse> {
     const start = Date.now();
 
     try {
-      const result = await verifyPayment(payment);
+      const result = await verifyPayment(payment, requirements);
 
       metrics.verifyRequests.inc({ valid: String(result.valid) });
       metrics.verifyLatency.observe(Date.now() - start);
@@ -112,7 +112,7 @@ export class Facilitator {
    */
   async settle(
     payment: X402Payment,
-    requirements?: PaymentRequirements,
+    requirements: PaymentRequirements,
   ): Promise<SettleResponse> {
     const start = Date.now();
     const nonceKey = `${payment.chainId}:${payment.authorization.from}:${payment.authorization.nonce}`;
