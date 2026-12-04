@@ -38,7 +38,8 @@ const TOKEN_REGISTRY: Record<SupportedChainId, TokenInfo[]> = {
       symbol: 'USDC',
       address: '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
       decimals: 6,
-      domainName: 'USD Coin',
+      // Circle's Base Sepolia deployment names the token "USDC", unlike mainnets.
+      domainName: 'USDC',
       domainVersion: '2',
     },
   ],
