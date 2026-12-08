@@ -40,7 +40,7 @@ async def generated_server(erc20_abi_path, tmp_path):
     type_mapper = TypeMapper()
     func_mapper = FunctionMapper(type_mapper)
     event_mapper = EventMapper(type_mapper)
-    tools = [func_mapper.map_function(f) for f in parsed.functions]
+    tools = func_mapper.map_functions(parsed.functions)
     resources = [event_mapper.map_event(e) for e in parsed.events]
 
     # Generate
@@ -74,7 +74,7 @@ async def generated_nft_server(erc721_abi_path, tmp_path):
     type_mapper = TypeMapper()
     func_mapper = FunctionMapper(type_mapper)
     event_mapper = EventMapper(type_mapper)
-    tools = [func_mapper.map_function(f) for f in parsed.functions]
+    tools = func_mapper.map_functions(parsed.functions)
     resources = [event_mapper.map_event(e) for e in parsed.events]
 
     # Generate

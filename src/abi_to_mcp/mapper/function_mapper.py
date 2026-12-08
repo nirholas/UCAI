@@ -24,6 +24,62 @@ class FunctionMapper:
     def __init__(self, type_mapper: TypeMapper):
         self.type_mapper = type_mapper
 
+    def map_functions(self, funcs: list[ABIFunction]) -> list[MappedTool]:
+        """Map every function, giving Solidity overloads distinct tool names.
+
+        The overload with the fewest inputs keeps the plain name. Each other overload is
+        named after the inputs it adds ("safe_transfer_from_with_data"), or after its
+        input types when it adds none, and calls the contract by its exact signature.
+        """
+        tools = [self.map_function(f) for f in funcs]
+        groups: dict[str, list[int]] = {}
+        for index, tool in enumerate(tools):
+            groups.setdefault(tool.name, []).append(index)
+
+        taken = set(groups)
+        for base_name, indexes in groups.items():
+            if len(indexes) == 1:
+                continue
+            primary = min(indexes, key=lambda i: len(funcs[i].inputs))
+            primary_params = {p.name for p in tools[primary].parameters}
+            for index in indexes:
+                tool, func = tools[index], funcs[index]
+                tool.overloaded = True
+                if index == primary:
+                    continue
+                extra = [p.name for p in tool.parameters if p.name not in primary_params]
+                candidates = []
+                if extra:
+                    candidates.append(f"{base_name}_with_{'_'.join(extra)}")
+                types = "_".join(self._type_slug(p) for p in func.inputs) or "no_args"
+                candidates.append(f"{base_name}_{types}")
+                name = next((c for c in candidates if c not in taken), None)
+                suffix = 2
+                while name is None:
+                    candidate = f"{base_name}_{suffix}"
+                    name = candidate if candidate not in taken else None
+                    suffix += 1
+                taken.add(name)
+                tool.name = name
+                tool.python_signature = self._build_signature(name, tool.parameters, tool.tool_type)
+        return tools
+
+    def _abi_signature(self, func: ABIFunction) -> str:
+        """Canonical signature, with tuples expanded, as web3 and selectors expect."""
+        return f"{func.name}({','.join(self._canonical_type(p) for p in func.inputs)})"
+
+    def _canonical_type(self, param) -> str:
+        if param.type.startswith("tuple"):
+            inner = ",".join(self._canonical_type(c) for c in (param.components or []))
+            return f"({inner}){param.type[len('tuple'):]}"
+        return param.type
+
+    def _type_slug(self, param) -> str:
+        """An identifier-safe rendering of a type: uint256[] -> uint256_array."""
+        slug = self._canonical_type(param).replace("[]", "_array")
+        slug = re.sub(r"\[(\d+)\]", r"_array\1", slug)
+        return re.sub(r"[^0-9a-zA-Z]+", "_", slug).strip("_") or "tuple"
+
     def map_function(self, func: ABIFunction) -> MappedTool:
         """Convert ABIFunction to MappedTool."""
         name = self._to_snake_case(func.name)
@@ -69,6 +125,7 @@ class FunctionMapper:
             return_schema=return_schema,
             return_description=self._describe_return(func),
             python_signature=self._build_signature(name, parameters, tool_type),
+            abi_signature=self._abi_signature(func),
         )
 
     def generate_description(self, func: ABIFunction) -> str:

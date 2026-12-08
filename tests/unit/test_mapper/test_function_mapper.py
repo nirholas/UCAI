@@ -945,3 +945,121 @@ class TestDescriptionGeneration:
         
         # Description should mention ETH
         assert "ETH" in tool.description or "⚠️" in tool.description
+
+
+class TestOverloadedFunctions:
+    """Solidity overloads share a name, which made two tools with one name.
+
+    FastMCP keeps only the first registration ("Tool already exists"), and the second
+    Python def replaced the first, so one overload was unreachable from the server.
+    """
+
+    @staticmethod
+    def _safe_transfer_from(*extra):
+        return ABIFunction(
+            name="safeTransferFrom",
+            inputs=[
+                ABIParameter(name="from", type="address"),
+                ABIParameter(name="to", type="address"),
+                ABIParameter(name="tokenId", type="uint256"),
+                *extra,
+            ],
+            outputs=[],
+            state_mutability=StateMutability.NONPAYABLE,
+        )
+
+    def test_overloads_get_distinct_names_and_exact_signatures(self):
+        mapper = FunctionMapper(TypeMapper())
+        owner_of = ABIFunction(
+            name="ownerOf",
+            inputs=[ABIParameter(name="tokenId", type="uint256")],
+            outputs=[ABIParameter(name="", type="address")],
+            state_mutability=StateMutability.VIEW,
+        )
+        tools = mapper.map_functions([
+            self._safe_transfer_from(ABIParameter(name="data", type="bytes")),
+            self._safe_transfer_from(),
+            owner_of,
+        ])
+
+        by_name = {t.name: t for t in tools}
+        assert set(by_name) == {"safe_transfer_from", "safe_transfer_from_with_data", "owner_of"}
+        assert len(by_name["safe_transfer_from"].parameters) == 3
+        assert by_name["safe_transfer_from"].abi_signature == "safeTransferFrom(address,address,uint256)"
+        assert (
+            by_name["safe_transfer_from_with_data"].abi_signature
+            == "safeTransferFrom(address,address,uint256,bytes)"
+        )
+        assert by_name["owner_of"].abi_signature == "ownerOf(uint256)"
+        assert not by_name["owner_of"].overloaded
+        assert by_name["safe_transfer_from"].overloaded
+        assert by_name["owner_of"].contract_function == "functions.ownerOf"
+        assert by_name["safe_transfer_from_with_data"].contract_function == (
+            'get_function_by_signature("safeTransferFrom(address,address,uint256,bytes)")'
+        )
+
+    def test_same_arity_overloads_stay_distinct(self):
+        mapper = FunctionMapper(TypeMapper())
+        tools = mapper.map_functions([
+            ABIFunction(
+                name="deposit",
+                inputs=[ABIParameter(name="amount", type="uint256")],
+                outputs=[],
+                state_mutability=StateMutability.NONPAYABLE,
+            ),
+            ABIFunction(
+                name="deposit",
+                inputs=[ABIParameter(name="amount", type="uint128")],
+                outputs=[],
+                state_mutability=StateMutability.NONPAYABLE,
+            ),
+            ABIFunction(
+                name="deposit",
+                inputs=[
+                    ABIParameter(
+                        name="order",
+                        type="tuple[]",
+                        components=[
+                            ABIParameter(name="to", type="address"),
+                            ABIParameter(name="amount", type="uint256"),
+                        ],
+                    )
+                ],
+                outputs=[],
+                state_mutability=StateMutability.NONPAYABLE,
+            ),
+        ])
+
+        assert len({t.name for t in tools}) == 3
+        assert [t.abi_signature for t in tools] == [
+            "deposit(uint256)",
+            "deposit(uint128)",
+            "deposit((address,uint256)[])",
+        ]
+        assert all(t.name.isidentifier() for t in tools)
+
+
+def test_hand_built_tool_still_names_its_signature():
+    """A MappedTool built directly (public API) must still render a callable _args signature."""
+    from abi_to_mcp.core.models import MappedTool, ToolParameter
+
+    tool = MappedTool(
+        name="balance_of",
+        original_name="balanceOf",
+        description="Get balance",
+        tool_type="read",
+        parameters=[
+            ToolParameter(
+                name="account",
+                original_name="account",
+                solidity_type="address",
+                json_schema={"type": "string"},
+                python_type="str",
+                description="Account",
+            )
+        ],
+        return_schema={},
+        return_description="Balance",
+        python_signature="def balance_of(account: str):",
+    )
+    assert tool.abi_signature == "balanceOf(address)"

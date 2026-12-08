@@ -178,9 +178,11 @@ class ToolGenerator:
 
         if tool.parameters:
             args = ", ".join(p.name for p in tool.parameters)
-            lines.append(f"    result = contract.functions.{tool.original_name}({args}).call()")
+            lines.append(
+                f'    result = contract.{tool.contract_function}(*_args("{tool.abi_signature}", {args})).call()'
+            )
         else:
-            lines.append(f"    result = contract.functions.{tool.original_name}().call()")
+            lines.append(f"    result = contract.{tool.contract_function}().call()")
 
         lines.append("    return result")
         return lines
@@ -215,9 +217,9 @@ class ToolGenerator:
         # Build function call
         if tool.parameters:
             args = ", ".join(p.name for p in tool.parameters)
-            lines.append(f"    func = contract.functions.{tool.original_name}({args})")
+            lines.append(f'    func = contract.{tool.contract_function}(*_args("{tool.abi_signature}", {args}))')
         else:
-            lines.append(f"    func = contract.functions.{tool.original_name}()")
+            lines.append(f"    func = contract.{tool.contract_function}()")
         lines.append("")
 
         lines.append("    tx = func.build_transaction(tx_params)")

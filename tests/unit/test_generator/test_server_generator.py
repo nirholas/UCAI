@@ -522,6 +522,34 @@ class TestGeneratedFiles:
             topic = contract.events[event["name"]].build_filter().filter_params["topics"][0]
             assert topic.removeprefix("0x") == Web3.keccak(text=signature).hex().removeprefix("0x")
 
+    def test_overloaded_functions_become_separate_tools(self, server_generator):
+        """Both safeTransferFrom overloads must be reachable from the generated server."""
+        from abi_to_mcp.mapper.function_mapper import FunctionMapper
+        from abi_to_mcp.mapper.type_mapper import TypeMapper
+        from abi_to_mcp.parser.abi_parser import ABIParser
+
+        transfer_inputs = [
+            {"name": "from", "type": "address"},
+            {"name": "to", "type": "address"},
+            {"name": "tokenId", "type": "uint256"},
+        ]
+        parsed = ABIParser().parse([
+            {"type": "function", "name": "safeTransferFrom", "stateMutability": "nonpayable",
+             "inputs": transfer_inputs, "outputs": []},
+            {"type": "function", "name": "safeTransferFrom", "stateMutability": "nonpayable",
+             "inputs": [*transfer_inputs, {"name": "data", "type": "bytes"}], "outputs": []},
+        ])
+        tools = FunctionMapper(TypeMapper()).map_functions(parsed.functions)
+        result = server_generator.generate(
+            parsed=parsed, tools=tools, resources=[],
+            contract_address=SYNTHETIC_ADDRESS, network="mainnet",
+        )
+        server = next(f for f in result.files if f.path == "server.py").content
+        compile(server, "server.py", "exec")
+        assert "\ndef safe_transfer_from(" in server
+        assert "\ndef safe_transfer_from_with_data(" in server
+        assert 'contract.get_function_by_signature("safeTransferFrom(address,address,uint256,bytes)")(' in server
+
     def test_env_example(self, server_generator, sample_parsed_abi, sample_tools, sample_resources):
         """Test .env.example content."""
         result = server_generator.generate(

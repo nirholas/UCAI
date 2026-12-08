@@ -53,6 +53,73 @@ contract = w3.eth.contract(
 
 
 # =============================================================================
+# Argument conversion
+# =============================================================================
+# MCP clients send uint256 values as strings (to keep big numbers exact), addresses in
+# any letter case, and bools or bytes as text. web3 needs ints, checksum addresses, bools
+# and bytes, so every argument is converted from its ABI type before the call.
+
+def _canonical_type(param: Dict[str, Any]) -> str:
+    if param["type"].startswith("tuple"):
+        inner = ",".join(_canonical_type(c) for c in param.get("components", []))
+        return f"({inner}){param['type'][len('tuple'):]}"
+    return param["type"]
+
+
+FUNCTION_INPUTS = {
+    f"{entry['name']}({','.join(_canonical_type(p) for p in entry.get('inputs', []))})": entry.get("inputs", [])
+    for entry in ABI
+    if entry.get("type") == "function"
+}
+
+
+def _coerce(value: Any, param: Dict[str, Any]) -> Any:
+    """Convert one MCP argument to the Python value web3 expects for its ABI type."""
+    abi_type, name = param["type"], param.get("name") or "argument"
+    try:
+        if abi_type.endswith("]"):
+            items = json.loads(value) if isinstance(value, str) else value
+            inner = dict(param, type=abi_type[: abi_type.rindex("[")])
+            return [_coerce(item, inner) for item in items]
+        if abi_type == "tuple":
+            fields = json.loads(value) if isinstance(value, str) else value
+            components = param.get("components", [])
+            if isinstance(fields, dict):
+                return tuple(_coerce(fields[c["name"]], c) for c in components)
+            return tuple(_coerce(item, c) for item, c in zip(fields, components))
+        if abi_type.startswith(("uint", "int")):
+            if isinstance(value, bool):
+                raise ValueError("a bool is not an integer")
+            if isinstance(value, int):
+                return value
+            text = str(value).strip()
+            return int(text, 16) if text.lower().startswith(("0x", "-0x")) else int(text)
+        if abi_type == "address":
+            return Web3.to_checksum_address(str(value).strip())
+        if abi_type == "bool":
+            if isinstance(value, str):
+                if value.strip().lower() not in ("true", "false", "1", "0"):
+                    raise ValueError("use true or false")
+                return value.strip().lower() in ("true", "1")
+            return bool(value)
+        if abi_type.startswith("bytes"):
+            if isinstance(value, (bytes, bytearray)):
+                return bytes(value)
+            text = str(value).strip()
+            if not text.startswith("0x"):
+                raise ValueError("use 0x-prefixed hex")
+            return Web3.to_bytes(hexstr=text)
+        return value
+    except (ValueError, TypeError, KeyError, json.JSONDecodeError) as e:
+        raise ValueError(f"{name} ({abi_type}): cannot use {value!r}: {e}") from e
+
+
+def _args(signature: str, *values: Any) -> List[Any]:
+    """Convert a tool's arguments, in order, for the function with this signature."""
+    return [_coerce(v, p) for v, p in zip(values, FUNCTION_INPUTS[signature])]
+
+
+# =============================================================================
 # Utility Functions
 # =============================================================================
 
@@ -68,9 +135,15 @@ def _get_signer():
 
 
 def _estimate_gas(tx: Dict) -> int:
-    """Estimate gas for a transaction with buffer."""
+    """Estimate gas for a transaction with buffer.
+
+    The "gas" placeholder and the fee fields are left out of the request: a node
+    treats them as an allowance (gas, or what the sender's balance can pay for) and
+    rejects any estimate above it, which broke estimates for unfunded simulations.
+    """
+    fee_fields = ("gas", "gasPrice", "maxFeePerGas", "maxPriorityFeePerGas")
     try:
-        estimate = w3.eth.estimate_gas(tx)
+        estimate = w3.eth.estimate_gas({k: v for k, v in tx.items() if k not in fee_fields})
         return int(estimate * 1.2)  # 20% buffer
     except Exception:
         return 200000  # Default fallback
@@ -109,13 +182,14 @@ def {{ tool.name }}(
         {{ tool.return_description }}
     """
     {% if tool.parameters %}
-    result = contract.functions.{{ tool.original_name }}(
+    result = contract.{{ tool.contract_function }}(*_args(
+        "{{ tool.abi_signature }}",
         {%- for param in tool.parameters %}
         {{ param.name }}{{ ", " if not loop.last else "" }}
         {%- endfor %}
-    ).call()
+    )).call()
     {% else %}
-    result = contract.functions.{{ tool.original_name }}().call()
+    result = contract.{{ tool.contract_function }}().call()
     {% endif %}
     return result
 
@@ -176,11 +250,12 @@ def {{ tool.name }}(
         {% endif %}
     }
     
-    func = contract.functions.{{ tool.original_name }}(
+    func = contract.{{ tool.contract_function }}(*_args(
+        "{{ tool.abi_signature }}",
         {%- for param in tool.parameters %}
         {{ param.name }}{{ ", " if not loop.last else "" }}
         {%- endfor %}
-    )
+    ))
     
     tx = func.build_transaction(tx_params)
     tx["gas"] = _estimate_gas(tx)

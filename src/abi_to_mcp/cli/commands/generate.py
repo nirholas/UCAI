@@ -90,7 +90,7 @@ async def _generate_async(
             event_mapper = EventMapper(type_mapper)
 
             functions = [f for f in parsed.functions if not read_only or f.is_read_only]
-            tools = [func_mapper.map_function(f) for f in functions]
+            tools = func_mapper.map_functions(functions)
             resources = [event_mapper.map_event(e) for e in parsed.events] if include_events else []
 
             progress.update(task, description=f"✓ Mapped {len(tools)} tools")

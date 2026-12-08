@@ -70,7 +70,7 @@ class TestERC20Pipeline:
         func_mapper = FunctionMapper(type_mapper)
         event_mapper = EventMapper(type_mapper)
 
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         resources = [event_mapper.map_event(e) for e in parsed.events]
 
         # Verify tool mapping
@@ -134,7 +134,7 @@ class TestERC20Pipeline:
         func_mapper = FunctionMapper(type_mapper)
         event_mapper = EventMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         resources = [event_mapper.map_event(e) for e in parsed.events]
         
         config = GeneratorConfig(output_dir=output_dir)
@@ -179,7 +179,7 @@ class TestERC721Pipeline:
         type_mapper = TypeMapper()
         func_mapper = FunctionMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         
         # ERC721-specific functions
         tool_names = {t.name for t in tools}
@@ -221,7 +221,7 @@ class TestERC1155Pipeline:
         type_mapper = TypeMapper()
         func_mapper = FunctionMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         
         # Find batch transfer tool
         batch_tools = [t for t in tools if "batch" in t.name.lower()]
@@ -293,7 +293,7 @@ class TestGeneratedReadme:
         func_mapper = FunctionMapper(type_mapper)
         event_mapper = EventMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         resources = [event_mapper.map_event(e) for e in parsed.events]
         
         config = GeneratorConfig(output_dir=output_dir)
@@ -380,7 +380,7 @@ class TestComplexABI:
         func_mapper = FunctionMapper(type_mapper)
         event_mapper = EventMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         resources = [event_mapper.map_event(e) for e in parsed.events]
         
         config = GeneratorConfig(output_dir=output_dir)
@@ -424,7 +424,7 @@ class TestMultipleNetworks:
         func_mapper = FunctionMapper(type_mapper)
         event_mapper = EventMapper(type_mapper)
         
-        tools = [func_mapper.map_function(f) for f in parsed.functions]
+        tools = func_mapper.map_functions(parsed.functions)
         resources = [event_mapper.map_event(e) for e in parsed.events]
         
         config = GeneratorConfig(output_dir=output_dir)

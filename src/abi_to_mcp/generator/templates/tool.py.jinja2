@@ -33,13 +33,14 @@ def {{ tool.name }}(
 {% if is_read %}
 {#- Read-only function body #}
 {%- if tool.parameters %}
-    result = contract.functions.{{ tool.original_name }}(
+    result = contract.{{ tool.contract_function }}(*_args(
+        "{{ tool.abi_signature }}",
 {%- for param in tool.parameters %}
         {{ param.name }}{{ "," if not loop.last else "" }}
 {%- endfor %}
-    ).call()
+    )).call()
 {%- else %}
-    result = contract.functions.{{ tool.original_name }}().call()
+    result = contract.{{ tool.contract_function }}().call()
 {%- endif %}
     return result
 {% else %}
@@ -61,13 +62,14 @@ def {{ tool.name }}(
     }
 
 {%- if tool.parameters %}
-    func = contract.functions.{{ tool.original_name }}(
+    func = contract.{{ tool.contract_function }}(*_args(
+        "{{ tool.abi_signature }}",
 {%- for param in tool.parameters %}
         {{ param.name }}{{ "," if not loop.last else "" }}
 {%- endfor %}
-    )
+    ))
 {%- else %}
-    func = contract.functions.{{ tool.original_name }}()
+    func = contract.{{ tool.contract_function }}()
 {%- endif %}
 
     tx = func.build_transaction(tx_params)

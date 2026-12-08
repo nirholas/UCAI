@@ -63,7 +63,7 @@ async def generate_server_from_abi(
     func_mapper = FunctionMapper(type_mapper)
     event_mapper = EventMapper(type_mapper)
     
-    tools = [func_mapper.map_function(f) for f in parsed.functions]
+    tools = func_mapper.map_functions(parsed.functions)
     resources = [event_mapper.map_event(e) for e in parsed.events]
     
     config = GeneratorConfig(output_dir=output_dir)

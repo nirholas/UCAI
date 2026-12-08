@@ -269,6 +269,9 @@ class MappedTool:
         return_schema: JSON Schema for return value
         return_description: Description of return value
         python_signature: Complete Python function signature
+        abi_signature: Canonical signature such as "safeTransferFrom(address,address,uint256)"
+        overloaded: True when the contract has several functions with this name, so the
+            call has to name the exact overload by its signature
     """
 
     name: str
@@ -279,6 +282,20 @@ class MappedTool:
     return_schema: Dict[str, Any]
     return_description: str
     python_signature: str
+    abi_signature: Optional[str] = None
+    overloaded: bool = False
+
+    def __post_init__(self) -> None:
+        if self.abi_signature is None:
+            types = ",".join(p.solidity_type for p in self.parameters)
+            self.abi_signature = f"{self.original_name}({types})"
+
+    @property
+    def contract_function(self) -> str:
+        """Attribute path on a web3 contract that resolves to this tool's function."""
+        if self.overloaded and self.abi_signature:
+            return f'get_function_by_signature("{self.abi_signature}")'
+        return f"functions.{self.original_name}"
 
     @property
     def required_params(self) -> List[str]:
