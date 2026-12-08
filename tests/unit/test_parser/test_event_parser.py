@@ -1,9 +1,6 @@
 """Tests for event parser module."""
 
-import pytest
-
 from abi_to_mcp.parser.event_parser import EventParser
-from abi_to_mcp.core.exceptions import ABIParseError
 
 
 def test_parse_simple_event():

@@ -1,7 +1,11 @@
 """Tests for the generate command."""
 
-import pytest
+import json
+import os
+import tempfile
 from pathlib import Path
+
+import pytest
 from typer.testing import CliRunner
 
 from abi_to_mcp.cli.main import app
@@ -142,13 +146,6 @@ class TestGenerateCommand:
         assert (output / "requirements.txt").exists(), "requirements.txt should be generated"
 """Tests for CLI commands edge cases."""
 
-import pytest
-from unittest.mock import Mock, patch, AsyncMock
-from typer.testing import CliRunner
-import tempfile
-import json
-import os
-
 
 runner = CliRunner()
 
@@ -282,7 +279,7 @@ class TestValidateCommand:
                 os.unlink(f.name)
 
 
-class TestGenerateCommand:
+class TestGenerateCommandBehaviour:
     """Tests for generate command."""
 
     @pytest.fixture
@@ -368,9 +365,6 @@ class TestMainCLI:
         assert result.exit_code == 0
         assert "abi-to-mcp" in result.stdout.lower() or "usage" in result.stdout.lower()
 """Tests for CLI inspect and generate commands."""
-
-import pytest
-from typer.testing import CliRunner
 
 
 runner = CliRunner()

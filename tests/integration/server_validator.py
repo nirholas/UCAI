@@ -10,12 +10,9 @@ actually work, not just that they have valid syntax.
 """
 
 import ast
-import importlib.util
-import inspect
-import sys
-import subprocess
-import tempfile
 import shutil
+import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable

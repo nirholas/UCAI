@@ -4,12 +4,12 @@ This module contains tests that validate parsing of real-world ABIs
 from popular DeFi protocols and token standards.
 """
 
-import pytest
 import json
 from pathlib import Path
 
+import pytest
+
 from abi_to_mcp.parser.abi_parser import ABIParser
-from abi_to_mcp.core.models import StateMutability
 
 
 @pytest.fixture

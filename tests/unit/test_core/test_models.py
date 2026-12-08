@@ -1,22 +1,20 @@
 """Tests for models module with extended coverage."""
 
-import pytest
-
 from abi_to_mcp.core.models import (
-    StateMutability,
-    ToolType,
-    ABIParameter,
-    ABIFunction,
-    ABIEvent,
     ABIError,
-    ParsedABI,
-    ToolParameter,
-    MappedTool,
-    ResourceField,
-    MappedResource,
+    ABIEvent,
+    ABIFunction,
+    ABIParameter,
+    FetchResult,
     GeneratedFile,
     GeneratedServer,
-    FetchResult,
+    MappedResource,
+    MappedTool,
+    ParsedABI,
+    ResourceField,
+    StateMutability,
+    ToolParameter,
+    ToolType,
 )
 
 

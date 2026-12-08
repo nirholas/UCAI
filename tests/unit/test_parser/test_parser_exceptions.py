@@ -1,7 +1,8 @@
 """Tests for parser exception handling to achieve 100% coverage."""
 
+from unittest.mock import patch
+
 import pytest
-from unittest.mock import patch, Mock
 
 
 class TestABIParserExceptionHandling:
@@ -9,8 +10,8 @@ class TestABIParserExceptionHandling:
     
     def test_parse_entry_raises_abi_parse_error_reraises(self):
         """Test that ABIParseError is re-raised as-is."""
-        from abi_to_mcp.parser.abi_parser import ABIParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.abi_parser import ABIParser
         
         parser = ABIParser()
         
@@ -21,8 +22,8 @@ class TestABIParserExceptionHandling:
     
     def test_parse_entry_generic_exception_wrapped(self):
         """Test that generic exceptions are wrapped in ABIParseError."""
-        from abi_to_mcp.parser.abi_parser import ABIParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.abi_parser import ABIParser
         
         parser = ABIParser()
         
@@ -33,8 +34,8 @@ class TestABIParserExceptionHandling:
     
     def test_parse_entry_non_dict_exception(self):
         """Test exception handling for non-dict entry types."""
-        from abi_to_mcp.parser.abi_parser import ABIParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.abi_parser import ABIParser
         
         parser = ABIParser()
         
@@ -97,8 +98,8 @@ class TestErrorParserExceptionHandling:
     
     def test_parse_raises_exception_on_invalid_inputs(self):
         """Test error parser raises ABIParseError on truly malformed input."""
-        from abi_to_mcp.parser.error_parser import ErrorParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.error_parser import ErrorParser
         
         parser = ErrorParser()
         
@@ -122,8 +123,8 @@ class TestEventParserExceptionHandling:
     
     def test_parse_raises_exception_on_invalid_inputs(self):
         """Test event parser raises ABIParseError on truly malformed input."""
-        from abi_to_mcp.parser.event_parser import EventParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.event_parser import EventParser
         
         parser = EventParser()
         
@@ -147,8 +148,8 @@ class TestFunctionParserExceptionHandling:
     
     def test_parse_raises_exception_on_invalid_inputs(self):
         """Test function parser raises ABIParseError on truly malformed input."""
-        from abi_to_mcp.parser.function_parser import FunctionParser
         from abi_to_mcp.core.exceptions import ABIParseError
+        from abi_to_mcp.parser.function_parser import FunctionParser
         
         parser = FunctionParser()
         
@@ -178,8 +179,8 @@ class TestABIParserDetectStandard:
     
     def test_detect_standard_no_match(self):
         """Test detect_standard returns None when no standard matches."""
-        from abi_to_mcp.parser.abi_parser import ABIParser
         from abi_to_mcp.core.models import ABIFunction, StateMutability
+        from abi_to_mcp.parser.abi_parser import ABIParser
         
         parser = ABIParser()
         

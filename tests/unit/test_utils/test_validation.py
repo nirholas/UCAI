@@ -1,19 +1,25 @@
 """Tests for validation utilities."""
 
-import pytest
+import json
+import os
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
+import pytest
+
+from abi_to_mcp.core.exceptions import ABIValidationError, NetworkError
 from abi_to_mcp.utils.validation import (
-    is_valid_address,
     is_checksum_address,
-    to_checksum_address,
-    validate_network,
-    is_valid_abi,
-    validate_abi,
     is_file_path,
+    is_valid_abi,
+    is_valid_address,
     normalize_hex_string,
+    to_checksum_address,
+    validate_abi,
+    validate_abi_file,
+    validate_network,
 )
-from abi_to_mcp.core.exceptions import NetworkError, ABIValidationError
 
 
 def test_is_valid_address():
@@ -295,15 +301,6 @@ class TestNormalizeHexString:
         assert result == "0xabcd"
 """Full coverage tests for validation utilities."""
 
-from unittest.mock import patch, Mock
-import json
-import tempfile
-import os
-
-from abi_to_mcp.utils.validation import (
-    validate_abi_file,
-)
-
 
 class TestIsChecksumAddress:
     """Tests for is_checksum_address function."""
@@ -423,7 +420,7 @@ class TestValidateABIFile:
                 os.unlink(f.name)
 
 
-class TestIsFilePath:
+class TestIsFilePathBehaviour:
     """Tests for is_file_path function."""
 
     def test_json_extension(self):
@@ -460,7 +457,7 @@ class TestIsFilePath:
         assert is_file_path("0x1234567890123456789012345678901234567890") is False
 
 
-class TestNormalizeHexString:
+class TestNormalizeHexStringBehaviour:
     """Tests for normalize_hex_string function."""
 
     def test_with_0x_prefix(self):
@@ -513,7 +510,7 @@ class TestValidateABI:
             validate_abi([{"name": "test"}])
 
 
-class TestIsValidAddress:
+class TestIsValidAddressBehaviour:
     """Tests for is_valid_address function."""
 
     def test_valid_address(self):

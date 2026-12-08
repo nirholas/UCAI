@@ -1,11 +1,11 @@
 """Unit tests for ToolGenerator."""
 
 import pytest
-from jinja2 import Environment, DictLoader
+from jinja2 import DictLoader, Environment
 
 from abi_to_mcp.core.models import MappedTool, ToolParameter
-from abi_to_mcp.generator.tool_generator import ToolGenerator
 from abi_to_mcp.generator.templates import create_jinja_env
+from abi_to_mcp.generator.tool_generator import ToolGenerator
 
 
 @pytest.fixture
@@ -244,9 +244,6 @@ class TestToolGeneratorEdgeCases:
         assert "READ FUNCTIONS" not in code
         assert "WRITE FUNCTIONS" in code
 """Tests for ToolGenerator with extended coverage."""
-
-import pytest
-from unittest.mock import Mock, MagicMock
 
 
 

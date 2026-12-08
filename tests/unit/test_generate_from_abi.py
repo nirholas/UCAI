@@ -1,11 +1,10 @@
 """Tests for the generate_from_abi convenience function."""
 
-import pytest
-from unittest.mock import Mock, patch, AsyncMock
-from pathlib import Path
-import tempfile
 import json
 import os
+import tempfile
+
+import pytest
 
 
 class TestGenerateFromABI:

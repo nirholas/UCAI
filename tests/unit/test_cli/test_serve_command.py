@@ -1,9 +1,11 @@
 """Tests for the serve command."""
 
+from unittest.mock import Mock, patch
+
 import pytest
-from pathlib import Path
 from typer.testing import CliRunner
 
+from abi_to_mcp.cli.commands.serve import serve
 from abi_to_mcp.cli.main import app
 
 runner = CliRunner()
@@ -48,11 +50,6 @@ class TestServeCommand:
         output_lower = result.stdout.lower()
         assert "transport" in output_lower or "stdio" in output_lower or "http" in output_lower
 """Tests for serve command with extended coverage."""
-
-from unittest.mock import patch, Mock
-from typer.testing import CliRunner
-
-from abi_to_mcp.cli.commands.serve import serve
 
 runner = CliRunner()
 

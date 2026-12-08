@@ -1,15 +1,16 @@
 """Tests for generated MCP servers."""
 
-import pytest
 from pathlib import Path
 
-from abi_to_mcp.fetchers.file import FileFetcher
-from abi_to_mcp.parser.abi_parser import ABIParser
-from abi_to_mcp.mapper.type_mapper import TypeMapper
-from abi_to_mcp.mapper.function_mapper import FunctionMapper
-from abi_to_mcp.mapper.event_mapper import EventMapper
-from abi_to_mcp.generator.server_generator import ServerGenerator
+import pytest
+
 from abi_to_mcp.core.config import GeneratorConfig
+from abi_to_mcp.fetchers.file import FileFetcher
+from abi_to_mcp.generator.server_generator import ServerGenerator
+from abi_to_mcp.mapper.event_mapper import EventMapper
+from abi_to_mcp.mapper.function_mapper import FunctionMapper
+from abi_to_mcp.mapper.type_mapper import TypeMapper
+from abi_to_mcp.parser.abi_parser import ABIParser
 
 
 @pytest.fixture

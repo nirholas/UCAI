@@ -1,7 +1,6 @@
 """CLI integration tests."""
 
 import pytest
-from pathlib import Path
 from typer.testing import CliRunner
 
 from abi_to_mcp.cli.main import app

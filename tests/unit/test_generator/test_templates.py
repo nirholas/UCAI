@@ -4,12 +4,12 @@ import pytest
 from jinja2 import TemplateError
 
 from abi_to_mcp.generator.templates import (
+    TEMPLATES,
     create_jinja_env,
-    to_snake_case,
-    to_package_name,
     escape_python_string,
     get_templates_dir,
-    TEMPLATES,
+    to_package_name,
+    to_snake_case,
 )
 
 

@@ -2,9 +2,10 @@
 
 import pytest
 
+from abi_to_mcp.core.models import ABIEvent, ABIFunction, ABIParameter, StateMutability
+from abi_to_mcp.mapper.event_mapper import EventMapper
 from abi_to_mcp.mapper.function_mapper import FunctionMapper
 from abi_to_mcp.mapper.type_mapper import TypeMapper
-from abi_to_mcp.core.models import ABIFunction, ABIParameter, StateMutability
 
 
 def test_map_simple_function():
@@ -174,8 +175,6 @@ def test_python_type_conversion():
     assert "List" in func_mapper._to_python_type("address[]")
 """Tests for mapper edge cases to achieve 100% coverage."""
 
-from unittest.mock import patch, Mock
-
 
 class TestEventMapperEdgeCases:
     """Test edge cases in event mapper."""
@@ -199,9 +198,9 @@ class TestEventMapperEdgeCases:
     
     def test_components_to_dicts_with_abi_parameter_objects(self):
         """Test _components_to_dicts with ABIParameter objects."""
+        from abi_to_mcp.core.models import ABIParameter
         from abi_to_mcp.mapper.event_mapper import EventMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIParameter
         
         type_mapper = TypeMapper()
         mapper = EventMapper(type_mapper)
@@ -220,9 +219,9 @@ class TestEventMapperEdgeCases:
     
     def test_components_to_dicts_with_nested_components(self):
         """Test _components_to_dicts with nested components."""
+        from abi_to_mcp.core.models import ABIParameter
         from abi_to_mcp.mapper.event_mapper import EventMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIParameter
         
         type_mapper = TypeMapper()
         mapper = EventMapper(type_mapper)
@@ -246,9 +245,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_map_function_basic(self):
         """Test basic function mapping."""
+        from abi_to_mcp.core.models import ABIFunction, ABIParameter, StateMutability
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIFunction, ABIParameter, StateMutability
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -270,9 +269,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_map_function_with_camel_case(self):
         """Test function mapping with camelCase name."""
+        from abi_to_mcp.core.models import ABIFunction, StateMutability
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIFunction, StateMutability
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -289,9 +288,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_map_function_with_reserved_keyword(self):
         """Test function mapping with Python reserved keyword."""
+        from abi_to_mcp.core.models import ABIFunction, ABIParameter, StateMutability
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIFunction, ABIParameter, StateMutability
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -309,9 +308,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_generate_description_read_only(self):
         """Test description generation for read-only function."""
+        from abi_to_mcp.core.models import ABIFunction, StateMutability
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIFunction, StateMutability
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -328,9 +327,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_generate_description_payable(self):
         """Test description generation for payable function."""
+        from abi_to_mcp.core.models import ABIFunction, StateMutability
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIFunction, StateMutability
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -347,9 +346,9 @@ class TestFunctionMapperEdgeCases:
     
     def test_components_to_dicts_with_nested_components(self):
         """Test _components_to_dicts with nested ABIParameter."""
+        from abi_to_mcp.core.models import ABIParameter
         from abi_to_mcp.mapper.function_mapper import FunctionMapper
         from abi_to_mcp.mapper.type_mapper import TypeMapper
-        from abi_to_mcp.core.models import ABIParameter
         
         type_mapper = TypeMapper()
         mapper = FunctionMapper(type_mapper)
@@ -408,11 +407,8 @@ EventMapper classes that map ABI definitions to MCP tool/resource definitions.
 """
 
 
-from abi_to_mcp.core.models import ABIEvent
-from abi_to_mcp.mapper.event_mapper import EventMapper
 
-
-class TestFunctionMapperEdgeCases:
+class TestFunctionMapperEdgeCasesBehaviour:
     """Edge cases in function to tool mapping."""
 
     @pytest.fixture
@@ -660,7 +656,7 @@ class TestFunctionMapperEdgeCases:
         assert "simulate" not in tool.python_signature
 
 
-class TestEventMapperEdgeCases:
+class TestEventMapperEdgeCasesBehaviour:
     """Edge cases in event to resource mapping."""
 
     @pytest.fixture

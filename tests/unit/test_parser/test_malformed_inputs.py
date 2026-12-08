@@ -7,8 +7,8 @@ messages.
 
 import pytest
 
-from abi_to_mcp.parser.abi_parser import ABIParser
 from abi_to_mcp.core.exceptions import ABIParseError
+from abi_to_mcp.parser.abi_parser import ABIParser
 
 
 class TestMalformedABI:

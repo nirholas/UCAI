@@ -1,10 +1,7 @@
 """Tests for function parser module."""
 
-import pytest
-
-from abi_to_mcp.parser.function_parser import FunctionParser
 from abi_to_mcp.core.models import StateMutability
-from abi_to_mcp.core.exceptions import ABIParseError
+from abi_to_mcp.parser.function_parser import FunctionParser
 
 
 def test_parse_simple_function():

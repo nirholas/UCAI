@@ -1,7 +1,5 @@
 """Tests for schema builder module."""
 
-import pytest
-
 from abi_to_mcp.mapper.schema_builder import SchemaBuilder, build_tool_schema
 
 

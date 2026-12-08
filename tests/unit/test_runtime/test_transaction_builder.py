@@ -1,10 +1,11 @@
 """Tests for TransactionBuilder class."""
 
-import pytest
-from unittest.mock import Mock, MagicMock, patch
+from unittest.mock import Mock
 
-from abi_to_mcp.runtime.transaction import TransactionBuilder
+import pytest
+
 from abi_to_mcp.core.exceptions import TransactionError
+from abi_to_mcp.runtime.transaction import TransactionBuilder
 
 
 class TestTransactionBuilder:

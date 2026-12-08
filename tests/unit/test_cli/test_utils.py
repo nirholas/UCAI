@@ -1,10 +1,10 @@
 """Tests for CLI utility functions."""
 
-import pytest
-import sys
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
-from abi_to_mcp.cli.utils import handle_error, confirm, console
+import pytest
+
+from abi_to_mcp.cli.utils import confirm, console, handle_error
 
 
 class TestHandleError:

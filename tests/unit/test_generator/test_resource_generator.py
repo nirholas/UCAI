@@ -1,7 +1,6 @@
 """Unit tests for ResourceGenerator."""
 
 import pytest
-from jinja2 import Environment
 
 from abi_to_mcp.core.models import MappedResource, ResourceField
 from abi_to_mcp.generator.resource_generator import ResourceGenerator

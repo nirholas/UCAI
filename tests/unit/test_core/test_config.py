@@ -1,17 +1,18 @@
 """Tests for config module."""
 
-import pytest
-import os
 import json
+import os
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from abi_to_mcp.core.config import (
-    NetworkConfig,
-    GeneratorConfig,
-    FetcherConfig,
-    RuntimeConfig,
     AppConfig,
+    FetcherConfig,
+    GeneratorConfig,
+    NetworkConfig,
+    RuntimeConfig,
     get_default_config,
 )
 

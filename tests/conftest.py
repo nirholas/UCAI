@@ -6,18 +6,17 @@ This module provides fixtures that are available to all tests automatically.
 
 import json
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Any, Dict, List
 
 import pytest
 
 from abi_to_mcp.core.models import (
-    ABIParameter,
-    ABIFunction,
     ABIEvent,
+    ABIFunction,
+    ABIParameter,
     ParsedABI,
     StateMutability,
 )
-
 
 # =============================================================================
 # Path Fixtures

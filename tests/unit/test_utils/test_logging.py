@@ -4,7 +4,7 @@ import logging
 import tempfile
 from pathlib import Path
 
-from abi_to_mcp.utils.logging import get_logger, setup_logging, set_level
+from abi_to_mcp.utils.logging import get_logger, set_level, setup_logging
 
 
 def test_get_logger():

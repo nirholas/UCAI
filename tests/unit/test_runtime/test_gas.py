@@ -1,7 +1,9 @@
 """Tests for gas estimation module."""
 
+import os
+from unittest.mock import Mock, patch
+
 import pytest
-from unittest.mock import Mock, patch, MagicMock
 
 from abi_to_mcp.runtime.gas import GasEstimator, GasPrice
 
@@ -235,10 +237,6 @@ class TestGasEstimator:
         assert cost["gas_limit"] > cost["gas_estimate"]
 """Tests for config edge cases."""
 
-import pytest
-import os
-import tempfile
-
 
 class TestConfigEdgeCases:
     """Test edge cases in config module."""
@@ -297,6 +295,7 @@ class TestCLIMainEdgeCases:
     def test_version_command(self):
         """Test version command."""
         from typer.testing import CliRunner
+
         from abi_to_mcp.cli.main import app
         
         runner = CliRunner()
@@ -307,6 +306,7 @@ class TestCLIMainEdgeCases:
     def test_help_command(self):
         """Test help command."""
         from typer.testing import CliRunner
+
         from abi_to_mcp.cli.main import app
         
         runner = CliRunner()
@@ -320,8 +320,9 @@ class TestRuntimeTransactionEdgeCases:
     
     def test_transaction_builder_with_legacy_gas(self):
         """Test transaction builder with legacy gas pricing."""
-        from abi_to_mcp.runtime.transaction import TransactionBuilder
         from unittest.mock import Mock
+
+        from abi_to_mcp.runtime.transaction import TransactionBuilder
         
         mock_client = Mock()
         mock_client.w3.eth.chain_id = 1
@@ -339,8 +340,9 @@ class TestRuntimeGasEdgeCases:
     
     def test_gas_estimator_basic(self):
         """Test gas estimator basic functionality."""
-        from abi_to_mcp.runtime.gas import GasEstimator
         from unittest.mock import Mock
+
+        from abi_to_mcp.runtime.gas import GasEstimator
         
         mock_client = Mock()
         mock_client.w3.eth.gas_price = 50000000000

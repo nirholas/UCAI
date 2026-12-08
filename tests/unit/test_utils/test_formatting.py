@@ -1,14 +1,15 @@
 """Tests for formatting utilities."""
 
-import pytest
-
 from abi_to_mcp.utils.formatting import (
-    format_address,
-    format_wei,
-    format_gas_price,
-    truncate_middle,
-    snake_to_camel,
     camel_to_snake,
+    format_address,
+    format_bytes_size,
+    format_function_signature,
+    format_gas_price,
+    format_table_row,
+    format_wei,
+    snake_to_camel,
+    truncate_middle,
 )
 
 
@@ -83,12 +84,6 @@ def test_roundtrip_conversion():
     assert back_to_snake == original
 """Tests for formatting utilities."""
 
-
-from abi_to_mcp.utils.formatting import (
-    format_function_signature,
-    format_bytes_size,
-    format_table_row,
-)
 
 
 class TestFormatAddress:

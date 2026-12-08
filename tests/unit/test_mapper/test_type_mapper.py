@@ -2,7 +2,7 @@
 
 import pytest
 
-from abi_to_mcp.mapper.type_mapper import TypeMapper
+from abi_to_mcp.mapper.type_mapper import SolidityType, TypeMapper
 
 
 def test_parse_basic_types():
@@ -147,8 +147,6 @@ def test_map_function_outputs_no_outputs():
     
     assert schema["type"] == "null"
 """Full coverage tests for TypeMapper."""
-
-from abi_to_mcp.mapper.type_mapper import SolidityType
 
 
 class TestTypeMapperFullCoverage:
@@ -427,8 +425,6 @@ class TestTypeMapperEdgeCases:
         assert "items" in schema["properties"]
         assert "count" in schema["properties"]
 """Additional type mapper tests for full coverage."""
-
-import pytest
 
 
 class TestTypeMapperMethodCoverage:

@@ -1,7 +1,6 @@
 """Tests for the package __init__ API."""
 
 import pytest
-from unittest.mock import Mock, patch, MagicMock
 
 
 class TestPackageExports:
@@ -16,13 +15,9 @@ class TestPackageExports:
     def test_core_models_exported(self):
         """Core models are exported."""
         from abi_to_mcp import (
-            ABIParameter,
             ABIFunction,
-            ABIEvent,
+            ABIParameter,
             ParsedABI,
-            MappedTool,
-            MappedResource,
-            GeneratedServer,
         )
         # Just verify imports work
         assert ABIParameter is not None

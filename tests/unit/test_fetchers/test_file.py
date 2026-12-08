@@ -1,12 +1,14 @@
 """Tests for file fetcher."""
 
-import pytest
 import json
+import os
 import tempfile
 from pathlib import Path
 
-from abi_to_mcp.fetchers.file import FileFetcher
+import pytest
+
 from abi_to_mcp.core.exceptions import ABINotFoundError, ABIParseError
+from abi_to_mcp.fetchers.file import FileFetcher
 
 
 @pytest.fixture
@@ -169,12 +171,6 @@ def test_can_handle_path_separators(file_fetcher):
     assert file_fetcher.can_handle("folder/file.txt")
     assert file_fetcher.can_handle("folder\\file.txt")
 """Extended tests for file fetcher."""
-
-import pytest
-from unittest.mock import Mock, patch, mock_open
-import os
-
-from abi_to_mcp.core.exceptions import ABIValidationError
 
 
 class TestFileFetcherFullCoverage:
@@ -434,10 +430,8 @@ class TestFileFetcherEdgeCases:
                 os.unlink(f.name)
 """Tests for file fetcher edge cases."""
 
-import pytest
 
-
-class TestFileFetcherEdgeCases:
+class TestFileFetcherEdgeCasesBehaviour:
     """Test edge cases in file fetcher."""
     
     def test_fetch_from_nonexistent_file(self):
@@ -446,7 +440,7 @@ class TestFileFetcherEdgeCases:
         
         fetcher = FileFetcher()
         
-        with pytest.raises(Exception):
+        with pytest.raises(ABINotFoundError):
             import asyncio
             asyncio.run(fetcher.fetch("/nonexistent/path/file.json"))
     
@@ -462,7 +456,7 @@ class TestFileFetcherEdgeCases:
             
             try:
                 import asyncio
-                with pytest.raises(Exception):
+                with pytest.raises(ABIParseError):
                     asyncio.run(fetcher.fetch(f.name))
             finally:
                 os.unlink(f.name)
@@ -523,7 +517,7 @@ class TestFileFetcherEdgeCases:
             
             # Should raise an error since it's a directory
             import asyncio
-            with pytest.raises(Exception):
+            with pytest.raises(ABINotFoundError, match="Not a file"):
                 asyncio.run(fetcher.fetch(tmpdir))
 
 

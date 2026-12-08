@@ -1,7 +1,5 @@
 """Tests for type parser module."""
 
-import pytest
-
 from abi_to_mcp.parser.type_parser import TypeParser
 
 

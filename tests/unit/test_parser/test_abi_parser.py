@@ -1,12 +1,13 @@
 """Tests for ABI parser module."""
 
 import json
-import pytest
 from pathlib import Path
 
-from abi_to_mcp.parser.abi_parser import ABIParser
-from abi_to_mcp.core.models import StateMutability
+import pytest
+
 from abi_to_mcp.core.exceptions import ABIParseError
+from abi_to_mcp.core.models import StateMutability
+from abi_to_mcp.parser.abi_parser import ABIParser
 
 
 @pytest.fixture

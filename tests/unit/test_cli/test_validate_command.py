@@ -1,7 +1,11 @@
 """Tests for the validate command."""
 
-import pytest
+import json
+import os
+import tempfile
 from pathlib import Path
+
+import pytest
 from typer.testing import CliRunner
 
 from abi_to_mcp.cli.main import app
@@ -136,10 +140,6 @@ class TestValidateCommand:
         assert result.exit_code != 0 or "component" in output_lower or \
             "warning" in output_lower or "invalid" in output_lower
 """Tests for validate command with extended coverage."""
-
-import pytest
-import json
-from typer.testing import CliRunner
 
 
 runner = CliRunner()
@@ -324,12 +324,6 @@ class TestValidateCommandExtended:
         assert "3" in result.output
         assert "entries" in result.output.lower() or "found" in result.output.lower()
 """Tests for CLI validate command edge cases."""
-
-import pytest
-from typer.testing import CliRunner
-from unittest.mock import patch, Mock
-import tempfile
-import os
 
 
 runner = CliRunner()

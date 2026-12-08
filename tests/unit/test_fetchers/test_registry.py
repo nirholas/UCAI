@@ -1,15 +1,17 @@
 """Tests for fetcher registry."""
 
-import pytest
-from unittest.mock import AsyncMock, Mock
 import json
 import tempfile
+from unittest.mock import AsyncMock, Mock
 
-from abi_to_mcp.fetchers.registry import FetcherRegistry, create_default_registry
-from abi_to_mcp.fetchers.file import FileFetcher
+import pytest
+
+from abi_to_mcp.core.exceptions import ABINotFoundError, FetcherError
+from abi_to_mcp.fetchers.base import ABIFetcher
 from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
+from abi_to_mcp.fetchers.file import FileFetcher
+from abi_to_mcp.fetchers.registry import FetcherRegistry, create_default_registry
 from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
-from abi_to_mcp.core.exceptions import ABINotFoundError
 
 
 @pytest.fixture
@@ -141,11 +143,6 @@ def test_default_registry_address_handling(default_registry):
     # Should get EtherscanFetcher (before Sourcify)
     assert isinstance(fetcher, EtherscanFetcher)
 """Extended tests for fetcher registry."""
-
-import pytest
-from unittest.mock import patch
-
-from abi_to_mcp.fetchers.base import ABIFetcher
 
 
 class TestFetcherRegistryFullCoverage:
@@ -334,5 +331,5 @@ class TestFetcherRegistryIntegration:
         
         # Should try to use Etherscan/Sourcify for addresses
         # Will fail without API key, but should select correct fetcher
-        with pytest.raises(Exception):  # Some error from the network fetcher
+        with pytest.raises(FetcherError):  # unverified, rate-limited, or offline
             await registry.fetch("0x1234567890123456789012345678901234567890")

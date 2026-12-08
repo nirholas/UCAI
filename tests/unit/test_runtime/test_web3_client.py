@@ -1,10 +1,12 @@
 """Tests for Web3Client."""
 
-import pytest
-from unittest.mock import Mock, patch
+import os
+from unittest.mock import Mock, PropertyMock, patch
 
-from abi_to_mcp.runtime.web3_client import Web3Client
+import pytest
+
 from abi_to_mcp.core.exceptions import NetworkError
+from abi_to_mcp.runtime.web3_client import Web3Client
 
 
 def test_web3_client_initialization():
@@ -43,8 +45,6 @@ def test_web3_client_custom_rpc():
     client = Web3Client(rpc_url=custom_rpc, network="mainnet")
     assert client._rpc_url == custom_rpc
 """Tests for Web3Client with extended coverage."""
-
-from unittest.mock import patch, MagicMock
 
 
 
@@ -127,9 +127,6 @@ class TestWeb3ClientExtended:
             assert "chain_id" in client.network_config or hasattr(client, 'network')
 """Comprehensive tests for web3_client to achieve 100% coverage."""
 
-from unittest.mock import patch, PropertyMock
-import os
-
 
 class TestWeb3ClientImports:
     """Test import handling for different web3 versions."""
@@ -172,8 +169,8 @@ class TestWeb3ClientInit:
     
     def test_init_invalid_network(self):
         """Test initialization with invalid network raises NetworkError."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         with pytest.raises(NetworkError, match="Unknown network"):
             Web3Client(network="invalid_network")
@@ -202,8 +199,8 @@ class TestWeb3ClientW3Property:
     
     def test_w3_property_connection_failure(self):
         """Test w3 property when connection fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = False
@@ -219,8 +216,8 @@ class TestWeb3ClientW3Property:
     
     def test_w3_property_exception_during_init(self):
         """Test w3 property when exception occurs during initialization."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         with patch("abi_to_mcp.runtime.web3_client.Web3") as mock_web3_class:
             mock_web3_class.side_effect = Exception("Connection timeout")
@@ -274,8 +271,8 @@ class TestWeb3ClientMethods:
     
     def test_get_chain_id_failure(self):
         """Test get_chain_id when it fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = True
@@ -316,8 +313,8 @@ class TestWeb3ClientMethods:
     
     def test_get_block_number_failure(self):
         """Test get_block_number when it fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = True
@@ -352,8 +349,8 @@ class TestWeb3ClientMethods:
     
     def test_get_balance_failure(self):
         """Test get_balance when it fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = True
@@ -384,8 +381,8 @@ class TestWeb3ClientMethods:
     
     def test_get_transaction_count_failure(self):
         """Test get_transaction_count when it fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = True
@@ -416,8 +413,8 @@ class TestWeb3ClientMethods:
     
     def test_get_code_failure(self):
         """Test get_code when it fails."""
-        from abi_to_mcp.runtime.web3_client import Web3Client
         from abi_to_mcp.core.exceptions import NetworkError
+        from abi_to_mcp.runtime.web3_client import Web3Client
         
         mock_w3 = Mock()
         mock_w3.is_connected.return_value = True

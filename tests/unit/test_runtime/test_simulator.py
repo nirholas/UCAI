@@ -1,10 +1,11 @@
 """Tests for transaction simulation module."""
 
-import pytest
-from unittest.mock import Mock, MagicMock, patch
+from unittest.mock import Mock, patch
 
-from abi_to_mcp.runtime.simulator import TransactionSimulator
+import pytest
+
 from abi_to_mcp.core.exceptions import SimulationError
+from abi_to_mcp.runtime.simulator import TransactionSimulator
 
 
 class TestTransactionSimulator:
@@ -227,9 +228,6 @@ class TestTransactionSimulator:
         assert result["transaction"]["gas"] == 50000
 """Tests for simulator edge cases to achieve 100% coverage."""
 
-import pytest
-from decimal import Decimal
-
 
 class TestSimulatorGasPriceBranches:
     """Test gas price branches in simulator."""
@@ -372,7 +370,6 @@ class TestSimulatorGasPriceBranches:
         """Test simulation with outer exception raises SimulationError."""
         from abi_to_mcp.runtime.simulator import TransactionSimulator
         from abi_to_mcp.runtime.web3_client import Web3Client
-        from abi_to_mcp.runtime.transaction import TransactionBuilder
         
         mock_contract_func = Mock()
         

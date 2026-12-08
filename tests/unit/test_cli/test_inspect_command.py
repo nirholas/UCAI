@@ -1,7 +1,8 @@
 """Tests for the inspect command."""
 
-import pytest
 from pathlib import Path
+
+import pytest
 from typer.testing import CliRunner
 
 from abi_to_mcp.cli.main import app

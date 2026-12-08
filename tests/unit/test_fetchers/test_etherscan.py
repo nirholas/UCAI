@@ -1,17 +1,16 @@
 """Tests for Etherscan fetcher."""
 
-import pytest
-from unittest.mock import AsyncMock, Mock, patch, MagicMock
 import json
+from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
-from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
+import pytest
+
 from abi_to_mcp.core.exceptions import (
-    ABINotFoundError,
     ContractNotVerifiedError,
-    NetworkError,
-    RateLimitError,
     InvalidAddressError,
+    RateLimitError,
 )
+from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
 
 
 @pytest.fixture
@@ -197,8 +196,6 @@ def test_is_valid_address(etherscan_fetcher):
     assert not etherscan_fetcher._is_valid_address("invalid")
 """Extended tests for Etherscan fetcher."""
 
-import pytest
-
 
 
 class TestEtherscanFetcherExtended:
@@ -322,8 +319,6 @@ class TestEtherscanFetcherExtended:
         assert fetcher.ADDRESS_PATTERN.match("") is None
 """Extended tests for Etherscan fetcher."""
 
-import pytest
-
 
 class TestEtherscanFetcher:
     """Tests for EtherscanFetcher."""
@@ -343,8 +338,8 @@ class TestEtherscanFetcher:
             mock_httpx.HTTPStatusError = httpx.HTTPStatusError
             mock_httpx.RequestError = httpx.RequestError
 
-            from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
             from abi_to_mcp.core.exceptions import InvalidAddressError
+            from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
 
             fetcher = EtherscanFetcher()
             
@@ -382,7 +377,6 @@ class TestEtherscanFetcher:
 
     def test_constructor_with_api_key(self):
         """Test constructor with API key."""
-        import httpx
         
         from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
 
@@ -391,7 +385,6 @@ class TestEtherscanFetcher:
 
     def test_constructor_without_api_key(self):
         """Test constructor without API key."""
-        import httpx
         
         from abi_to_mcp.fetchers.etherscan import EtherscanFetcher
 

@@ -6,8 +6,8 @@ nested arrays, tuples, and multi-dimensional arrays.
 
 import pytest
 
-from abi_to_mcp.parser.type_parser import TypeParser
 from abi_to_mcp.mapper.type_mapper import TypeMapper
+from abi_to_mcp.parser.type_parser import TypeParser
 
 
 class TestNestedArrays:

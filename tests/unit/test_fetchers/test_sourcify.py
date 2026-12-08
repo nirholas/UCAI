@@ -1,11 +1,13 @@
 """Tests for Sourcify fetcher."""
 
-import pytest
-from unittest.mock import AsyncMock, Mock, patch, MagicMock, PropertyMock
 import json
+import sys
+from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
-from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
+import pytest
+
 from abi_to_mcp.core.exceptions import ABINotFoundError, InvalidAddressError
+from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
 
 
 @pytest.fixture
@@ -194,9 +196,6 @@ def test_can_handle_invalid_format():
         assert not fetcher.can_handle("0x123")  # Too short
 """Extended tests for Sourcify fetcher."""
 
-import pytest
-import sys
-
 
 class TestSourcifyFetcher:
     """Tests for SourcifyFetcher."""
@@ -276,8 +275,8 @@ class TestSourcifyFetcher:
             mock_httpx.HTTPStatusError = httpx.HTTPStatusError
             mock_httpx.RequestError = httpx.RequestError
 
-            from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
             from abi_to_mcp.core.exceptions import ABINotFoundError
+            from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
 
             fetcher = SourcifyFetcher()
             fetcher.client = mock_client
@@ -297,8 +296,8 @@ class TestSourcifyFetcher:
             mock_httpx.HTTPStatusError = httpx.HTTPStatusError
             mock_httpx.RequestError = httpx.RequestError
 
-            from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
             from abi_to_mcp.core.exceptions import InvalidAddressError
+            from abi_to_mcp.fetchers.sourcify import SourcifyFetcher
 
             fetcher = SourcifyFetcher()
             fetcher.client = mock_client
@@ -461,7 +460,6 @@ class TestSourcifyImportError:
         # Create a mock module that mimics httpx not being available
         with patch.dict(sys.modules, {"httpx": None}):
             # We need to reload the module
-            import importlib
             
             # Just verify the httpx check logic - when httpx=None,
             # the SourcifyFetcher should raise ImportError on init
