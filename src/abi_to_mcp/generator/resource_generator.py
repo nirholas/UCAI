@@ -127,8 +127,8 @@ class ResourceGenerator:
         lines.append('        to_block = "latest"')
         lines.append("")
         lines.append(f"    events = contract.events.{resource.original_name}.get_logs(")
-        lines.append("        fromBlock=from_block,")
-        lines.append("        toBlock=to_block")
+        lines.append("        from_block=from_block,")
+        lines.append("        to_block=to_block")
         lines.append("    )")
         lines.append("")
 
@@ -138,7 +138,7 @@ class ResourceGenerator:
         for field in resource.fields:
             lines.append(f'            "{field.name}": event.args.get("{field.original_name}"),')
         lines.append('            "block_number": event.blockNumber,')
-        lines.append('            "transaction_hash": event.transactionHash.hex(),')
+        lines.append('            "transaction_hash": Web3.to_hex(event.transactionHash),')
         lines.append('            "log_index": event.logIndex,')
         lines.append("        }")
         lines.append("        for event in events")

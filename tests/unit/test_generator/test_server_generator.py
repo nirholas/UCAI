@@ -1,23 +1,28 @@
 """Unit tests for ServerGenerator."""
 
-import pytest
 import json
-from pathlib import Path
+import re
 import tempfile
+from pathlib import Path
+
+import pytest
+from packaging.requirements import Requirement
 
 from abi_to_mcp.core.config import GeneratorConfig
 from abi_to_mcp.core.models import (
-    ParsedABI,
-    ABIFunction,
     ABIEvent,
+    ABIFunction,
     ABIParameter,
-    MappedTool,
     MappedResource,
-    ToolParameter,
+    MappedTool,
+    ParsedABI,
     ResourceField,
     StateMutability,
+    ToolParameter,
 )
 from abi_to_mcp.generator.server_generator import ServerGenerator
+
+SYNTHETIC_ADDRESS = "0x0000000000000000000000000000000000000001"
 
 
 @pytest.fixture
@@ -418,6 +423,104 @@ class TestGeneratedFiles:
         assert "mcp" in requirements.content
         assert "web3" in requirements.content
         assert "python-dotenv" in requirements.content
+
+    def test_mcp_dependency_excludes_v2(self, server_generator, sample_parsed_abi, sample_tools, sample_resources):
+        """The generated server imports mcp.server.fastmcp, which mcp 2.x removed.
+
+        An unbounded "mcp>=1.0.0" resolves to 2.x on a fresh install and the server
+        crashes on import, so both dependency files must keep mcp below 2.
+        """
+        result = server_generator.generate(
+            parsed=sample_parsed_abi,
+            tools=sample_tools,
+            resources=sample_resources,
+            contract_address=SYNTHETIC_ADDRESS,
+            network="mainnet",
+        )
+        server = next(f for f in result.files if f.path == "server.py")
+        assert "from mcp.server.fastmcp import FastMCP" in server.content
+
+        requirements = next(f for f in result.files if f.path == "requirements.txt").content
+        pyproject = next(f for f in result.files if f.path == "pyproject.toml").content
+        specs = [line for line in requirements.splitlines() if Requirement(line).name == "mcp"]
+        specs += [dep for dep in re.findall(r'"([^"]+)"', pyproject) if re.match(r"mcp\b", dep)]
+        assert len(specs) == 2
+        for spec in specs:
+            allowed = Requirement(spec).specifier
+            assert "1.27.0" in allowed, spec
+            assert "2.0.0" not in allowed, spec
+
+    def test_generated_code_uses_current_web3_api(
+        self, server_generator, sample_parsed_abi, sample_tools, sample_resources
+    ):
+        """web3 7 renamed get_logs(fromBlock=, toBlock=) and SignedTransaction.rawTransaction,
+        and HexBytes.hex() stopped prefixing 0x, so returned hashes lost their prefix.
+
+        A fresh install resolves web3 7 or later, where the old names raise, so every
+        event tool and every write tool in a generated server failed at call time.
+        """
+        result = server_generator.generate(
+            parsed=sample_parsed_abi,
+            tools=sample_tools,
+            resources=sample_resources,
+            contract_address=SYNTHETIC_ADDRESS,
+            network="mainnet",
+        )
+        write_tool = next(t for t in sample_tools if t.tool_type == "write")
+        emitted = {
+            "server.py": next(f for f in result.files if f.path == "server.py").content,
+            "tool template": server_generator.tool_gen.generate_tool(write_tool),
+            "inline tool": server_generator.tool_gen.generate_inline_tool(write_tool),
+            "resource template": server_generator.resource_gen.generate_resource(sample_resources[0]),
+            "inline resource": server_generator.resource_gen.generate_inline_resource(sample_resources[0]),
+        }
+        for where, code in emitted.items():
+            assert not re.search(r"\b(fromBlock|toBlock)=|\.rawTransaction\b|\.hex\(\)", code), where
+        assert "from_block=from_block" in emitted["server.py"]
+        assert "signed.raw_transaction" in emitted["server.py"]
+        assert "Web3.to_hex(receipt.transactionHash)" in emitted["server.py"]
+        assert "Web3.to_hex(event.transactionHash)" in emitted["server.py"]
+
+        requirements = next(f for f in result.files if f.path == "requirements.txt").content
+        pyproject = next(f for f in result.files if f.path == "pyproject.toml").content
+        specs = [line for line in requirements.splitlines() if Requirement(line).name == "web3"]
+        specs += [dep for dep in re.findall(r'"([^"]+)"', pyproject) if re.match(r"web3\b", dep)]
+        assert len(specs) == 2
+        for spec in specs:
+            allowed = Requirement(spec).specifier
+            assert "6.20.0" not in allowed, spec
+            assert "7.0.0" in allowed, spec
+
+    def test_embedded_abi_builds_event_filters(
+        self, server_generator, sample_parsed_abi, sample_tools, sample_resources
+    ):
+        """Hand-written ABIs often omit "anonymous" and "indexed", which default to false.
+
+        web3 7 reads event_abi["anonymous"] directly, so an event tool built from such an
+        ABI raised KeyError: 'anonymous' on every call.
+        """
+        from web3 import Web3
+
+        assert any(
+            e["type"] == "event" and "anonymous" not in e for e in sample_parsed_abi.raw_abi
+        )
+        result = server_generator.generate(
+            parsed=sample_parsed_abi,
+            tools=sample_tools,
+            resources=sample_resources,
+            contract_address=SYNTHETIC_ADDRESS,
+            network="mainnet",
+        )
+        server = next(f for f in result.files if f.path == "server.py").content
+        embedded = re.search(r"ABI = json\.loads\('''(.*?)'''\)", server, re.S)
+        abi = json.loads(embedded.group(1))
+        contract = Web3().eth.contract(address=SYNTHETIC_ADDRESS, abi=abi)
+        events = [e for e in abi if e["type"] == "event"]
+        assert events
+        for event in events:
+            signature = f"{event['name']}({','.join(i['type'] for i in event['inputs'])})"
+            topic = contract.events[event["name"]].build_filter().filter_params["topics"][0]
+            assert topic.removeprefix("0x") == Web3.keccak(text=signature).hex().removeprefix("0x")
 
     def test_env_example(self, server_generator, sample_parsed_abi, sample_tools, sample_resources):
         """Test .env.example content."""

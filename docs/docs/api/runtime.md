@@ -235,7 +235,7 @@ Sign a transaction.
 
 ```python
 signed = signer.sign_transaction(tx)
-tx_hash = await w3.eth.send_raw_transaction(signed.rawTransaction)
+tx_hash = await w3.eth.send_raw_transaction(signed.raw_transaction)
 ```
 
 ##### `sign_message(message: str) -> SignedMessage`
@@ -351,7 +351,7 @@ tx = builder.build_transaction(func, signer.address)
 signed = signer.sign_transaction(tx)
 
 # Send
-tx_hash = await client.w3.eth.send_raw_transaction(signed.rawTransaction)
+tx_hash = await client.w3.eth.send_raw_transaction(signed.raw_transaction)
 print(f"Sent: {tx_hash.hex()}")
 
 # Wait for receipt

@@ -115,8 +115,8 @@ async def get_transfer_events(
         List of Transfer events
     """
     events = await contract.events.Transfer.get_logs(
-        fromBlock=from_block or "latest",
-        toBlock=to_block or "latest"
+        from_block=from_block or "latest",
+        to_block=to_block or "latest"
     )
     return [format_event(e) for e in events]
 ```
@@ -162,8 +162,8 @@ MAX_GAS_PRICE_GWEI = int(os.environ.get("MAX_GAS_PRICE_GWEI", "500"))
 The generated server requires these packages:
 
 ```
-mcp>=1.0.0
-web3>=6.0.0
+mcp>=1.0.0,<2
+web3>=7.0.0
 pydantic>=2.0.0
 python-dotenv>=1.0.0
 ```

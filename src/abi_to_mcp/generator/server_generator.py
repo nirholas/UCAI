@@ -174,7 +174,7 @@ class ServerGenerator:
     ) -> dict[str, Any]:
         """Build the template rendering context."""
         # Serialize ABI to JSON for embedding
-        abi_json = json.dumps(parsed.raw_abi, indent=2)
+        abi_json = json.dumps(self._with_abi_defaults(parsed.raw_abi), indent=2)
 
         # Create package name from server name
         package_name = self._to_package_name(server_name)
@@ -238,6 +238,24 @@ class ServerGenerator:
             content=content,
         )
 
+    @staticmethod
+    def _with_abi_defaults(raw_abi: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Fill in the event fields the ABI spec lets hand-written ABIs omit.
+
+        "anonymous" and each input's "indexed" default to false, but web3 7 reads them
+        as required keys, so event queries on an ABI without them raise KeyError.
+        """
+        entries = []
+        for entry in raw_abi:
+            if entry.get("type") == "event":
+                entry = {
+                    **entry,
+                    "anonymous": entry.get("anonymous", False),
+                    "inputs": [{**i, "indexed": i.get("indexed", False)} for i in entry.get("inputs", [])],
+                }
+            entries.append(entry)
+        return entries
+
     def _generate_pyproject(self, context: dict[str, Any]) -> GeneratedFile:
         """Generate the pyproject.toml file."""
         template = self.jinja_env.get_template("pyproject.toml.jinja2")
@@ -251,8 +269,8 @@ class ServerGenerator:
     def _generate_requirements(self) -> GeneratedFile:
         """Generate the requirements.txt file."""
         requirements = [
-            "mcp>=1.0.0",
-            "web3>=6.0.0",
+            "mcp>=1.0.0,<2",
+            "web3>=7.0.0",
             "pydantic>=2.0.0",
             "python-dotenv>=1.0.0",
         ]

@@ -213,13 +213,13 @@ def {{ tool.name }}(
     
     # Execute transaction for real
     signed = w3.eth.account.sign_transaction(tx, PRIVATE_KEY)
-    tx_hash = w3.eth.send_raw_transaction(signed.rawTransaction)
+    tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
     receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=120)
     
     return {
         "simulated": False,
         "success": receipt.status == 1,
-        "tx_hash": receipt.transactionHash.hex(),
+        "tx_hash": Web3.to_hex(receipt.transactionHash),
         "block_number": receipt.blockNumber,
         "gas_used": receipt.gasUsed,
         "effective_gas_price": receipt.effectiveGasPrice,
@@ -256,8 +256,8 @@ async def {{ resource.function_name }}(
         to_block = "latest"
     
     events = contract.events.{{ resource.original_name }}.get_logs(
-        fromBlock=from_block,
-        toBlock=to_block
+        from_block=from_block,
+        to_block=to_block
     )
     
     return [
@@ -266,7 +266,7 @@ async def {{ resource.function_name }}(
             "{{ field.name }}": event.args.get("{{ field.original_name }}"),
             {%- endfor %}
             "block_number": event.blockNumber,
-            "transaction_hash": event.transactionHash.hex(),
+            "transaction_hash": Web3.to_hex(event.transactionHash),
             "log_index": event.logIndex,
         }
         for event in events

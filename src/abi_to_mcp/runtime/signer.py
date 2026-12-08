@@ -4,6 +4,7 @@ import os
 from typing import Dict, Any, Optional
 from eth_account import Account
 from eth_account.signers.local import LocalAccount
+from eth_utils import to_hex
 
 from abi_to_mcp.core.exceptions import SignerError
 from abi_to_mcp.utils.logging import get_logger
@@ -101,7 +102,7 @@ class TransactionSigner:
             # Sign
             signed_message = self.account.sign_message(encoded_message)
 
-            return signed_message.signature.hex()
+            return to_hex(signed_message.signature)
 
         except Exception as e:
             raise SignerError(

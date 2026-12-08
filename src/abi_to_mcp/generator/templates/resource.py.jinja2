@@ -29,8 +29,8 @@ async def {{ resource.function_name }}(
         to_block = "latest"
 
     events = contract.events.{{ resource.original_name }}.get_logs(
-        fromBlock=from_block,
-        toBlock=to_block
+        from_block=from_block,
+        to_block=to_block
     )
 
     return [
@@ -39,7 +39,7 @@ async def {{ resource.function_name }}(
             "{{ field.name }}": event.args.get("{{ field.original_name }}"),
 {%- endfor %}
             "block_number": event.blockNumber,
-            "transaction_hash": event.transactionHash.hex(),
+            "transaction_hash": Web3.to_hex(event.transactionHash),
             "log_index": event.logIndex,
         }
         for event in events

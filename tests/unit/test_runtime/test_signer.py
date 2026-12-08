@@ -1,11 +1,12 @@
 """Tests for transaction signing module."""
 
-import pytest
 import os
-from unittest.mock import patch, Mock
+from unittest.mock import Mock, patch
 
-from abi_to_mcp.runtime.signer import TransactionSigner
+import pytest
+
 from abi_to_mcp.core.exceptions import SignerError
+from abi_to_mcp.runtime.signer import TransactionSigner
 
 
 class TestTransactionSigner:
@@ -82,11 +83,9 @@ class TestTransactionSigner:
         assert signer1.address != signer2.address
 """Tests for TransactionSigner with extended coverage."""
 
-from unittest.mock import MagicMock
 
 
-
-class TestTransactionSigner:
+class TestTransactionSignerBehaviour:
     """Tests for TransactionSigner."""
 
     @pytest.fixture
@@ -176,6 +175,23 @@ class TestTransactionSigner:
                 signature = signer.sign_message("Hello, World!")
                 
                 assert isinstance(signature, str)
+
+    def test_sign_message_returns_recoverable_0x_signature(self, valid_private_key):
+        """Sign with a real key: the result is 0x-prefixed and recovers to the signer.
+
+        HexBytes.hex() stopped adding the 0x prefix in web3 7, which made signatures
+        unusable for verifiers that expect a hex string literal.
+        """
+        from eth_account import Account
+        from eth_account.messages import encode_defunct
+
+        signer = TransactionSigner(private_key=valid_private_key)
+        signature = signer.sign_message("Hello, World!")
+
+        assert signature.startswith("0x")
+        assert len(signature) == 2 + 65 * 2
+        recovered = Account.recover_message(encode_defunct(text="Hello, World!"), signature=signature)
+        assert recovered == Account.from_key(valid_private_key).address
 
     def test_get_address(self, valid_private_key):
         """Get signer address."""

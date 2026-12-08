@@ -125,8 +125,8 @@ A complete MCP server with:
 ### requirements.txt
 
 ```
-mcp>=1.0.0
-web3>=6.0.0
+mcp>=1.0.0,<2
+web3>=7.0.0
 python-dotenv>=1.0.0
 ```
 
