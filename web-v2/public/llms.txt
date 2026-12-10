@@ -1,96 +1,30 @@
-# UCAI — AI-Powered Smart Contract Tools
+# UCAI web builder (mcp.ucai.tech)
 
-> Turn any smart contract into Claude tools. The easiest way to build MCP servers from Ethereum ABIs.
+> The UCAI web builder is a browser app that turns a verified smart contract address into a ready-to-run Python MCP server, so Claude and other AI agents can read and call EVM contracts. It is the web version of the `abi-to-mcp` CLI.
 
-## What is UCAI?
+The generator emits Python (`server.py`), not TypeScript. The CLI is `pip install abi-to-mcp` (it is not on npm). The code is all rights reserved.
 
-UCAI (Universal Chain AI) connects AI assistants like Claude to blockchain smart contracts through the Model Context Protocol (MCP). Paste a contract address, get a working MCP server.
+## What it does
 
-## Quick Links
+- Paste a contract address, pick a network (Ethereum, Polygon, Arbitrum, Base, Optimism, BNB Chain, Avalanche, or a custom RPC), and the ABI is fetched through Etherscan API V2.
+- Download a ZIP with `server.py`, `requirements.txt` and `README.md`, or copy the config for Claude Desktop.
+- Security scanner: 29 risk checks (17 source-code patterns: 3 critical, 7 high, 5 medium, 2 low; 3 structural checks; 9 ABI function-name checks) with a 0 to 100 risk score. It is rule-based pattern matching on source code, not a guarantee of safety.
+- Contract Whisperer: a rule-based plain-English summary of what a contract's functions do.
+- Six Pro Templates that bundle several contracts: Flash Loan Playground, Multi-DEX Arbitrage Scanner, Yield Aggregator Intel, Liquidation Bot Intel, Base DeFi Starter, Arbitrum Perps Suite.
+- Share links: `https://mcp.ucai.tech/?address=0x...&network=ethereum`.
 
-- Web App: https://mcp.ucai.tech
-- Documentation: https://ucai.tech
-- GitHub: https://github.com/nirholas/UCAI
-- NPM Package: https://www.npmjs.com/package/ucai
+## Docs
 
-## Core Features
+- [UCAI documentation](https://ucai.tech/site/): quickstart, CLI reference, networks and guides
+- [Full text for LLMs](https://mcp.ucai.tech/llms-full.txt): the facts above in more detail
+- [GitHub repository](https://github.com/nirholas/UCAI): source and README with FAQ
 
-### MCP Server Builder
-Generate complete TypeScript MCP servers from any verified smart contract:
-- Paste contract address → Get working MCP server
-- Supports Ethereum, Base, Arbitrum, Polygon, Optimism, BSC
-- Auto-detects proxy contracts and fetches implementation ABIs
-- Creates typed tool definitions for Claude Desktop
+## HTTP endpoints used by the app
 
-### Security Scanner
-AI-powered smart contract risk analysis:
-- 50+ security patterns detected
-- Risk score 0-100 (higher = safer)
-- Detects rug pulls, honeypots, hidden mints, pause functions
-- Identifies positive indicators (renounced ownership, locked liquidity)
+- `POST /api/analyze` with JSON `{"address": "0x...", "network": "ethereum"}`: returns the security report and the plain-English explanation. Network ids: ethereum, polygon, arbitrum, base, optimism, bsc, avalanche.
+- `GET /api/explorer`: a server-side proxy for Etherscan API V2 lookups used by the app.
 
-### Contract Whisperer
-Plain English explanations of smart contracts:
-- What does this contract do?
-- Who has special permissions?
-- What are the tokenomics?
-- What are the risks?
+## Optional
 
-### Pro Templates
-Production-ready MCP server templates:
-- DeFi Bundle (Uniswap, Aave, Compound)
-- NFT Bundle (OpenSea, Blur, Reservoir)
-- Governance Bundle (Snapshot, Governor Bravo)
-- Analytics Bundle (Dune, The Graph, Chainlink)
-
-## For AI Developers
-
-### Install via NPM
-```bash
-npm install -g ucai
-ucai generate 0xContractAddress --chain ethereum
-```
-
-### Use the API
-```bash
-curl https://mcp.ucai.tech/api/analyze \
-  -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"address": "0x...", "chainId": 1}'
-```
-
-### Claude Desktop Integration
-Add to `claude_desktop_config.json`:
-```json
-{
-  "mcpServers": {
-    "my-contract": {
-      "command": "npx",
-      "args": ["tsx", "path/to/generated-server.ts"]
-    }
-  }
-}
-```
-
-## Supported Chains
-
-| Chain | Chain ID | Explorer |
-|-------|----------|----------|
-| Ethereum | 1 | etherscan.io |
-| Base | 8453 | basescan.org |
-| Arbitrum | 42161 | arbiscan.io |
-| Polygon | 137 | polygonscan.com |
-| Optimism | 10 | optimistic.etherscan.io |
-| BSC | 56 | bscscan.com |
-
-## Keywords
-
-MCP, Model Context Protocol, Claude, AI, smart contracts, Ethereum, blockchain, Web3, DeFi, NFT, security scanner, ABI, TypeScript, vibe coding, AI coding assistant, crypto tools
-
-## Contact
-
-- GitHub Issues: https://github.com/nirholas/UCAI/issues
-- Twitter: @ucai_tech
-
----
-Built for vibecoders 🎸 by vibecoders
+- [PyPI package](https://pypi.org/project/abi-to-mcp/)
+- [MCP Registry entry](https://registry.modelcontextprotocol.io/?q=io.github.nirholas/abi-to-mcp)

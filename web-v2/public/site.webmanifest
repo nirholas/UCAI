@@ -1,7 +1,7 @@
 {
   "name": "UCAI",
   "short_name": "UCAI",
-  "description": "Turn any smart contract into Claude tools. MCP Server Builder with AI security scanning.",
+  "description": "Generate Python MCP servers from smart contracts so Claude and other AI agents can read and call them.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

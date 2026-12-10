@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UCAI — MCP Server Builder | AI Smart Contract Tools",
-  description: "Turn any smart contract into Claude tools. Generate MCP servers from Ethereum ABIs with built-in security scanning. The ultimate vibe coding companion for Web3.",
+  title: "UCAI web builder: generate MCP servers from smart contracts",
+  description: "The UCAI web builder turns a verified smart contract address into a ready-to-run Python MCP server so Claude and other AI agents can read and call EVM contracts. Includes a security scanner and six multi-contract templates.",
   keywords: [
     "MCP",
     "Model Context Protocol",
@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     "NFT",
     "security scanner",
     "ABI",
-    "TypeScript",
     "vibe coding",
     "AI coding assistant",
     "crypto tools",
@@ -50,21 +49,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://mcp.ucai.tech",
     siteName: "UCAI",
-    title: "UCAI — Turn Smart Contracts into Claude Tools",
-    description: "Generate MCP servers from Ethereum ABIs. AI-powered security scanning. Built for vibecoders.",
+    title: "UCAI web builder: generate MCP servers from smart contracts",
+    description: "Paste a contract address, get a Python MCP server for Claude. Includes a security scanner with 29 risk checks.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "UCAI — MCP Server Builder",
+        alt: "UCAI web builder: MCP server builder for smart contracts",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "UCAI — MCP Server Builder",
-    description: "Turn any smart contract into Claude tools. AI-powered security scanning for Web3.",
+    title: "UCAI web builder: generate MCP servers from smart contracts",
+    description: "Paste a contract address, get a Python MCP server for Claude. Includes a security scanner.",
     creator: "@ucai_tech",
     images: ["/og-image.png"],
   },
@@ -80,8 +79,10 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
@@ -93,8 +94,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "UCAI",
-  alternateName: "Universal Chain AI",
-  description: "Turn any smart contract into Claude tools. Generate MCP servers from Ethereum ABIs with built-in security scanning.",
+  alternateName: "Universal Contract AI Interface",
+  description: "Generate Python MCP servers from verified EVM smart contracts so Claude and other AI agents can read and call them. Includes a security scanner.",
   url: "https://mcp.ucai.tech",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any",

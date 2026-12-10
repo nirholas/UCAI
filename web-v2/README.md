@@ -1,17 +1,17 @@
 # UCAI Web Builder
 
-**[mcp.ucai.tech](https://mcp.ucai.tech)** — Generate MCP servers in your browser with AI-powered security scanning.
+**[mcp.ucai.tech](https://mcp.ucai.tech)**: Generate Python MCP servers in your browser, with a built-in security scanner.
 
 ## Features
 
-- 🛡️ **Security Scanner** — Detects 50+ smart contract risks (rug pulls, honeypots, hidden mints)
-- 📖 **Contract Whisperer** — Explains contracts in plain English
-- ⚡ **Pro Templates** — Pre-built bundles for Flash Loans, Arbitrage, Yield Aggregators
-- 🌙 **Dark/Light Mode** — Toggle between themes
-- 📥 **ZIP Download** — Complete server with `server.py`, `requirements.txt`, `README.md`
-- 🔗 **Share Links** — Send `?address=0x...&network=ethereum` to anyone
-- 💾 **Local Storage** — Save servers to your browser (wallet optional)
-- 📤 **Export/Import** — Backup your server list as JSON
+- 🛡️ **Security Scanner**: Runs 29 risk checks (rug pulls, honeypots, hidden mints)
+- 📖 **Contract Whisperer**: Explains contracts in plain English
+- ⚡ **Pro Templates**: Pre-built bundles for Flash Loans, Arbitrage, Yield Aggregators
+- 🌙 **Dark/Light Mode**: Toggle between themes
+- 📥 **ZIP Download**: Complete server with `server.py`, `requirements.txt`, `README.md`
+- 🔗 **Share Links**: Send `?address=0x...&network=ethereum` to anyone
+- 💾 **Local Storage**: Save servers to your browser (wallet optional)
+- 📤 **Export/Import**: Backup your server list as JSON
 
 ## Tech Stack
 
@@ -47,7 +47,7 @@ src/
     ├── contract-whisperer.ts   # Plain English explanations
     ├── generator.ts            # Python server generator
     ├── networks.ts             # Chain configs + ABI fetcher
-    ├── security-scanner.ts     # 50+ risk pattern detection
+    ├── security-scanner.ts     # 29 risk checks (patterns, structure, ABI names)
     └── templates.ts            # Pro template definitions
 ```
 
@@ -79,7 +79,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT — see [LICENSE](../LICENSE).
+MIT: see [LICENSE](../LICENSE).
 
 ## Deploy on Vercel
 
