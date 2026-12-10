@@ -1,0 +1,15 @@
+title: UCAI
+description: UCAI (abi-to-mcp) is a Python CLI that generates MCP servers from smart contract ABIs or addresses so Claude and other AI agents can read and call EVM contracts.
+url: https://ucai.tech
+lang: en
+
+# Dotfolders and underscore files are skipped by Jekyll unless listed here.
+include:
+  - .well-known
+  - _redirects
+
+# docs/docs is the mkdocs source and its prebuilt output is docs/site (served at /site/).
+exclude:
+  - docs
+  - mkdocs.yml
+  - deploy-cloudflare.md

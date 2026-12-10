@@ -1,0 +1,52 @@
+# UCAI (abi-to-mcp)
+
+> UCAI (Universal Contract AI Interface) is a Python command-line tool that turns a smart contract ABI, or a contract address, into a ready-to-run MCP server, so Claude and other AI agents can read and call EVM contracts.
+
+This file restates the facts in the repository README at https://github.com/nirholas/UCAI.
+
+## Install and first run
+
+    pip install abi-to-mcp
+    abi-to-mcp generate 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D -o ./uniswap-server
+    cd uniswap-server && pip install -r requirements.txt && python server.py
+
+Requirements: Python 3.10 or newer. Package: https://pypi.org/project/abi-to-mcp/ (version 0.1.0). Not published on npm.
+
+The generated project contains server.py, config.py, requirements.txt, README.md, pyproject.toml and .env.example. Each ABI function becomes an MCP tool named in snake_case (the Uniswap V2 router yields 28 tools, the ETH2 deposit contract yields 9). Events are exposed as resources. Write calls are simulated before sending unless generated with --no-simulate, and --read-only leaves write tools out.
+
+## ABI sources
+
+1. A local ABI JSON file (pass the path, plus --address).
+2. Etherscan API V2: one free API key (ETHERSCAN_API_KEY) works for every chain Etherscan covers. Proxy contracts (EIP-1967, implementation(), EIP-1167) resolve to the implementation ABI.
+3. Sourcify: no key. Used automatically when Etherscan has no key or does not have the contract verified.
+
+## Commands
+
+- abi-to-mcp generate SOURCE: options -o/--output, -n/--network (default mainnet), -a/--address, --name, --read-only, --events/--no-events, --simulate/--no-simulate, -f/--force
+- abi-to-mcp inspect SOURCE: list what would be generated
+- abi-to-mcp validate SOURCE: check an ABI
+- abi-to-mcp serve [DIR]: run a generated server (-t stdio or http, -p port)
+- abi-to-mcp networks: list network presets
+
+## Networks
+
+mainnet (1), sepolia (11155111), goerli (5, deprecated), polygon (137), arbitrum (42161), optimism (10), base (8453), bsc (56), avalanche (43114), fantom (250). Etherscan V2 does not list goerli or fantom, so those use Sourcify. EVM only.
+
+## Configuration of a generated server
+
+Environment variables: RPC_URL (optional, defaults to the network's public RPC), CONTRACT_ADDRESS (optional override), PRIVATE_KEY (only for write calls; read from the environment or a local .env file, never from the command line).
+
+## Web builder
+
+https://mcp.ucai.tech is a Next.js app (web-v2/ in the repository) that generates the same kind of server in the browser. It also has a security scanner with 20 risk checks, a plain-English contract explainer and six multi-contract Pro Templates. It is separate from the CLI.
+
+## License
+
+All rights reserved. See https://github.com/nirholas/UCAI/blob/main/LICENSE. The code is not open source.
+
+## Links
+
+- Repository: https://github.com/nirholas/UCAI
+- Documentation: https://ucai.tech
+- Web builder: https://mcp.ucai.tech
+- Security: https://github.com/nirholas/UCAI/security/advisories

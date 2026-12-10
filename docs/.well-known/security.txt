@@ -1,0 +1,6 @@
+Contact: https://github.com/nirholas/UCAI/security/advisories/new
+Contact: mailto:contact@nirholas.dev
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ucai.tech/.well-known/security.txt
+Policy: https://github.com/nirholas/UCAI/blob/main/SECURITY.md

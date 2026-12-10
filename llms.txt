@@ -9,7 +9,7 @@ ABIs come from a local file, Etherscan API V2 (needs a free `ETHERSCAN_API_KEY`)
 ## Docs
 
 - [README](https://github.com/nirholas/UCAI/blob/main/README.md): install, quick start, CLI reference, FAQ
-- [Documentation site](https://ucai.tech): getting started and examples
+- [Documentation site](https://ucai.tech/site/): quickstart, CLI reference, networks and guides
 - [Full text for LLMs](https://ucai.tech/llms-full.txt): the README facts in one file
 - [Security policy](https://github.com/nirholas/UCAI/blob/main/SECURITY.md): how to report a vulnerability
 

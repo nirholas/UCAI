@@ -1,0 +1,25 @@
+# UCAI (abi-to-mcp)
+
+> UCAI (Universal Contract AI Interface) is a Python command-line tool that turns a smart contract ABI, or a contract address, into a ready-to-run MCP server, so Claude and other AI agents can read and call EVM contracts. The PyPI package is `abi-to-mcp`.
+
+Install with `pip install abi-to-mcp` (Python 3.10 or newer). It is not published on npm. The code is all rights reserved (see LICENSE). A browser version of the generator lives at https://mcp.ucai.tech.
+
+ABIs come from a local file, Etherscan API V2 (needs a free `ETHERSCAN_API_KEY`) or Sourcify (no key). Built-in network presets: mainnet, sepolia, goerli, polygon, arbitrum, optimism, base, bsc, avalanche, fantom. EVM only, no Solana.
+
+## Docs
+
+- [README](https://github.com/nirholas/UCAI/blob/main/README.md): install, quick start, CLI reference, FAQ
+- [Documentation site](https://ucai.tech/site/): quickstart, CLI reference, networks and guides
+- [Full text for LLMs](https://ucai.tech/llms-full.txt): the README facts in one file
+- [Security policy](https://github.com/nirholas/UCAI/blob/main/SECURITY.md): how to report a vulnerability
+
+## Tools
+
+- [Web builder](https://mcp.ucai.tech): generate a server in the browser, with a security scanner (20 checks), a plain-English contract explainer and six multi-contract templates
+- [PyPI package](https://pypi.org/project/abi-to-mcp/): the CLI
+- [MCP Registry entry](https://registry.modelcontextprotocol.io/?q=io.github.nirholas/abi-to-mcp): `io.github.nirholas/abi-to-mcp`
+
+## Source
+
+- [GitHub repository](https://github.com/nirholas/UCAI)
+- [Changelog](https://github.com/nirholas/UCAI/blob/main/CHANGELOG.md)
