@@ -3,9 +3,8 @@
 This module handles fetching ABIs from Sourcify.
 """
 
-import json
 import re
-from typing import Optional, Dict, Any, List
+from typing import Optional, Dict, Any
 
 try:
     import httpx
@@ -28,14 +27,14 @@ class SourcifyFetcher(ABIFetcher):
     SOURCIFY_API = "https://sourcify.dev/server"
     ADDRESS_PATTERN = re.compile(r"^0x[a-fA-F0-9]{40}$")
 
-    def __init__(self):
-        """Initialize Sourcify fetcher."""
+    def __init__(self, client: Optional["httpx.AsyncClient"] = None):
+        """Initialize Sourcify fetcher, optionally with a preconfigured HTTP client."""
         if httpx is None:
             raise ImportError(
                 "httpx is required for Sourcify fetcher. Install with: pip install httpx"
             )
 
-        self.client = httpx.AsyncClient(timeout=30.0)
+        self.client = client or httpx.AsyncClient(timeout=30.0)
 
     async def fetch(
         self, source: str, chain_id: int = 1, network: Optional[str] = None, **kwargs
@@ -60,95 +59,53 @@ class SourcifyFetcher(ABIFetcher):
         if network and network in NETWORKS:
             chain_id = NETWORKS[network]["chain_id"]
 
-        # Try full match first
-        try:
-            result = await self._fetch_match(address, chain_id, "full_match")
-            if result:
-                return result
-        except ABINotFoundError:
-            pass
-
-        # Try partial match
-        try:
-            result = await self._fetch_match(address, chain_id, "partial_match")
-            if result:
-                return result
-        except ABINotFoundError:
-            pass
-
-        raise ABINotFoundError(
-            source=address,
-            reason=f"Contract not found on Sourcify (chain_id: {chain_id})",
-            network=network,
-        )
-
-    async def _fetch_match(
-        self, address: str, chain_id: int, match_type: str
-    ) -> Optional[FetchResult]:
-        """Fetch contract files from Sourcify."""
-        url = f"{self.SOURCIFY_API}/files/{match_type}/{chain_id}/{address}"
+        url = f"{self.SOURCIFY_API}/v2/contract/{chain_id}/{address}"
 
         try:
-            response = await self.client.get(url)
-
+            response = await self.client.get(url, params={"fields": "abi,metadata,sources"})
             if response.status_code == 404:
-                raise ABINotFoundError(source=address, reason=f"No {match_type} found")
-
+                raise ABINotFoundError(
+                    source=address,
+                    reason=f"Contract not found on Sourcify (chain_id: {chain_id})",
+                    network=network,
+                )
             response.raise_for_status()
-            files = response.json()
-
+            body = response.json()
         except httpx.HTTPStatusError as e:
-            if e.response.status_code == 404:
-                raise ABINotFoundError(source=address, reason=f"No {match_type} found") from e
             raise NetworkError(
                 f"HTTP error: {e}", url=url, status_code=e.response.status_code
             ) from e
         except httpx.RequestError as e:
             raise NetworkError(f"Request failed: {e}", url=url) from e
 
-        return self._parse_files(files, address)
+        return self._parse_contract(body, address, chain_id, network)
 
-    def _parse_files(self, files: List[Dict[str, Any]], address: str) -> FetchResult:
-        """Parse Sourcify files to extract ABI."""
-        abi = None
-        contract_name = None
-        compiler_version = None
-        source_code = {}
-
-        for file in files:
-            name = file.get("name", "")
-            content = file.get("content", "")
-
-            if name == "metadata.json":
-                try:
-                    if isinstance(content, str):
-                        metadata = json.loads(content)
-                    else:
-                        metadata = content
-
-                    if "output" in metadata and "abi" in metadata["output"]:
-                        abi = metadata["output"]["abi"]
-
-                    if "compiler" in metadata:
-                        compiler_version = metadata["compiler"].get("version")
-
-                    if "settings" in metadata and "compilationTarget" in metadata["settings"]:
-                        targets = metadata["settings"]["compilationTarget"]
-                        if targets:
-                            contract_name = list(targets.values())[0]
-
-                except json.JSONDecodeError:
-                    pass
-
-            elif name.endswith(".sol"):
-                source_code[name] = content
-
+    def _parse_contract(
+        self, body: Dict[str, Any], address: str, chain_id: int, network: Optional[str]
+    ) -> FetchResult:
+        """Build a FetchResult from a Sourcify v2 contract response."""
+        abi = body.get("abi")
         if not abi:
-            raise ABINotFoundError(source=address, reason="No ABI found in Sourcify files")
+            raise ABINotFoundError(
+                source=address,
+                reason=f"No ABI on Sourcify (chain_id: {chain_id})",
+                network=network,
+            )
 
+        metadata = body.get("metadata") or {}
+        compiler_version = (metadata.get("compiler") or {}).get("version")
+
+        contract_name = None
+        targets = (metadata.get("settings") or {}).get("compilationTarget") or {}
+        if targets:
+            contract_name = list(targets.values())[0]
+
+        sources = body.get("sources") or {}
         full_source = None
-        if source_code:
-            full_source = "\n\n".join([f"// {name}\n{code}" for name, code in source_code.items()])
+        if sources:
+            full_source = "\n\n".join(
+                f"// {name}\n{(file or {}).get('content', '')}" for name, file in sources.items()
+            )
 
         return FetchResult(
             abi=abi,

@@ -1,12 +1,9 @@
-"""Fetcher registry module.
-
-AGENT 2: This file needs full implementation. See AGENTS.md for requirements.
-"""
+"""Fetcher registry module: picks the fetcher for a source and falls back between them."""
 
 from typing import List, Optional, Dict, Any
 from abi_to_mcp.fetchers.base import ABIFetcher
 from abi_to_mcp.core.models import FetchResult
-from abi_to_mcp.core.exceptions import ABINotFoundError
+from abi_to_mcp.core.exceptions import ABINotFoundError, ContractNotVerifiedError
 
 
 class FetcherRegistry:
@@ -28,7 +25,11 @@ class FetcherRegistry:
 
     async def fetch(self, source: str, **kwargs) -> FetchResult:
         """
-        Fetch from appropriate source with fallback.
+        Fetch from the first fetcher that can serve the source.
+
+        For contract addresses every matching fetcher is tried in registration
+        order, so an explorer that cannot serve a contract (no API key, not
+        verified, rate limited) falls through to the next source such as Sourcify.
 
         Args:
             source: Source identifier
@@ -40,34 +41,27 @@ class FetcherRegistry:
         Raises:
             ABINotFoundError: If no fetcher can retrieve the ABI
         """
-        # Try fetcher that can handle the source
-        fetcher = self.get_fetcher(source)
-        if fetcher:
+        is_address = source.startswith("0x") and len(source) == 42
+        candidates = [f for f in self.fetchers if f.can_handle(source)]
+
+        if not candidates:
+            raise ABINotFoundError(source, "No fetcher can handle this source")
+
+        if not is_address:
+            return await candidates[0].fetch(source, **kwargs)
+
+        errors = []
+        for fetcher in candidates:
             try:
                 return await fetcher.fetch(source, **kwargs)
-            except ABINotFoundError:
-                # For addresses, try fallback fetchers
-                if source.startswith("0x") and len(source) == 42:
-                    pass  # Continue to fallback
-                else:
-                    raise
+            except ABINotFoundError as e:
+                errors.append(f"{fetcher.__class__.__name__}: {e.reason}")
+            except ContractNotVerifiedError as e:
+                errors.append(f"{fetcher.__class__.__name__}: {e}")
+            except Exception as e:
+                errors.append(f"{fetcher.__class__.__name__}: {str(e)}")
 
-        # For Ethereum addresses, try all address-based fetchers as fallback
-        if source.startswith("0x") and len(source) == 42:
-            errors = []
-            for fetcher in self.fetchers:
-                if fetcher.can_handle(source):
-                    try:
-                        return await fetcher.fetch(source, **kwargs)
-                    except ABINotFoundError as e:
-                        errors.append(f"{fetcher.__class__.__name__}: {e.reason}")
-                    except Exception as e:
-                        errors.append(f"{fetcher.__class__.__name__}: {str(e)}")
-
-            if errors:
-                raise ABINotFoundError(source, f"All fetchers failed. Errors: {'; '.join(errors)}")
-
-        raise ABINotFoundError(source, "No fetcher can handle this source")
+        raise ABINotFoundError(source, f"All fetchers failed. Errors: {'; '.join(errors)}")
 
 
 def create_default_registry(api_keys: Optional[Dict[str, str]] = None) -> FetcherRegistry:
