@@ -74,12 +74,9 @@ result = await registry.fetch(
     network="mainnet"
 )
 
-# From Sourcify
-result = await registry.fetch(
-    "0x...",
-    chain_id=137,
-    prefer_sourcify=True
-)
+# From Sourcify (no key needed). The registry tries Etherscan first and
+# falls back to Sourcify when there is no key or the contract is unverified.
+result = await registry.fetch("0x...", network="polygon")
 ```
 
 ---

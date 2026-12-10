@@ -1,17 +1,17 @@
 ---
 title: Web Builder
-description: Generate MCP servers in your browser — no installation required
+description: Generate MCP servers in your browser, no installation required
 ---
 
 # Web Builder
 
-**[mcp.ucai.tech](https://mcp.ucai.tech)** — Generate MCP servers directly in your browser, with built-in security scanning and plain English contract explanations.
+**[mcp.ucai.tech](https://mcp.ucai.tech)**, Generate MCP servers directly in your browser, with built-in security scanning and plain English contract explanations.
 
 ## Features
 
 ### 🛡️ Security Scanner
 
-Before creating an MCP server, the security scanner analyzes the contract for **50+ risk patterns**:
+Before creating an MCP server, the security scanner runs **20 risk checks** on the contract:
 
 - **Critical risks:** `selfdestruct`, arbitrary `delegatecall`, `tx.origin` auth
 - **High risks:** Hidden mint functions, pause/freeze, blacklists, adjustable fees
@@ -52,12 +52,12 @@ Pre-built multi-contract bundles for advanced use cases:
 
 ### 🔧 Custom Contract Builder
 
-1. **Connect wallet** (optional) — Saves your servers to localStorage
-2. **Select network** — Ethereum, Polygon, Arbitrum, Base, Optimism, BSC, Avalanche
-3. **Enter contract address** — Or paste an ABI
-4. **Fetch ABI** — Automatically retrieves from block explorer
-5. **Security scan** — Auto-runs after fetching ABI
-6. **Download** — ZIP with `server.py`, `requirements.txt`, `README.md`
+1. **Connect wallet** (optional), Saves your servers to localStorage
+2. **Select network**, Ethereum, Polygon, Arbitrum, Base, Optimism, BSC, Avalanche
+3. **Enter contract address**, Or paste an ABI
+4. **Fetch ABI**, Automatically retrieves from block explorer
+5. **Security scan**, Auto-runs after fetching ABI
+6. **Download**, ZIP with `server.py`, `requirements.txt`, `README.md`
 
 ## Usage
 
@@ -87,8 +87,8 @@ https://mcp.ucai.tech?address=0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D&network
 ```
 
 Parameters:
-- `address` — Contract address
-- `network` — Network ID (ethereum, polygon, arbitrum, base, optimism, bsc, avalanche)
+- `address`, Contract address
+- `network`, Network ID (ethereum, polygon, arbitrum, base, optimism, bsc, avalanche)
 
 ### Dark/Light Mode
 
@@ -194,7 +194,7 @@ Analyzes a contract for security risks and generates explanations.
 
 ## Privacy
 
-- **No backend storage** — All server configs are stored in your browser's localStorage
-- **Wallet optional** — Connect only if you want to save servers across sessions
-- **No tracking** — We don't track which contracts you analyze
-- **Open source** — [View the code on GitHub](https://github.com/nirholas/UCAI/tree/main/web-v2)
+- **No backend storage**, All server configs are stored in your browser's localStorage
+- **Wallet optional**, Connect only if you want to save servers across sessions
+- **No tracking**, We don't track which contracts you analyze
+- **Open source**, [View the code on GitHub](https://github.com/nirholas/UCAI/tree/main/web-v2)

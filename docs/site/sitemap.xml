@@ -1,171 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://ucai.tech/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/changelog/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/changelog/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/cli/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/cli/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/core/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/core/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/fetchers/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/fetchers/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/generator/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/generator/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/mapper/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/mapper/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/parser/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/parser/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/runtime/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/runtime/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/api/utils/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/api/utils/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/cli/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/cli/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/cli/generate/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/cli/generate/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/cli/inspect/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/cli/inspect/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/cli/serve/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/cli/serve/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/cli/validate/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/cli/validate/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/events/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/events/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/safety/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/safety/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/security-scanner/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/security-scanner/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/tool-types/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/tool-types/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/concepts/type-mapping/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/concepts/type-mapping/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/contributing/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/contributing/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/contributing/architecture/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/contributing/architecture/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/contributing/development/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/contributing/development/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/contributing/testing/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/contributing/testing/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/getting-started/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/getting-started/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/getting-started/first-server/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/getting-started/first-server/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/getting-started/installation/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/getting-started/installation/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/getting-started/quickstart/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/getting-started/quickstart/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/claude-desktop/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/claude-desktop/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/custom-network/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/custom-network/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/defi-protocol/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/defi-protocol/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/erc20-token/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/erc20-token/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/nft-collection/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/nft-collection/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/guides/web-builder/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/guides/web-builder/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/reference/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/reference/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/reference/erc-standards/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/reference/erc-standards/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/reference/errors/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/reference/errors/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/reference/networks/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/reference/networks/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://ucai.tech/reference/type-table/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <loc>https://ucai.tech/site/reference/type-table/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>

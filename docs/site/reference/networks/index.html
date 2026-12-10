@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Complete list of supported networks and their configuration">
+        <meta name="description" content="The ten EVM network presets built into abi-to-mcp, with chain IDs, default RPC endpoints and explorer coverage">
       
       
         <meta name="author" content="nirholas">
       
       
-        <link rel="canonical" href="https://ucai.tech/reference/networks/">
+        <link rel="canonical" href="https://ucai.tech/site/reference/networks/">
       
       
         <link rel="prev" href="../">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1848,74 +1848,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#mainnets" class="md-nav__link">
+  <a href="#how-the-abi-is-fetched" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mainnets
+        How the ABI is fetched
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testnets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Testnets
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-2-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 Networks
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network Configuration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network Configuration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#default-rpc-endpoints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default RPC Endpoints
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1923,130 +1862,19 @@
   <a href="#usage-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Usage Examples
+        Usage examples
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Usage Examples">
+    <nav class="md-nav" aria-label="Usage examples">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#generate-for-different-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Generate for Different Networks
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#custom-rpc-url" class="md-nav__link">
     <span class="md-ellipsis">
       
         Custom RPC URL
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-details" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network Details
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network Details">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ethereum-mainnet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ethereum Mainnet
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#polygon" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Polygon
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arbitrum-one" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Arbitrum One
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#optimism" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Optimism
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#base" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Base
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#adding-custom-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Adding Custom Networks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Adding Custom Networks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuration-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration File
       
     </span>
   </a>
@@ -2378,74 +2206,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#mainnets" class="md-nav__link">
+  <a href="#how-the-abi-is-fetched" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mainnets
+        How the ABI is fetched
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testnets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Testnets
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-2-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 Networks
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network Configuration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network Configuration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#default-rpc-endpoints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default RPC Endpoints
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2453,130 +2220,19 @@
   <a href="#usage-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Usage Examples
+        Usage examples
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Usage Examples">
+    <nav class="md-nav" aria-label="Usage examples">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#generate-for-different-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Generate for Different Networks
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#custom-rpc-url" class="md-nav__link">
     <span class="md-ellipsis">
       
         Custom RPC URL
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-details" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network Details
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network Details">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ethereum-mainnet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ethereum Mainnet
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#polygon" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Polygon
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arbitrum-one" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Arbitrum One
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#optimism" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Optimism
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#base" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Base
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#adding-custom-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Adding Custom Networks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Adding Custom Networks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuration-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration File
       
     </span>
   </a>
@@ -2609,343 +2265,134 @@
 
 
 <h1 id="supported-networks">Supported Networks<a class="headerlink" href="#supported-networks" title="Permanent link">&para;</a></h1>
-<p>abi-to-mcp supports many EVM-compatible networks out of the box.</p>
-<h2 id="mainnets">Mainnets<a class="headerlink" href="#mainnets" title="Permanent link">&para;</a></h2>
+<p>abi-to-mcp has presets for ten EVM networks. Run <code>abi-to-mcp networks</code> to list them. Pass one with <code>-n/--network</code> (default <code>mainnet</code>).</p>
 <table>
 <thead>
 <tr>
 <th>Network</th>
 <th>Chain ID</th>
-<th>CLI Flag</th>
-<th>Explorer API</th>
+<th>CLI flag</th>
+<th>Currency</th>
+<th>Default RPC</th>
+<th>Explorer</th>
+<th>Etherscan API V2</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ethereum</td>
+<td>Ethereum Mainnet</td>
 <td>1</td>
 <td><code>mainnet</code></td>
-<td>api.etherscan.io</td>
+<td>ETH</td>
+<td><code>https://eth.llamarpc.com</code></td>
+<td>https://etherscan.io</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Polygon</td>
+<td>Sepolia Testnet</td>
+<td>11155111</td>
+<td><code>sepolia</code></td>
+<td>ETH</td>
+<td><code>https://rpc.sepolia.org</code></td>
+<td>https://sepolia.etherscan.io</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Goerli Testnet</td>
+<td>5</td>
+<td><code>goerli</code></td>
+<td>ETH</td>
+<td><code>https://rpc.ankr.com/eth_goerli</code></td>
+<td>https://goerli.etherscan.io</td>
+<td>No (Sourcify only)</td>
+</tr>
+<tr>
+<td>Polygon Mainnet</td>
 <td>137</td>
 <td><code>polygon</code></td>
-<td>api.polygonscan.com</td>
+<td>MATIC</td>
+<td><code>https://polygon-rpc.com</code></td>
+<td>https://polygonscan.com</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Arbitrum One</td>
 <td>42161</td>
 <td><code>arbitrum</code></td>
-<td>api.arbiscan.io</td>
+<td>ETH</td>
+<td><code>https://arb1.arbitrum.io/rpc</code></td>
+<td>https://arbiscan.io</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Optimism</td>
+<td>Optimism Mainnet</td>
 <td>10</td>
 <td><code>optimism</code></td>
-<td>api-optimistic.etherscan.io</td>
+<td>ETH</td>
+<td><code>https://mainnet.optimism.io</code></td>
+<td>https://optimistic.etherscan.io</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Base</td>
+<td>Base Mainnet</td>
 <td>8453</td>
 <td><code>base</code></td>
-<td>api.basescan.org</td>
+<td>ETH</td>
+<td><code>https://mainnet.base.org</code></td>
+<td>https://basescan.org</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>BNB Smart Chain</td>
 <td>56</td>
 <td><code>bsc</code></td>
-<td>api.bscscan.com</td>
+<td>BNB</td>
+<td><code>https://bsc-dataseed.binance.org</code></td>
+<td>https://bscscan.com</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Avalanche C-Chain</td>
 <td>43114</td>
 <td><code>avalanche</code></td>
-<td>api.snowtrace.io</td>
+<td>AVAX</td>
+<td><code>https://api.avax.network/ext/bc/C/rpc</code></td>
+<td>https://snowtrace.io</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Fantom</td>
+<td>Fantom Opera</td>
 <td>250</td>
 <td><code>fantom</code></td>
-<td>api.ftmscan.com</td>
-</tr>
-<tr>
-<td>Gnosis</td>
-<td>100</td>
-<td><code>gnosis</code></td>
-<td>api.gnosisscan.io</td>
+<td>FTM</td>
+<td><code>https://rpc.ftm.tools</code></td>
+<td>https://ftmscan.com</td>
+<td>No (Sourcify only)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="testnets">Testnets<a class="headerlink" href="#testnets" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Network</th>
-<th>Chain ID</th>
-<th>CLI Flag</th>
-<th>Explorer API</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sepolia</td>
-<td>11155111</td>
-<td><code>sepolia</code></td>
-<td>api-sepolia.etherscan.io</td>
-</tr>
-<tr>
-<td>Goerli (deprecated)</td>
-<td>5</td>
-<td><code>goerli</code></td>
-<td>api-goerli.etherscan.io</td>
-</tr>
-<tr>
-<td>Mumbai</td>
-<td>80001</td>
-<td><code>mumbai</code></td>
-<td>api-testnet.polygonscan.com</td>
-</tr>
-<tr>
-<td>Arbitrum Sepolia</td>
-<td>421614</td>
-<td><code>arbitrum-sepolia</code></td>
-<td>api-sepolia.arbiscan.io</td>
-</tr>
-<tr>
-<td>Optimism Sepolia</td>
-<td>11155420</td>
-<td><code>optimism-sepolia</code></td>
-<td>api-sepolia-optimistic.etherscan.io</td>
-</tr>
-<tr>
-<td>Base Sepolia</td>
-<td>84532</td>
-<td><code>base-sepolia</code></td>
-<td>api-sepolia.basescan.org</td>
-</tr>
-</tbody>
-</table>
-<h2 id="layer-2-networks">Layer 2 Networks<a class="headerlink" href="#layer-2-networks" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Network</th>
-<th>Chain ID</th>
-<th>CLI Flag</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Arbitrum One</td>
-<td>42161</td>
-<td><code>arbitrum</code></td>
-<td>Optimistic Rollup</td>
-</tr>
-<tr>
-<td>Optimism</td>
-<td>10</td>
-<td><code>optimism</code></td>
-<td>Optimistic Rollup</td>
-</tr>
-<tr>
-<td>Base</td>
-<td>8453</td>
-<td><code>base</code></td>
-<td>Optimistic Rollup</td>
-</tr>
-<tr>
-<td>zkSync Era</td>
-<td>324</td>
-<td><code>zksync</code></td>
-<td>ZK Rollup</td>
-</tr>
-<tr>
-<td>Polygon zkEVM</td>
-<td>1101</td>
-<td><code>polygon-zkevm</code></td>
-<td>ZK Rollup</td>
-</tr>
-<tr>
-<td>Linea</td>
-<td>59144</td>
-<td><code>linea</code></td>
-<td>ZK Rollup</td>
-</tr>
-</tbody>
-</table>
-<h2 id="network-configuration">Network Configuration<a class="headerlink" href="#network-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h3>
-<p>Each network can use specific API key environment variables:</p>
-<table>
-<thead>
-<tr>
-<th>Network</th>
-<th>API Key Variable</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ethereum</td>
-<td><code>ETHERSCAN_API_KEY</code></td>
-</tr>
-<tr>
-<td>Polygon</td>
-<td><code>POLYGONSCAN_API_KEY</code></td>
-</tr>
-<tr>
-<td>Arbitrum</td>
-<td><code>ARBISCAN_API_KEY</code></td>
-</tr>
-<tr>
-<td>Optimism</td>
-<td><code>OPTIMISM_API_KEY</code></td>
-</tr>
-<tr>
-<td>Base</td>
-<td><code>BASESCAN_API_KEY</code></td>
-</tr>
-<tr>
-<td>BSC</td>
-<td><code>BSCSCAN_API_KEY</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="default-rpc-endpoints">Default RPC Endpoints<a class="headerlink" href="#default-rpc-endpoints" title="Permanent link">&para;</a></h3>
+<p>Goerli is deprecated. Etherscan API V2 does not list Goerli or Fantom, so for those the ABI comes from <a href="https://sourcify.dev">Sourcify</a> instead. Other chains: see the <a href="../../guides/custom-network/">Custom Network Guide</a>.</p>
 <div class="admonition warning">
-<p class="admonition-title">Rate Limits</p>
-<p>Default public endpoints have rate limits. For production, use dedicated providers like Alchemy, Infura, or QuickNode.</p>
+<p class="admonition-title">Rate limits</p>
+<p>The default public RPC endpoints are rate limited. For anything beyond trying it out, set <code>RPC_URL</code> to a dedicated provider such as Alchemy, Infura or QuickNode.</p>
 </div>
-<table>
-<thead>
-<tr>
-<th>Network</th>
-<th>Default RPC</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ethereum</td>
-<td><code>https://eth.llamarpc.com</code></td>
-</tr>
-<tr>
-<td>Polygon</td>
-<td><code>https://polygon.llamarpc.com</code></td>
-</tr>
-<tr>
-<td>Arbitrum</td>
-<td><code>https://arb1.arbitrum.io/rpc</code></td>
-</tr>
-<tr>
-<td>Optimism</td>
-<td><code>https://mainnet.optimism.io</code></td>
-</tr>
-<tr>
-<td>Base</td>
-<td><code>https://mainnet.base.org</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="usage-examples">Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
-<h3 id="generate-for-different-networks">Generate for Different Networks<a class="headerlink" href="#generate-for-different-networks" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Ethereum mainnet (default)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>mainnet
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Polygon</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>polygon
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Arbitrum</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>arbitrum
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Base</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>base
+<h2 id="how-the-abi-is-fetched">How the ABI is fetched<a class="headerlink" href="#how-the-abi-is-fetched" title="Permanent link">&para;</a></h2>
+<p>When you generate from an address, abi-to-mcp asks Etherscan API V2 first, then Sourcify:</p>
+<ul>
+<li><strong>Etherscan API V2</strong> (<code>https://api.etherscan.io/v2/api?chainid=...</code>) needs a free API key. One <code>ETHERSCAN_API_KEY</code> works for every chain V2 lists. The legacy per-chain names <code>POLYGONSCAN_API_KEY</code>, <code>ARBISCAN_API_KEY</code>, <code>OPTIMISM_API_KEY</code>, <code>BASESCAN_API_KEY</code> and <code>BSCSCAN_API_KEY</code> are still read.</li>
+<li><strong>Sourcify</strong> needs no key. It is used automatically when there is no Etherscan key or Etherscan does not have the contract verified.</li>
+</ul>
+<p>A local ABI file needs neither: <code>abi-to-mcp generate ./abi.json -a 0x... -n polygon</code>.</p>
+<h2 id="usage-examples">Usage examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>mainnet<span class="w">     </span><span class="c1"># Ethereum (default)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>polygon
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>arbitrum
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>base
 </span></code></pre></div>
 <h3 id="custom-rpc-url">Custom RPC URL<a class="headerlink" href="#custom-rpc-url" title="Permanent link">&para;</a></h3>
-<p>Override the default RPC in your <code>.env</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Use Alchemy</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://eth-mainnet.g.alchemy.com/v2/YOUR-KEY
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Use Infura</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://mainnet.infura.io/v3/YOUR-KEY
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Use QuickNode</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://your-endpoint.quiknode.pro/YOUR-KEY/
-</span></code></pre></div>
-<h2 id="network-details">Network Details<a class="headerlink" href="#network-details" title="Permanent link">&para;</a></h2>
-<h3 id="ethereum-mainnet">Ethereum Mainnet<a class="headerlink" href="#ethereum-mainnet" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ethereum Mainnet</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">chain_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">currency</span><span class="p">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ether</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ETH</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nt">block_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~12 seconds</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nt">explorer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://etherscan.io</span>
-</span></code></pre></div>
-<h3 id="polygon">Polygon<a class="headerlink" href="#polygon" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Polygon</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">chain_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">137</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">currency</span><span class="p">:</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MATIC</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MATIC</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nt">block_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~2 seconds</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nt">explorer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://polygonscan.com</span>
-</span></code></pre></div>
-<h3 id="arbitrum-one">Arbitrum One<a class="headerlink" href="#arbitrum-one" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Arbitrum One</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">chain_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42161</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">currency</span><span class="p">:</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ether</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ETH</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nt">block_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~0.25 seconds</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nt">explorer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://arbiscan.io</span>
-</span></code></pre></div>
-<h3 id="optimism">Optimism<a class="headerlink" href="#optimism" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Optimism</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">chain_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">currency</span><span class="p">:</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ether</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ETH</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nt">block_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~2 seconds</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nt">explorer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://optimistic.etherscan.io</span>
-</span></code></pre></div>
-<h3 id="base">Base<a class="headerlink" href="#base" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Base</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">chain_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8453</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">currency</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ether</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ETH</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nt">decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nt">block_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~2 seconds</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nt">explorer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://basescan.org</span>
-</span></code></pre></div>
-<h2 id="adding-custom-networks">Adding Custom Networks<a class="headerlink" href="#adding-custom-networks" title="Permanent link">&para;</a></h2>
-<p>See the <a href="../../guides/custom-network/">Custom Network Guide</a> for adding networks not listed here.</p>
-<h3 id="configuration-file">Configuration File<a class="headerlink" href="#configuration-file" title="Permanent link">&para;</a></h3>
-<p>Create <code>~/.abi-to-mcp/networks.json</code>:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">&quot;my-network&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My Network&quot;</span><span class="p">,</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nt">&quot;chain_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12345</span><span class="p">,</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="nt">&quot;rpc_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://rpc.my-network.com&quot;</span><span class="p">,</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nt">&quot;explorer_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://api.my-explorer.com/api&quot;</span><span class="p">,</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">&quot;explorer_api_key_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MY_NETWORK_API_KEY&quot;</span><span class="p">,</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MyCoin&quot;</span><span class="p">,</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">        </span><span class="nt">&quot;symbol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MYC&quot;</span><span class="p">,</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="nt">&quot;decimals&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Then use:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x...<span class="w"> </span>-n<span class="w"> </span>my-network
+<p>The generated server reads <code>RPC_URL</code> from the environment or a local <code>.env</code> file, so any provider works:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://eth-mainnet.g.alchemy.com/v2/YOUR-KEY
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://mainnet.infura.io/v3/YOUR-KEY
 </span></code></pre></div>
 
 
@@ -3027,10 +2474,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

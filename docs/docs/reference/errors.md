@@ -37,9 +37,10 @@ ABINotFoundError: Contract source code not verified
    abi-to-mcp generate ./abi.json -a 0x...
    ```
 
-2. **Try Sourcify** which may have the contract:
+2. **Set a free Etherscan API key**, or rely on Sourcify, which is tried automatically and needs no key:
    ```bash
-   abi-to-mcp generate 0x... --prefer-sourcify
+   export ETHERSCAN_API_KEY=your-key-here
+   abi-to-mcp generate 0x...
    ```
 
 3. **Verify the contract** on Etherscan if you're the owner

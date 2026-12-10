@@ -1,205 +1,53 @@
 ---
 title: Supported Networks
-description: Complete list of supported networks and their configuration
+description: The ten EVM network presets built into abi-to-mcp, with chain IDs, default RPC endpoints and explorer coverage
 ---
 
 # Supported Networks
 
-abi-to-mcp supports many EVM-compatible networks out of the box.
+abi-to-mcp has presets for ten EVM networks. Run `abi-to-mcp networks` to list them. Pass one with `-n/--network` (default `mainnet`).
 
-## Mainnets
+| Network | Chain ID | CLI flag | Currency | Default RPC | Explorer | Etherscan API V2 |
+|---------|----------|----------|----------|-------------|----------|------------------|
+| Ethereum Mainnet | 1 | `mainnet` | ETH | `https://eth.llamarpc.com` | https://etherscan.io | Yes |
+| Sepolia Testnet | 11155111 | `sepolia` | ETH | `https://rpc.sepolia.org` | https://sepolia.etherscan.io | Yes |
+| Goerli Testnet | 5 | `goerli` | ETH | `https://rpc.ankr.com/eth_goerli` | https://goerli.etherscan.io | No (Sourcify only) |
+| Polygon Mainnet | 137 | `polygon` | MATIC | `https://polygon-rpc.com` | https://polygonscan.com | Yes |
+| Arbitrum One | 42161 | `arbitrum` | ETH | `https://arb1.arbitrum.io/rpc` | https://arbiscan.io | Yes |
+| Optimism Mainnet | 10 | `optimism` | ETH | `https://mainnet.optimism.io` | https://optimistic.etherscan.io | Yes |
+| Base Mainnet | 8453 | `base` | ETH | `https://mainnet.base.org` | https://basescan.org | Yes |
+| BNB Smart Chain | 56 | `bsc` | BNB | `https://bsc-dataseed.binance.org` | https://bscscan.com | Yes |
+| Avalanche C-Chain | 43114 | `avalanche` | AVAX | `https://api.avax.network/ext/bc/C/rpc` | https://snowtrace.io | Yes |
+| Fantom Opera | 250 | `fantom` | FTM | `https://rpc.ftm.tools` | https://ftmscan.com | No (Sourcify only) |
 
-| Network | Chain ID | CLI Flag | Explorer API |
-|---------|----------|----------|--------------|
-| Ethereum | 1 | `mainnet` | api.etherscan.io |
-| Polygon | 137 | `polygon` | api.polygonscan.com |
-| Arbitrum One | 42161 | `arbitrum` | api.arbiscan.io |
-| Optimism | 10 | `optimism` | api-optimistic.etherscan.io |
-| Base | 8453 | `base` | api.basescan.org |
-| BNB Smart Chain | 56 | `bsc` | api.bscscan.com |
-| Avalanche C-Chain | 43114 | `avalanche` | api.snowtrace.io |
-| Fantom | 250 | `fantom` | api.ftmscan.com |
-| Gnosis | 100 | `gnosis` | api.gnosisscan.io |
+Goerli is deprecated. Etherscan API V2 does not list Goerli or Fantom, so for those the ABI comes from [Sourcify](https://sourcify.dev) instead. Other chains: see the [Custom Network Guide](../guides/custom-network.md).
 
-## Testnets
+!!! warning "Rate limits"
+    The default public RPC endpoints are rate limited. For anything beyond trying it out, set `RPC_URL` to a dedicated provider such as Alchemy, Infura or QuickNode.
 
-| Network | Chain ID | CLI Flag | Explorer API |
-|---------|----------|----------|--------------|
-| Sepolia | 11155111 | `sepolia` | api-sepolia.etherscan.io |
-| Goerli (deprecated) | 5 | `goerli` | api-goerli.etherscan.io |
-| Mumbai | 80001 | `mumbai` | api-testnet.polygonscan.com |
-| Arbitrum Sepolia | 421614 | `arbitrum-sepolia` | api-sepolia.arbiscan.io |
-| Optimism Sepolia | 11155420 | `optimism-sepolia` | api-sepolia-optimistic.etherscan.io |
-| Base Sepolia | 84532 | `base-sepolia` | api-sepolia.basescan.org |
+## How the ABI is fetched
 
-## Layer 2 Networks
+When you generate from an address, abi-to-mcp asks Etherscan API V2 first, then Sourcify:
 
-| Network | Chain ID | CLI Flag | Type |
-|---------|----------|----------|------|
-| Arbitrum One | 42161 | `arbitrum` | Optimistic Rollup |
-| Optimism | 10 | `optimism` | Optimistic Rollup |
-| Base | 8453 | `base` | Optimistic Rollup |
-| zkSync Era | 324 | `zksync` | ZK Rollup |
-| Polygon zkEVM | 1101 | `polygon-zkevm` | ZK Rollup |
-| Linea | 59144 | `linea` | ZK Rollup |
+- **Etherscan API V2** (`https://api.etherscan.io/v2/api?chainid=...`) needs a free API key. One `ETHERSCAN_API_KEY` works for every chain V2 lists. The legacy per-chain names `POLYGONSCAN_API_KEY`, `ARBISCAN_API_KEY`, `OPTIMISM_API_KEY`, `BASESCAN_API_KEY` and `BSCSCAN_API_KEY` are still read.
+- **Sourcify** needs no key. It is used automatically when there is no Etherscan key or Etherscan does not have the contract verified.
 
-## Network Configuration
+A local ABI file needs neither: `abi-to-mcp generate ./abi.json -a 0x... -n polygon`.
 
-### Environment Variables
-
-Each network can use specific API key environment variables:
-
-| Network | API Key Variable |
-|---------|-----------------|
-| Ethereum | `ETHERSCAN_API_KEY` |
-| Polygon | `POLYGONSCAN_API_KEY` |
-| Arbitrum | `ARBISCAN_API_KEY` |
-| Optimism | `OPTIMISM_API_KEY` |
-| Base | `BASESCAN_API_KEY` |
-| BSC | `BSCSCAN_API_KEY` |
-
-### Default RPC Endpoints
-
-!!! warning "Rate Limits"
-    Default public endpoints have rate limits. For production, use dedicated providers like Alchemy, Infura, or QuickNode.
-
-| Network | Default RPC |
-|---------|-------------|
-| Ethereum | `https://eth.llamarpc.com` |
-| Polygon | `https://polygon.llamarpc.com` |
-| Arbitrum | `https://arb1.arbitrum.io/rpc` |
-| Optimism | `https://mainnet.optimism.io` |
-| Base | `https://mainnet.base.org` |
-
-## Usage Examples
-
-### Generate for Different Networks
+## Usage examples
 
 ```bash
-# Ethereum mainnet (default)
-abi-to-mcp generate 0x... -n mainnet
-
-# Polygon
+abi-to-mcp generate 0x... -n mainnet     # Ethereum (default)
 abi-to-mcp generate 0x... -n polygon
-
-# Arbitrum
 abi-to-mcp generate 0x... -n arbitrum
-
-# Base
 abi-to-mcp generate 0x... -n base
 ```
 
 ### Custom RPC URL
 
-Override the default RPC in your `.env`:
+The generated server reads `RPC_URL` from the environment or a local `.env` file, so any provider works:
 
 ```bash
-# Use Alchemy
 RPC_URL=https://eth-mainnet.g.alchemy.com/v2/YOUR-KEY
-
-# Use Infura
 RPC_URL=https://mainnet.infura.io/v3/YOUR-KEY
-
-# Use QuickNode
-RPC_URL=https://your-endpoint.quiknode.pro/YOUR-KEY/
-```
-
-## Network Details
-
-### Ethereum Mainnet
-
-```yaml
-name: Ethereum Mainnet
-chain_id: 1
-currency:
-  name: Ether
-  symbol: ETH
-  decimals: 18
-block_time: ~12 seconds
-explorer: https://etherscan.io
-```
-
-### Polygon
-
-```yaml
-name: Polygon
-chain_id: 137
-currency:
-  name: MATIC
-  symbol: MATIC
-  decimals: 18
-block_time: ~2 seconds
-explorer: https://polygonscan.com
-```
-
-### Arbitrum One
-
-```yaml
-name: Arbitrum One
-chain_id: 42161
-currency:
-  name: Ether
-  symbol: ETH
-  decimals: 18
-block_time: ~0.25 seconds
-explorer: https://arbiscan.io
-```
-
-### Optimism
-
-```yaml
-name: Optimism
-chain_id: 10
-currency:
-  name: Ether
-  symbol: ETH
-  decimals: 18
-block_time: ~2 seconds
-explorer: https://optimistic.etherscan.io
-```
-
-### Base
-
-```yaml
-name: Base
-chain_id: 8453
-currency:
-  name: Ether
-  symbol: ETH
-  decimals: 18
-block_time: ~2 seconds
-explorer: https://basescan.org
-```
-
-## Adding Custom Networks
-
-See the [Custom Network Guide](../guides/custom-network.md) for adding networks not listed here.
-
-### Configuration File
-
-Create `~/.abi-to-mcp/networks.json`:
-
-```json
-{
-  "networks": {
-    "my-network": {
-      "name": "My Network",
-      "chain_id": 12345,
-      "rpc_url": "https://rpc.my-network.com",
-      "explorer_url": "https://api.my-explorer.com/api",
-      "explorer_api_key_env": "MY_NETWORK_API_KEY",
-      "currency": {
-        "name": "MyCoin",
-        "symbol": "MYC",
-        "decimals": 18
-      }
-    }
-  }
-}
-```
-
-Then use:
-
-```bash
-abi-to-mcp generate 0x... -n my-network
 ```

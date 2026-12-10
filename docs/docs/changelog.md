@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Generating from an address works again: Etherscan lookups use API V2 (free `ETHERSCAN_API_KEY`), Sourcify lookups use its v2 API (no key), and an unverified or key-less Etherscan result falls back to Sourcify.
+
+## [0.1.0] - 2026-01-05
+
 ### Added
 - Initial release of abi-to-mcp
 - CLI commands: `generate`, `inspect`, `validate`, `serve`

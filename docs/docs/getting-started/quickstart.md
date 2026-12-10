@@ -11,7 +11,7 @@ This guide will have you generating MCP servers from smart contracts in under 5 
 
 - Python 3.10 or higher
 - pip or pipx
-- (Optional) An Etherscan API key for better rate limits
+- (Optional) A free Etherscan API key. Without one, contracts verified on Sourcify still work
 
 ## Step 1: Install abi-to-mcp
 
@@ -36,7 +36,7 @@ abi-to-mcp generate 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 \
 ```
 
 !!! tip "API Keys"
-    For better rate limits, set your Etherscan API key:
+    Etherscan API V2 needs a free key. Without one, abi-to-mcp falls back to Sourcify, which needs none. To use Etherscan, set your key:
     ```bash
     export ETHERSCAN_API_KEY=your-key-here
     ```

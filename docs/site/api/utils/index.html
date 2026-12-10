@@ -12,7 +12,7 @@
         <meta name="author" content="nirholas">
       
       
-        <link rel="canonical" href="https://ucai.tech/api/utils/">
+        <link rel="canonical" href="https://ucai.tech/site/api/utils/">
       
       
         <link rel="prev" href="../core/">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2796,24 +2796,24 @@
 <p>Check if a string is a valid Ethereum address.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_address</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span><span class="p">)</span>  <span class="c1"># True</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span><span class="p">)</span>  <span class="c1"># True</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">&quot;0xA0b86991&quot;</span><span class="p">)</span>  <span class="c1"># False - too short</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">&quot;not an address&quot;</span><span class="p">)</span>  <span class="c1"># False</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span><span class="p">)</span>  <span class="c1"># True</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span><span class="p">)</span>  <span class="c1"># True</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">"0xA0b86991"</span><span class="p">)</span>  <span class="c1"># False - too short</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">is_valid_address</span><span class="p">(</span><span class="s2">"not an address"</span><span class="p">)</span>  <span class="c1"># False</span>
 </span></code></pre></div>
 <h4 id="is_checksum_addressaddress-str-bool"><code>is_checksum_address(address: str) -&gt; bool</code><a class="headerlink" href="#is_checksum_addressaddress-str-bool" title="Permanent link">&para;</a></h4>
 <p>Check if an address has valid EIP-55 checksum.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_checksum_address</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">is_checksum_address</span><span class="p">(</span><span class="s2">&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span><span class="p">)</span>  <span class="c1"># True</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">is_checksum_address</span><span class="p">(</span><span class="s2">&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span><span class="p">)</span>  <span class="c1"># False</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">is_checksum_address</span><span class="p">(</span><span class="s2">"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span><span class="p">)</span>  <span class="c1"># True</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">is_checksum_address</span><span class="p">(</span><span class="s2">"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span><span class="p">)</span>  <span class="c1"># False</span>
 </span></code></pre></div>
 <h4 id="to_checksum_addressaddress-str-str"><code>to_checksum_address(address: str) -&gt; str</code><a class="headerlink" href="#to_checksum_addressaddress-str-str" title="Permanent link">&para;</a></h4>
 <p>Convert an address to EIP-55 checksum format.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_checksum_address</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">checksum</span> <span class="o">=</span> <span class="n">to_checksum_address</span><span class="p">(</span><span class="s2">&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># &quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">checksum</span> <span class="o">=</span> <span class="n">to_checksum_address</span><span class="p">(</span><span class="s2">"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span>
 </span></code></pre></div>
 <p><strong>Raises:</strong> <code>ValueError</code> if address is invalid.</p>
 <hr />
@@ -2822,16 +2822,16 @@
 <p>Check if a network name is supported.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_network</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">&quot;mainnet&quot;</span><span class="p">)</span>   <span class="c1"># True</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">&quot;polygon&quot;</span><span class="p">)</span>   <span class="c1"># True</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">&quot;solana&quot;</span><span class="p">)</span>    <span class="c1"># False</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">"mainnet"</span><span class="p">)</span>   <span class="c1"># True</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">"polygon"</span><span class="p">)</span>   <span class="c1"># True</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">validate_network</span><span class="p">(</span><span class="s2">"solana"</span><span class="p">)</span>    <span class="c1"># False</span>
 </span></code></pre></div>
 <h4 id="get_supported_networks-liststr"><code>get_supported_networks() -&gt; List[str]</code><a class="headerlink" href="#get_supported_networks-liststr" title="Permanent link">&para;</a></h4>
 <p>Get list of all supported network names.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_supported_networks</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">networks</span> <span class="o">=</span> <span class="n">get_supported_networks</span><span class="p">()</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># [&#39;mainnet&#39;, &#39;sepolia&#39;, &#39;polygon&#39;, &#39;arbitrum&#39;, &#39;optimism&#39;, &#39;base&#39;, &#39;bsc&#39;, &#39;avalanche&#39;, &#39;fantom&#39;]</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># ['mainnet', 'sepolia', 'polygon', 'arbitrum', 'optimism', 'base', 'bsc', 'avalanche', 'fantom']</span>
 </span></code></pre></div>
 <hr />
 <h3 id="abi-validation">ABI Validation<a class="headerlink" href="#abi-validation" title="Permanent link">&para;</a></h3>
@@ -2840,30 +2840,30 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_abi</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Valid ABI</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">abi</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;transfer&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">}]</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">abi</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"transfer"</span><span class="p">,</span> <span class="o">...</span><span class="p">}]</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">is_valid_abi</span><span class="p">(</span><span class="n">abi</span><span class="p">)</span>  <span class="c1"># True</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Invalid</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">is_valid_abi</span><span class="p">({</span><span class="s2">&quot;not&quot;</span><span class="p">:</span> <span class="s2">&quot;a list&quot;</span><span class="p">})</span>  <span class="c1"># False</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">is_valid_abi</span><span class="p">(</span><span class="s2">&quot;[]&quot;</span><span class="p">)</span>  <span class="c1"># False - must be list, not string</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">is_valid_abi</span><span class="p">({</span><span class="s2">"not"</span><span class="p">:</span> <span class="s2">"a list"</span><span class="p">})</span>  <span class="c1"># False</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">is_valid_abi</span><span class="p">(</span><span class="s2">"[]"</span><span class="p">)</span>  <span class="c1"># False - must be list, not string</span>
 </span></code></pre></div>
 <h4 id="validate_abi_entryentry-dict-validationresult"><code>validate_abi_entry(entry: Dict) -&gt; ValidationResult</code><a class="headerlink" href="#validate_abi_entryentry-dict-validationresult" title="Permanent link">&para;</a></h4>
 <p>Validate a single ABI entry and return detailed results.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_abi_entry</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">validate_abi_entry</span><span class="p">({</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;transfer&quot;</span><span class="p">,</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="s2">&quot;outputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="s2">&quot;stateMutability&quot;</span><span class="p">:</span> <span class="s2">&quot;nonpayable&quot;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"transfer"</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">"inputs"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="s2">"outputs"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="s2">"stateMutability"</span><span class="p">:</span> <span class="s2">"nonpayable"</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">})</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
 </span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">is_valid</span><span class="p">:</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Entry is valid&quot;</span><span class="p">)</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Entry is valid"</span><span class="p">)</span>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">else</span><span class="p">:</span>
 </span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h3 id="solidity-type-validation">Solidity Type Validation<a class="headerlink" href="#solidity-type-validation" title="Permanent link">&para;</a></h3>
@@ -2871,25 +2871,25 @@
 <p>Check if a string is a valid Solidity type.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_solidity_type</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;uint256&quot;</span><span class="p">)</span>     <span class="c1"># True</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;address&quot;</span><span class="p">)</span>     <span class="c1"># True</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;bytes32&quot;</span><span class="p">)</span>     <span class="c1"># True</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;string[]&quot;</span><span class="p">)</span>    <span class="c1"># True</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;uint999&quot;</span><span class="p">)</span>     <span class="c1"># False</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">&quot;invalid&quot;</span><span class="p">)</span>     <span class="c1"># False</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"uint256"</span><span class="p">)</span>     <span class="c1"># True</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"address"</span><span class="p">)</span>     <span class="c1"># True</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"bytes32"</span><span class="p">)</span>     <span class="c1"># True</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"string[]"</span><span class="p">)</span>    <span class="c1"># True</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"uint999"</span><span class="p">)</span>     <span class="c1"># False</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">is_valid_solidity_type</span><span class="p">(</span><span class="s2">"invalid"</span><span class="p">)</span>     <span class="c1"># False</span>
 </span></code></pre></div>
 <h4 id="parse_array_typetype_str-str-tuplestr-bool-optionalint"><code>parse_array_type(type_str: str) -&gt; Tuple[str, bool, Optional[int]]</code><a class="headerlink" href="#parse_array_typetype_str-str-tuplestr-bool-optionalint" title="Permanent link">&para;</a></h4>
 <p>Parse an array type string.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_array_type</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">&quot;uint256[]&quot;</span><span class="p">)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># (&quot;uint256&quot;, True, None)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">"uint256[]"</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># ("uint256", True, None)</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">&quot;bytes32[10]&quot;</span><span class="p">)</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># (&quot;bytes32&quot;, True, 10)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">"bytes32[10]"</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># ("bytes32", True, 10)</span>
 </span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">&quot;address&quot;</span><span class="p">)</span>
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="c1"># (&quot;address&quot;, False, None)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">base</span><span class="p">,</span> <span class="n">is_array</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">parse_array_type</span><span class="p">(</span><span class="s2">"address"</span><span class="p">)</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="c1"># ("address", False, None)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="module-abi_to_mcputilsformatting">Module: <code>abi_to_mcp.utils.formatting</code><a class="headerlink" href="#module-abi_to_mcputilsformatting" title="Permanent link">&para;</a></h2>
@@ -2900,22 +2900,22 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_address</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># With checksum (default)</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">format_address</span><span class="p">(</span><span class="s2">&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span><span class="p">)</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># &quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">format_address</span><span class="p">(</span><span class="s2">"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span><span class="p">)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># Without checksum</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">format_address</span><span class="p">(</span><span class="s2">&quot;0xA0b8...&quot;</span><span class="p">,</span> <span class="n">checksum</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># &quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">format_address</span><span class="p">(</span><span class="s2">"0xA0b8..."</span><span class="p">,</span> <span class="n">checksum</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span>
 </span></code></pre></div>
 <h4 id="truncate_addressaddress-str-chars-int-4-str"><code>truncate_address(address: str, chars: int = 4) -&gt; str</code><a class="headerlink" href="#truncate_addressaddress-str-chars-int-4-str" title="Permanent link">&para;</a></h4>
 <p>Truncate an address for display.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">truncate_address</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">truncate_address</span><span class="p">(</span><span class="s2">&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span><span class="p">)</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># &quot;0xA0b8...eB48&quot;</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">truncate_address</span><span class="p">(</span><span class="s2">"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># "0xA0b8...eB48"</span>
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">truncate_address</span><span class="p">(</span><span class="s2">&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;</span><span class="p">,</span> <span class="n">chars</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># &quot;0xA0b869...06eB48&quot;</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">truncate_address</span><span class="p">(</span><span class="s2">"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"</span><span class="p">,</span> <span class="n">chars</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># "0xA0b869...06eB48"</span>
 </span></code></pre></div>
 <hr />
 <h3 id="value-formatting">Value Formatting<a class="headerlink" href="#value-formatting" title="Permanent link">&para;</a></h3>
@@ -2923,29 +2923,29 @@
 <p>Format a Wei value to a human-readable string.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_wei</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1000000000000000000</span><span class="p">)</span>      <span class="c1"># &quot;1.0000 ETH&quot;</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1500000000000000000</span><span class="p">)</span>      <span class="c1"># &quot;1.5000 ETH&quot;</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1000000000</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;gwei&quot;</span><span class="p">)</span>  <span class="c1"># &quot;1.0000 GWEI&quot;</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1234567890123456789</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># &quot;1.23 ETH&quot;</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1000000000000000000</span><span class="p">)</span>      <span class="c1"># "1.0000 ETH"</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1500000000000000000</span><span class="p">)</span>      <span class="c1"># "1.5000 ETH"</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1000000000</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"gwei"</span><span class="p">)</span>  <span class="c1"># "1.0000 GWEI"</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">format_wei</span><span class="p">(</span><span class="mi">1234567890123456789</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># "1.23 ETH"</span>
 </span></code></pre></div>
 <h4 id="format_gas_pricegwei-float-str"><code>format_gas_price(gwei: float) -&gt; str</code><a class="headerlink" href="#format_gas_pricegwei-float-str" title="Permanent link">&para;</a></h4>
 <p>Format gas price for display.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_gas_price</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">format_gas_price</span><span class="p">(</span><span class="mf">25.5</span><span class="p">)</span>   <span class="c1"># &quot;25.5 gwei&quot;</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">format_gas_price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">)</span>  <span class="c1"># &quot;100.0 gwei&quot;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">format_gas_price</span><span class="p">(</span><span class="mf">25.5</span><span class="p">)</span>   <span class="c1"># "25.5 gwei"</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">format_gas_price</span><span class="p">(</span><span class="mf">100.0</span><span class="p">)</span>  <span class="c1"># "100.0 gwei"</span>
 </span></code></pre></div>
 <h4 id="format_token_amountamount-int-decimals-int-18-symbol-str-str"><code>format_token_amount(amount: int, decimals: int = 18, symbol: str = "") -&gt; str</code><a class="headerlink" href="#format_token_amountamount-int-decimals-int-18-symbol-str-str" title="Permanent link">&para;</a></h4>
 <p>Format a token amount with decimals.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_token_amount</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># USDC (6 decimals)</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">format_token_amount</span><span class="p">(</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;USDC&quot;</span><span class="p">)</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># &quot;1.000000 USDC&quot;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">format_token_amount</span><span class="p">(</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"USDC"</span><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># "1.000000 USDC"</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
 </span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># ETH (18 decimals)</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">format_token_amount</span><span class="p">(</span><span class="mi">1500000000000000000</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">)</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># &quot;1.500000000000000000 ETH&quot;</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">format_token_amount</span><span class="p">(</span><span class="mi">1500000000000000000</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"ETH"</span><span class="p">)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># "1.500000000000000000 ETH"</span>
 </span></code></pre></div>
 <hr />
 <h3 id="string-utilities">String Utilities<a class="headerlink" href="#string-utilities" title="Permanent link">&para;</a></h3>
@@ -2953,33 +2953,33 @@
 <p>Truncate a string in the middle.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">truncate_middle</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">truncate_middle</span><span class="p">(</span><span class="s2">&quot;This is a very long string&quot;</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># &quot;This i...string&quot;</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">truncate_middle</span><span class="p">(</span><span class="s2">"This is a very long string"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># "This i...string"</span>
 </span></code></pre></div>
 <h4 id="snake_to_camelname-str-str"><code>snake_to_camel(name: str) -&gt; str</code><a class="headerlink" href="#snake_to_camelname-str-str" title="Permanent link">&para;</a></h4>
 <p>Convert snake_case to camelCase.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">snake_to_camel</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">&quot;balance_of&quot;</span><span class="p">)</span>      <span class="c1"># &quot;balanceOf&quot;</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">&quot;get_user_info&quot;</span><span class="p">)</span>   <span class="c1"># &quot;getUserInfo&quot;</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)</span>            <span class="c1"># &quot;name&quot;</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">"balance_of"</span><span class="p">)</span>      <span class="c1"># "balanceOf"</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">"get_user_info"</span><span class="p">)</span>   <span class="c1"># "getUserInfo"</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>            <span class="c1"># "name"</span>
 </span></code></pre></div>
 <h4 id="camel_to_snakename-str-str"><code>camel_to_snake(name: str) -&gt; str</code><a class="headerlink" href="#camel_to_snakename-str-str" title="Permanent link">&para;</a></h4>
 <p>Convert camelCase to snake_case.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">camel_to_snake</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">&quot;balanceOf&quot;</span><span class="p">)</span>     <span class="c1"># &quot;balance_of&quot;</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">&quot;getUserInfo&quot;</span><span class="p">)</span>   <span class="c1"># &quot;get_user_info&quot;</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)</span>          <span class="c1"># &quot;name&quot;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">"balanceOf"</span><span class="p">)</span>     <span class="c1"># "balance_of"</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">"getUserInfo"</span><span class="p">)</span>   <span class="c1"># "get_user_info"</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">camel_to_snake</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>          <span class="c1"># "name"</span>
 </span></code></pre></div>
 <h4 id="to_safe_identifiername-str-str"><code>to_safe_identifier(name: str) -&gt; str</code><a class="headerlink" href="#to_safe_identifiername-str-str" title="Permanent link">&para;</a></h4>
 <p>Convert a string to a valid Python identifier.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_safe_identifier</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">&quot;123start&quot;</span><span class="p">)</span>        <span class="c1"># &quot;_123start&quot;</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">&quot;my-variable&quot;</span><span class="p">)</span>     <span class="c1"># &quot;my_variable&quot;</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">&quot;class&quot;</span><span class="p">)</span>           <span class="c1"># &quot;class_&quot;</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>                <span class="c1"># &quot;unnamed&quot;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">"123start"</span><span class="p">)</span>        <span class="c1"># "_123start"</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">"my-variable"</span><span class="p">)</span>     <span class="c1"># "my_variable"</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span>           <span class="c1"># "class_"</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">to_safe_identifier</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>                <span class="c1"># "unnamed"</span>
 </span></code></pre></div>
 <hr />
 <h3 id="json-formatting">JSON Formatting<a class="headerlink" href="#json-formatting" title="Permanent link">&para;</a></h3>
@@ -2987,11 +2987,11 @@
 <p>Format data as pretty-printed JSON.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.formatting</span><span class="w"> </span><span class="kn">import</span> <span class="n">pretty_json</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;USDC&quot;</span><span class="p">,</span> <span class="s2">&quot;decimals&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"USDC"</span><span class="p">,</span> <span class="s2">"decimals"</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span>
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">pretty_json</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 </span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># {</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1">#   &quot;name&quot;: &quot;USDC&quot;,</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1">#   &quot;decimals&quot;: 6</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1">#   "name": "USDC",</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1">#   "decimals": 6</span>
 </span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># }</span>
 </span></code></pre></div>
 <hr />
@@ -3003,23 +3003,23 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing ABI...&quot;</span><span class="p">)</span>
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Found 15 functions&quot;</span><span class="p">)</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Deprecated function detected&quot;</span><span class="p">)</span>
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Failed to parse entry&quot;</span><span class="p">)</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing ABI..."</span><span class="p">)</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Found 15 functions"</span><span class="p">)</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Deprecated function detected"</span><span class="p">)</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Failed to parse entry"</span><span class="p">)</span>
 </span></code></pre></div>
 <h4 id="setup_logginglevel-str-info-format_style-str-simple-none"><code>setup_logging(level: str = "INFO", format_style: str = "simple") -&gt; None</code><a class="headerlink" href="#setup_logginglevel-str-info-format_style-str-simple-none" title="Permanent link">&para;</a></h4>
 <p>Configure logging for the application.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup_logging</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># Simple format for CLI</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">&quot;simple&quot;</span><span class="p">)</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">"simple"</span><span class="p">)</span>
 </span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
 </span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="c1"># Detailed format for debugging</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">&quot;detailed&quot;</span><span class="p">)</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"DEBUG"</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">"detailed"</span><span class="p">)</span>
 </span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
 </span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="c1"># JSON format for structured logging</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
 </span></code></pre></div>
 <p><strong>Format Styles:</strong></p>
 <table>
@@ -3048,9 +3048,9 @@
 <p>Change log level at runtime.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_level</span>
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span>  <span class="c1"># Show all messages</span>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">&quot;WARNING&quot;</span><span class="p">)</span>  <span class="c1"># Show only warnings and errors</span>
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">&quot;ERROR&quot;</span><span class="p">)</span>  <span class="c1"># Show only errors</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">)</span>  <span class="c1"># Show all messages</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">"WARNING"</span><span class="p">)</span>  <span class="c1"># Show only warnings and errors</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">set_level</span><span class="p">(</span><span class="s2">"ERROR"</span><span class="p">)</span>  <span class="c1"># Show only errors</span>
 </span></code></pre></div>
 <hr />
 <h3 id="log-levels">Log Levels<a class="headerlink" href="#log-levels" title="Permanent link">&para;</a></h3>
@@ -3093,22 +3093,22 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.crypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">keccak256</span>
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Hash some data</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">keccak256</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">keccak256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"Hello, World!"</span><span class="p">)</span>
 </span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>  <span class="c1"># 32-byte hash</span>
 </span></code></pre></div>
 <h4 id="function_selectorsignature-str-str"><code>function_selector(signature: str) -&gt; str</code><a class="headerlink" href="#function_selectorsignature-str-str" title="Permanent link">&para;</a></h4>
 <p>Compute the 4-byte function selector.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.crypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_selector</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="n">selector</span> <span class="o">=</span> <span class="n">function_selector</span><span class="p">(</span><span class="s2">&quot;transfer(address,uint256)&quot;</span><span class="p">)</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># &quot;0xa9059cbb&quot;</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="n">selector</span> <span class="o">=</span> <span class="n">function_selector</span><span class="p">(</span><span class="s2">"transfer(address,uint256)"</span><span class="p">)</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># "0xa9059cbb"</span>
 </span></code></pre></div>
 <h4 id="event_topicsignature-str-str"><code>event_topic(signature: str) -&gt; str</code><a class="headerlink" href="#event_topicsignature-str-str" title="Permanent link">&para;</a></h4>
 <p>Compute the 32-byte event topic.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.crypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">event_topic</span>
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">topic</span> <span class="o">=</span> <span class="n">event_topic</span><span class="p">(</span><span class="s2">&quot;Transfer(address,address,uint256)&quot;</span><span class="p">)</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1"># &quot;0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef&quot;</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">topic</span> <span class="o">=</span> <span class="n">event_topic</span><span class="p">(</span><span class="s2">"Transfer(address,address,uint256)"</span><span class="p">)</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1"># "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"</span>
 </span></code></pre></div>
 <hr />
 <h2 id="complete-example">Complete Example<a class="headerlink" href="#complete-example" title="Permanent link">&para;</a></h2>
@@ -3126,23 +3126,23 @@
 </span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abi_to_mcp.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">setup_logging</span>
 </span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>
 </span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="c1"># Setup logging</span>
-</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">)</span>
 </span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 </span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a>
 </span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="c1"># Validate and format address</span>
-</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="n">address</span> <span class="o">=</span> <span class="s2">&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;</span>
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="n">address</span> <span class="o">=</span> <span class="s2">"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"</span>
 </span><span id="__span-25-20"><a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a>
 </span><span id="__span-25-21"><a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="k">if</span> <span class="n">is_valid_address</span><span class="p">(</span><span class="n">address</span><span class="p">):</span>
 </span><span id="__span-25-22"><a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>    <span class="n">checksum</span> <span class="o">=</span> <span class="n">to_checksum_address</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
 </span><span id="__span-25-23"><a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a>    <span class="n">display</span> <span class="o">=</span> <span class="n">truncate_address</span><span class="p">(</span><span class="n">checksum</span><span class="p">)</span>
-</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processing contract: </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Processing contract: </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="__span-25-25"><a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>
 </span><span id="__span-25-26"><a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a>    <span class="c1"># Format token amounts</span>
 </span><span id="__span-25-27"><a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a>    <span class="n">balance</span> <span class="o">=</span> <span class="mi">1500000000</span>  <span class="c1"># 1500 USDC (6 decimals)</span>
-</span><span id="__span-25-28"><a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a>    <span class="n">formatted</span> <span class="o">=</span> <span class="n">format_token_amount</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;USDC&quot;</span><span class="p">)</span>
-</span><span id="__span-25-29"><a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Balance: </span><span class="si">{</span><span class="n">formatted</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-25-28"><a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a>    <span class="n">formatted</span> <span class="o">=</span> <span class="n">format_token_amount</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"USDC"</span><span class="p">)</span>
+</span><span id="__span-25-29"><a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Balance: </span><span class="si">{</span><span class="n">formatted</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="__span-25-30"><a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="k">else</span><span class="p">:</span>
-</span><span id="__span-25-31"><a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid address: </span><span class="si">{</span><span class="n">address</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-25-31"><a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid address: </span><span class="si">{</span><span class="n">address</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
@@ -4079,7 +4079,7 @@
 
 
 <h5 id="abi_to_mcp.utils.formatting.format_wei" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">format_wei</span><span class="p">(</span><span class="n">wei</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s1">&#39;ETH&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">format_wei</span><span class="p">(</span><span class="n">wei</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s1">'ETH'</span><span class="p">)</span></code>
 
 <a href="#abi_to_mcp.utils.formatting.format_wei" class="headerlink" title="Permanent link">&para;</a></h5>
 
@@ -4850,7 +4850,7 @@
 
 
 <h5 id="abi_to_mcp.utils.logging.setup_logging" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s1">&#39;INFO&#39;</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s1">&#39;simple&#39;</span><span class="p">,</span> <span class="n">log_file</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">setup_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="n">format_style</span><span class="o">=</span><span class="s1">'simple'</span><span class="p">,</span> <span class="n">log_file</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#abi_to_mcp.utils.logging.setup_logging" class="headerlink" title="Permanent link">&para;</a></h5>
 
@@ -5079,10 +5079,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

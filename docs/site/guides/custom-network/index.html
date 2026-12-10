@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Add support for custom or unsupported networks">
+        <meta name="description" content="Use abi-to-mcp with a chain that is not one of the ten presets, a private chain or a local development node">
       
       
         <meta name="author" content="nirholas">
       
       
-        <link rel="canonical" href="https://ucai.tech/guides/custom-network/">
+        <link rel="canonical" href="https://ucai.tech/site/guides/custom-network/">
       
       
         <link rel="prev" href="../defi-protocol/">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1392,10 +1392,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#built-in-networks" class="md-nav__link">
+  <a href="#step-1-get-the-abi-as-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Built-in Networks
+        Step 1: Get the ABI as a file
       
     </span>
   </a>
@@ -1403,10 +1403,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#using-custom-rpc" class="md-nav__link">
+  <a href="#step-2-generate-the-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using Custom RPC
+        Step 2: Generate the server
       
     </span>
   </a>
@@ -1414,41 +1414,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-a-custom-network" class="md-nav__link">
+  <a href="#step-3-point-it-at-your-chain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding a Custom Network
+        Step 3: Point it at your chain
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Adding a Custom Network">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#method-1-environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 1: Environment Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-2-network-configuration-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 2: Network Configuration File
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1456,177 +1428,21 @@
   <a href="#local-development-chains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local Development Chains
+        Local development chains
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Local Development Chains">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hardhat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hardhat
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foundryanvil" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Foundry/Anvil
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ganache" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ganache
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#private-enterprise-chains" class="md-nav__link">
+  <a href="#several-chains-at-once" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Private Enterprise Chains
+        Several chains at once
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Private Enterprise Chains">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-get-abi-locally" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Get ABI Locally
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-generate-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Generate Server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-configure-private-rpc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Configure Private RPC
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cross-chain-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cross-Chain Configuration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Cross-Chain Configuration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#multi-chain-claude-config" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Multi-Chain Claude Config
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-specific-considerations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network-Specific Considerations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network-Specific Considerations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#layer-2-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 Networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bsc-and-other-clones" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        BSC and Other Clones
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sidechains" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sidechains
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1639,74 +1455,13 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Troubleshooting">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#could-not-connect-to-rpc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Could not connect to RPC"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#chain-id-mismatch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Chain ID mismatch"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#explorer-api-returned-error" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Explorer API returned error"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gas-estimation-failed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Gas estimation failed"
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reference-network-configuration-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reference: Network Configuration Schema
-      
-    </span>
-  </a>
-  
 </li>
       
         <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next Steps
+        Next steps
       
     </span>
   </a>
@@ -2489,10 +2244,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#built-in-networks" class="md-nav__link">
+  <a href="#step-1-get-the-abi-as-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Built-in Networks
+        Step 1: Get the ABI as a file
       
     </span>
   </a>
@@ -2500,10 +2255,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#using-custom-rpc" class="md-nav__link">
+  <a href="#step-2-generate-the-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using Custom RPC
+        Step 2: Generate the server
       
     </span>
   </a>
@@ -2511,41 +2266,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-a-custom-network" class="md-nav__link">
+  <a href="#step-3-point-it-at-your-chain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding a Custom Network
+        Step 3: Point it at your chain
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Adding a Custom Network">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#method-1-environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 1: Environment Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-2-network-configuration-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 2: Network Configuration File
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2553,177 +2280,21 @@
   <a href="#local-development-chains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local Development Chains
+        Local development chains
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Local Development Chains">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hardhat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hardhat
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foundryanvil" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Foundry/Anvil
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ganache" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ganache
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#private-enterprise-chains" class="md-nav__link">
+  <a href="#several-chains-at-once" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Private Enterprise Chains
+        Several chains at once
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Private Enterprise Chains">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-get-abi-locally" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Get ABI Locally
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-generate-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Generate Server
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-configure-private-rpc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Configure Private RPC
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cross-chain-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cross-Chain Configuration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Cross-Chain Configuration">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#multi-chain-claude-config" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Multi-Chain Claude Config
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#network-specific-considerations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Network-Specific Considerations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Network-Specific Considerations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#layer-2-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 Networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bsc-and-other-clones" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        BSC and Other Clones
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sidechains" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sidechains
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2736,74 +2307,13 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Troubleshooting">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#could-not-connect-to-rpc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Could not connect to RPC"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#chain-id-mismatch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Chain ID mismatch"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#explorer-api-returned-error" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Explorer API returned error"
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gas-estimation-failed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        "Gas estimation failed"
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reference-network-configuration-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reference: Network Configuration Schema
-      
-    </span>
-  </a>
-  
 </li>
       
         <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next Steps
+        Next steps
       
     </span>
   </a>
@@ -2831,311 +2341,82 @@
 
 
 <h1 id="custom-network-guide">Custom Network Guide<a class="headerlink" href="#custom-network-guide" title="Permanent link">&para;</a></h1>
-<p>abi-to-mcp supports many networks out of the box, but you may need to add custom networks for:</p>
-<ul>
-<li>Private/enterprise blockchains</li>
-<li>New L2s not yet added</li>
-<li>Testnets</li>
-<li>Local development chains</li>
-</ul>
-<h2 id="built-in-networks">Built-in Networks<a class="headerlink" href="#built-in-networks" title="Permanent link">&para;</a></h2>
-<p>These networks are supported by default:</p>
+<p>abi-to-mcp has <a href="../../reference/networks/">ten network presets</a>. For any other EVM chain, a private chain or a local node, you supply the ABI as a file and point the generated server at your own RPC endpoint. There is no network configuration file: the CLI only knows the presets.</p>
+<h2 id="step-1-get-the-abi-as-a-file">Step 1: Get the ABI as a file<a class="headerlink" href="#step-1-get-the-abi-as-a-file" title="Permanent link">&para;</a></h2>
+<p>From your build tool's output (Hardhat artifacts, Foundry <code>out/</code>, Truffle <code>build/</code>) or a block explorer, save the ABI array as JSON. If you use a build artifact that wraps the ABI in an object, extract the <code>abi</code> field.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Foundry</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>jq<span class="w"> </span><span class="s1">'.abi'</span><span class="w"> </span>out/MyToken.sol/MyToken.json<span class="w"> </span>&gt;<span class="w"> </span>abi.json
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Hardhat</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>jq<span class="w"> </span><span class="s1">'.abi'</span><span class="w"> </span>artifacts/contracts/MyToken.sol/MyToken.json<span class="w"> </span>&gt;<span class="w"> </span>abi.json
+</span></code></pre></div>
+<h2 id="step-2-generate-the-server">Step 2: Generate the server<a class="headerlink" href="#step-2-generate-the-server" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>abi-to-mcp<span class="w"> </span>validate<span class="w"> </span>./abi.json
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>./abi.json<span class="w"> </span>-a<span class="w"> </span>0xYourContractAddress<span class="w"> </span>-o<span class="w"> </span>./my-server
+</span></code></pre></div>
+<p><code>-a/--address</code> is required when the source is a file. <code>-n/--network</code> only sets the defaults written into <code>config.py</code> (the chain name and the default RPC). It does not restrict which chain the server can talk to.</p>
+<h2 id="step-3-point-it-at-your-chain">Step 3: Point it at your chain<a class="headerlink" href="#step-3-point-it-at-your-chain" title="Permanent link">&para;</a></h2>
+<p>Set <code>RPC_URL</code> in the generated folder's <code>.env</code> (copy <code>.env.example</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">RPC_URL</span><span class="o">=</span>http://127.0.0.1:8545<span class="w">   </span><span class="c1"># Anvil, Hardhat node, Ganache</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://rpc.your-chain.example
+</span></code></pre></div>
+<p>Then run it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>server.py
+</span></code></pre></div>
+<p>Write tools need <code>PRIVATE_KEY</code> in the environment. Use a throwaway key on development chains and keep the default simulation on for anything else.</p>
+<h2 id="local-development-chains">Local development chains<a class="headerlink" href="#local-development-chains" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Network</th>
-<th>Chain ID</th>
-<th>Flag</th>
+<th>Node</th>
+<th>Start command</th>
+<th>Typical <code>RPC_URL</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ethereum Mainnet</td>
-<td>1</td>
-<td><code>--network mainnet</code></td>
+<td>Anvil (Foundry)</td>
+<td><code>anvil</code></td>
+<td><code>http://127.0.0.1:8545</code></td>
 </tr>
 <tr>
-<td>Goerli Testnet</td>
-<td>5</td>
-<td><code>--network goerli</code></td>
+<td>Hardhat</td>
+<td><code>npx hardhat node</code></td>
+<td><code>http://127.0.0.1:8545</code></td>
 </tr>
 <tr>
-<td>Sepolia Testnet</td>
-<td>11155111</td>
-<td><code>--network sepolia</code></td>
-</tr>
-<tr>
-<td>Polygon</td>
-<td>137</td>
-<td><code>--network polygon</code></td>
-</tr>
-<tr>
-<td>Polygon Mumbai</td>
-<td>80001</td>
-<td><code>--network mumbai</code></td>
-</tr>
-<tr>
-<td>Arbitrum One</td>
-<td>42161</td>
-<td><code>--network arbitrum</code></td>
-</tr>
-<tr>
-<td>Optimism</td>
-<td>10</td>
-<td><code>--network optimism</code></td>
-</tr>
-<tr>
-<td>Base</td>
-<td>8453</td>
-<td><code>--network base</code></td>
-</tr>
-<tr>
-<td>BSC</td>
-<td>56</td>
-<td><code>--network bsc</code></td>
-</tr>
-<tr>
-<td>Avalanche C-Chain</td>
-<td>43114</td>
-<td><code>--network avalanche</code></td>
+<td>Ganache</td>
+<td><code>ganache</code></td>
+<td><code>http://127.0.0.1:8545</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="using-custom-rpc">Using Custom RPC<a class="headerlink" href="#using-custom-rpc" title="Permanent link">&para;</a></h2>
-<p>The simplest way to use any network is providing a custom RPC URL:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Generate with default (for ABI fetching)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>./my-abi.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span>--output<span class="w"> </span>./my-server<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span>--address<span class="w"> </span>0x1234...
+<h2 id="several-chains-at-once">Several chains at once<a class="headerlink" href="#several-chains-at-once" title="Permanent link">&para;</a></h2>
+<p>Generate one server per chain, each in its own folder with its own <code>.env</code>, and register each under a different name in Claude Desktop:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">"usdc-mainnet"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"/path/to/usdc-mainnet/server.py"</span><span class="p">]</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">"usdc-polygon"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"/path/to/usdc-polygon/server.py"</span><span class="p">],</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">      </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"RPC_URL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://polygon-rpc.com"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Then set the custom RPC in <code>.env</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://your-custom-rpc.example.com
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">CHAIN_ID</span><span class="o">=</span><span class="m">12345</span>
-</span></code></pre></div>
-<h2 id="adding-a-custom-network">Adding a Custom Network<a class="headerlink" href="#adding-a-custom-network" title="Permanent link">&para;</a></h2>
-<p>For networks with Etherscan-compatible explorers, you can configure full support.</p>
-<h3 id="method-1-environment-variables">Method 1: Environment Variables<a class="headerlink" href="#method-1-environment-variables" title="Permanent link">&para;</a></h3>
-<p>Set these before running:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Custom network configuration</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUSTOM_CHAIN_ID</span><span class="o">=</span><span class="m">324</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUSTOM_RPC_URL</span><span class="o">=</span>https://mainnet.era.zksync.io
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUSTOM_EXPLORER_URL</span><span class="o">=</span>https://api.zkscan.io/api
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUSTOM_EXPLORER_API_KEY</span><span class="o">=</span>your-api-key
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Now generate</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x1234...<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span>--network<span class="w"> </span>custom<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span>--output<span class="w"> </span>./zksync-server
-</span></code></pre></div>
-<h3 id="method-2-network-configuration-file">Method 2: Network Configuration File<a class="headerlink" href="#method-2-network-configuration-file" title="Permanent link">&para;</a></h3>
-<p>Create <code>~/.abi-to-mcp/networks.json</code>:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">&quot;zksync&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;zkSync Era&quot;</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">      </span><span class="nt">&quot;chain_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">324</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">&quot;rpc_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://mainnet.era.zksync.io&quot;</span><span class="p">,</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="nt">&quot;explorer_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://api.zkscan.io/api&quot;</span><span class="p">,</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">&quot;explorer_api_key_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ZKSYNC_API_KEY&quot;</span><span class="p">,</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ether&quot;</span><span class="p">,</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="nt">&quot;symbol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="nt">&quot;decimals&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="p">},</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="nt">&quot;linea&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Linea&quot;</span><span class="p">,</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">      </span><span class="nt">&quot;chain_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">59144</span><span class="p">,</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">      </span><span class="nt">&quot;rpc_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://rpc.linea.build&quot;</span><span class="p">,</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">      </span><span class="nt">&quot;explorer_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://api.lineascan.build/api&quot;</span><span class="p">,</span>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">      </span><span class="nt">&quot;explorer_api_key_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LINEA_API_KEY&quot;</span><span class="p">,</span>
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">      </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ether&quot;</span><span class="p">,</span>
-</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">        </span><span class="nt">&quot;symbol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">        </span><span class="nt">&quot;decimals&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span>
-</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Now use the network name:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x1234...<span class="w"> </span>--network<span class="w"> </span>zksync
-</span></code></pre></div>
-<h2 id="local-development-chains">Local Development Chains<a class="headerlink" href="#local-development-chains" title="Permanent link">&para;</a></h2>
-<h3 id="hardhat">Hardhat<a class="headerlink" href="#hardhat" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Start Hardhat node</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>npx<span class="w"> </span>hardhat<span class="w"> </span>node
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Configure abi-to-mcp</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">RPC_URL</span><span class="o">=</span>http://127.0.0.1:8545
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CHAIN_ID</span><span class="o">=</span><span class="m">31337</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># Use local ABI (Hardhat artifacts)</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>./artifacts/contracts/MyContract.sol/MyContract.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span>--output<span class="w"> </span>./my-server<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span>--address<span class="w"> </span>0x5FbDB2315678afecb367f032d93F642f64180aa3
-</span></code></pre></div>
-<h3 id="foundryanvil">Foundry/Anvil<a class="headerlink" href="#foundryanvil" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Start Anvil</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>anvil
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Configure</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">RPC_URL</span><span class="o">=</span>http://127.0.0.1:8545
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CHAIN_ID</span><span class="o">=</span><span class="m">31337</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># Use Foundry output</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>./out/MyContract.sol/MyContract.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span>--output<span class="w"> </span>./my-server<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span>--address<span class="w"> </span>0x...
-</span></code></pre></div>
-<h3 id="ganache">Ganache<a class="headerlink" href="#ganache" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Start Ganache</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ganache<span class="w"> </span>--chain.chainId<span class="w"> </span><span class="m">1337</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Configure</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">RPC_URL</span><span class="o">=</span>http://127.0.0.1:8545
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CHAIN_ID</span><span class="o">=</span><span class="m">1337</span>
-</span></code></pre></div>
-<h2 id="private-enterprise-chains">Private Enterprise Chains<a class="headerlink" href="#private-enterprise-chains" title="Permanent link">&para;</a></h2>
-<p>For private networks without public explorers:</p>
-<h3 id="1-get-abi-locally">1. Get ABI Locally<a class="headerlink" href="#1-get-abi-locally" title="Permanent link">&para;</a></h3>
-<p>You'll need the ABI file since there's no explorer:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># From Hardhat</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>cp<span class="w"> </span>./artifacts/contracts/MyContract.sol/MyContract.json<span class="w"> </span>./abi.json
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># From Foundry</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>cp<span class="w"> </span>./out/MyContract.sol/MyContract.json<span class="w"> </span>./abi.json
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># From Truffle</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>cp<span class="w"> </span>./build/contracts/MyContract.json<span class="w"> </span>./abi.json
-</span></code></pre></div>
-<h3 id="2-generate-server">2. Generate Server<a class="headerlink" href="#2-generate-server" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>./abi.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--output<span class="w"> </span>./private-server<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>--address<span class="w"> </span>0x...<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span>--name<span class="w"> </span><span class="s2">&quot;Private Contract&quot;</span>
-</span></code></pre></div>
-<h3 id="3-configure-private-rpc">3. Configure Private RPC<a class="headerlink" href="#3-configure-private-rpc" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># .env</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">RPC_URL</span><span class="o">=</span>https://your-private-rpc.internal.example.com
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nv">CHAIN_ID</span><span class="o">=</span><span class="m">9999</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Optional: Authentication</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c1"># Some private RPCs require headers</span>
-</span></code></pre></div>
-<p>For RPC authentication, you may need to modify the generated <code>config.py</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># config.py</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">RPC_URL</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;RPC_URL&quot;</span><span class="p">)</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">RPC_AUTH_HEADER</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;RPC_AUTH_HEADER&quot;</span><span class="p">)</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># In web3_client initialization</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">if</span> <span class="n">RPC_AUTH_HEADER</span><span class="p">:</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="n">RPC_AUTH_HEADER</span><span class="p">}</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="c1"># Configure Web3 with custom headers</span>
-</span></code></pre></div>
-<h2 id="cross-chain-configuration">Cross-Chain Configuration<a class="headerlink" href="#cross-chain-configuration" title="Permanent link">&para;</a></h2>
-<p>Generate servers for multiple chains:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Mainnet</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span>--network<span class="w"> </span>mainnet<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span>--output<span class="w"> </span>./usdc-mainnet
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># Polygon</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span>--network<span class="w"> </span>polygon<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span>--output<span class="w"> </span>./usdc-polygon
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="c1"># Arbitrum</span>
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>abi-to-mcp<span class="w"> </span>generate<span class="w"> </span>0xaf88d065e77c8cC2239327C5EDb3A432268e5831<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">    </span>--network<span class="w"> </span>arbitrum<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">    </span>--output<span class="w"> </span>./usdc-arbitrum
-</span></code></pre></div>
-<h3 id="multi-chain-claude-config">Multi-Chain Claude Config<a class="headerlink" href="#multi-chain-claude-config" title="Permanent link">&para;</a></h3>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">&quot;usdc-mainnet&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python&quot;</span><span class="p">,</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;./usdc-mainnet/server.py&quot;</span><span class="p">],</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">        </span><span class="nt">&quot;RPC_URL&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://eth-mainnet.g.alchemy.com/v2/KEY&quot;</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="p">},</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="nt">&quot;usdc-polygon&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python&quot;</span><span class="p">,</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;./usdc-polygon/server.py&quot;</span><span class="p">],</span>
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">        </span><span class="nt">&quot;RPC_URL&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://polygon-mainnet.g.alchemy.com/v2/KEY&quot;</span>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">    </span><span class="p">},</span>
-</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="w">    </span><span class="nt">&quot;usdc-arbitrum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python&quot;</span><span class="p">,</span>
-</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;./usdc-arbitrum/server.py&quot;</span><span class="p">],</span>
-</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="w">        </span><span class="nt">&quot;RPC_URL&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://arb-mainnet.g.alchemy.com/v2/KEY&quot;</span>
-</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="w">      </span><span class="p">}</span>
-</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a><span class="p">}</span>
-</span></code></pre></div>
-<h2 id="network-specific-considerations">Network-Specific Considerations<a class="headerlink" href="#network-specific-considerations" title="Permanent link">&para;</a></h2>
-<h3 id="layer-2-networks">Layer 2 Networks<a class="headerlink" href="#layer-2-networks" title="Permanent link">&para;</a></h3>
-<p>L2s may have:
-- Different gas models (Arbitrum, Optimism)
-- Different transaction formats (zkSync)
-- Faster block times</p>
-<h3 id="bsc-and-other-clones">BSC and Other Clones<a class="headerlink" href="#bsc-and-other-clones" title="Permanent link">&para;</a></h3>
-<p>Ethereum clones work similarly but may have:
-- Different native currency (BNB instead of ETH)
-- Different block times
-- Different gas pricing</p>
-<h3 id="sidechains">Sidechains<a class="headerlink" href="#sidechains" title="Permanent link">&para;</a></h3>
-<p>Sidechains like Polygon have:
-- Lower gas costs
-- Faster finality
-- Different security model</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
-<h3 id="could-not-connect-to-rpc">"Could not connect to RPC"<a class="headerlink" href="#could-not-connect-to-rpc" title="Permanent link">&para;</a></h3>
-<p>Check:
-- RPC URL is correct
-- Network is accessible
-- No firewall blocking</p>
-<h3 id="chain-id-mismatch">"Chain ID mismatch"<a class="headerlink" href="#chain-id-mismatch" title="Permanent link">&para;</a></h3>
-<p>The RPC returned a different chain ID than expected:
-- Verify the chain ID in your config
-- Check you're connecting to the right network</p>
-<h3 id="explorer-api-returned-error">"Explorer API returned error"<a class="headerlink" href="#explorer-api-returned-error" title="Permanent link">&para;</a></h3>
-<p>For fetching ABIs from explorers:
-- Verify the explorer URL
-- Check API key is valid
-- Ensure contract is verified</p>
-<h3 id="gas-estimation-failed">"Gas estimation failed"<a class="headerlink" href="#gas-estimation-failed" title="Permanent link">&para;</a></h3>
-<p>The transaction would fail. On custom networks:
-- Verify contract is deployed
-- Check contract address
-- Ensure you're on the right network</p>
-<h2 id="reference-network-configuration-schema">Reference: Network Configuration Schema<a class="headerlink" href="#reference-network-configuration-schema" title="Permanent link">&para;</a></h2>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Network Name&quot;</span><span class="p">,</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">&quot;chain_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="nt">&quot;rpc_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://...&quot;</span><span class="p">,</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="nt">&quot;explorer_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://api.../api&quot;</span><span class="p">,</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="nt">&quot;explorer_api_key_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ENV_VAR_NAME&quot;</span><span class="p">,</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ether&quot;</span><span class="p">,</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="nt">&quot;symbol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="nt">&quot;decimals&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span>
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">  </span><span class="p">},</span>
-</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">  </span><span class="nt">&quot;block_time&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
-</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">  </span><span class="nt">&quot;is_testnet&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="p">}</span>
-</span></code></pre></div>
-<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../claude-desktop/">Claude Desktop</a> - Configure for Claude</li>
-<li><a href="../../reference/networks/">Reference: Networks</a> - Full network list</li>
-<li><a href="../defi-protocol/">DeFi Guide</a> - DeFi on L2s</li>
+<li><strong>Could not connect to RPC:</strong> check <code>RPC_URL</code> and that the node is reachable from the machine running the server.</li>
+<li><strong>Wrong chain:</strong> the contract address must exist on the chain behind <code>RPC_URL</code>. A call to an address with no code returns empty data.</li>
+<li><strong>Gas estimation failed:</strong> the call would revert. Read the revert reason from the simulation output.</li>
+</ul>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../claude-desktop/">Claude Desktop</a>: register the server</li>
+<li><a href="../../reference/networks/">Supported networks</a>: the ten presets</li>
 </ul>
 
 
@@ -3217,10 +2498,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

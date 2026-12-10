@@ -51,7 +51,7 @@ Before you begin, ensure you have:
 
 ### Optional but Recommended
 
-- **Etherscan API key** - For higher rate limits when fetching ABIs
+- **Etherscan API key** (optional) - Free key for Etherscan API V2. Without one, ABIs are fetched from Sourcify
 - **RPC endpoint** - For connecting to blockchain networks (free options available)
 - **Claude Desktop** - For using generated servers with Claude
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The ABI-to-MCP Server Generator — Convert smart contract ABIs to AI-ready MCP servers">
+        <meta name="description" content="UCAI (abi-to-mcp) is a Python CLI that generates MCP servers from smart contract ABIs or addresses so Claude and other AI agents can read and call EVM contracts">
       
       
         <meta name="author" content="nirholas">
@@ -18,8 +18,8 @@
         
       
       
-      <link rel="icon" href="/assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <link rel="icon" href="/site/assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="/assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="/site/assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="/assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="/site/assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -49,11 +49,11 @@
       
     
     
-      <link rel="stylesheet" href="/assets/_mkdocstrings.css">
+      <link rel="stylesheet" href="/site/assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="/stylesheets/extra.css">
+      <link rel="stylesheet" href="/site/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/site/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -93,9 +93,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="/." title="UCAI" class="md-header__button md-logo" aria-label="UCAI" data-md-component="logo">
+    <a href="/site/." title="UCAI" class="md-header__button md-logo" aria-label="UCAI" data-md-component="logo">
       
-  <img src="/assets/logo.svg" alt="logo">
+  <img src="/site/assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -219,7 +219,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="/." class="md-tabs__link">
+      <a href="/site/." class="md-tabs__link">
         
   
   
@@ -238,7 +238,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="/guides/web-builder/" class="md-tabs__link">
+      <a href="/site/guides/web-builder/" class="md-tabs__link">
         
   
   
@@ -259,7 +259,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/getting-started/" class="md-tabs__link">
+        <a href="/site/getting-started/" class="md-tabs__link">
           
   
   
@@ -281,7 +281,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/cli/" class="md-tabs__link">
+        <a href="/site/cli/" class="md-tabs__link">
           
   
   
@@ -303,7 +303,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/concepts/" class="md-tabs__link">
+        <a href="/site/concepts/" class="md-tabs__link">
           
   
   
@@ -325,7 +325,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/guides/" class="md-tabs__link">
+        <a href="/site/guides/" class="md-tabs__link">
           
   
   
@@ -347,7 +347,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/api/" class="md-tabs__link">
+        <a href="/site/api/" class="md-tabs__link">
           
   
   
@@ -369,7 +369,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/reference/" class="md-tabs__link">
+        <a href="/site/reference/" class="md-tabs__link">
           
   
   
@@ -391,7 +391,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="/contributing/" class="md-tabs__link">
+        <a href="/site/contributing/" class="md-tabs__link">
           
   
   
@@ -411,7 +411,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="/changelog/" class="md-tabs__link">
+      <a href="/site/changelog/" class="md-tabs__link">
         
   
   
@@ -452,9 +452,9 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="/." title="UCAI" class="md-nav__button md-logo" aria-label="UCAI" data-md-component="logo">
+    <a href="/site/." title="UCAI" class="md-nav__button md-logo" aria-label="UCAI" data-md-component="logo">
       
-  <img src="/assets/logo.svg" alt="logo">
+  <img src="/site/assets/logo.svg" alt="logo">
 
     </a>
     UCAI
@@ -481,7 +481,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/." class="md-nav__link">
+      <a href="/site/." class="md-nav__link">
         
   
   
@@ -508,7 +508,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/web-builder/" class="md-nav__link">
+      <a href="/site/guides/web-builder/" class="md-nav__link">
         
   
   
@@ -566,7 +566,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/getting-started/" class="md-nav__link ">
+            <a href="/site/getting-started/" class="md-nav__link ">
               
   
   
@@ -610,7 +610,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/getting-started/installation/" class="md-nav__link">
+      <a href="/site/getting-started/installation/" class="md-nav__link">
         
   
   
@@ -638,7 +638,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/getting-started/quickstart/" class="md-nav__link">
+      <a href="/site/getting-started/quickstart/" class="md-nav__link">
         
   
   
@@ -666,7 +666,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/getting-started/first-server/" class="md-nav__link">
+      <a href="/site/getting-started/first-server/" class="md-nav__link">
         
   
   
@@ -734,7 +734,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/cli/" class="md-nav__link ">
+            <a href="/site/cli/" class="md-nav__link ">
               
   
   
@@ -778,7 +778,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/cli/generate/" class="md-nav__link">
+      <a href="/site/cli/generate/" class="md-nav__link">
         
   
   
@@ -806,7 +806,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/cli/inspect/" class="md-nav__link">
+      <a href="/site/cli/inspect/" class="md-nav__link">
         
   
   
@@ -834,7 +834,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/cli/validate/" class="md-nav__link">
+      <a href="/site/cli/validate/" class="md-nav__link">
         
   
   
@@ -862,7 +862,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/cli/serve/" class="md-nav__link">
+      <a href="/site/cli/serve/" class="md-nav__link">
         
   
   
@@ -932,7 +932,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/concepts/" class="md-nav__link ">
+            <a href="/site/concepts/" class="md-nav__link ">
               
   
   
@@ -976,7 +976,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/concepts/type-mapping/" class="md-nav__link">
+      <a href="/site/concepts/type-mapping/" class="md-nav__link">
         
   
   
@@ -1004,7 +1004,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/concepts/tool-types/" class="md-nav__link">
+      <a href="/site/concepts/tool-types/" class="md-nav__link">
         
   
   
@@ -1032,7 +1032,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/concepts/events/" class="md-nav__link">
+      <a href="/site/concepts/events/" class="md-nav__link">
         
   
   
@@ -1060,7 +1060,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/concepts/safety/" class="md-nav__link">
+      <a href="/site/concepts/safety/" class="md-nav__link">
         
   
   
@@ -1088,7 +1088,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/concepts/security-scanner/" class="md-nav__link">
+      <a href="/site/concepts/security-scanner/" class="md-nav__link">
         
   
   
@@ -1160,7 +1160,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/guides/" class="md-nav__link ">
+            <a href="/site/guides/" class="md-nav__link ">
               
   
   
@@ -1204,7 +1204,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/web-builder/" class="md-nav__link">
+      <a href="/site/guides/web-builder/" class="md-nav__link">
         
   
   
@@ -1232,7 +1232,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/erc20-token/" class="md-nav__link">
+      <a href="/site/guides/erc20-token/" class="md-nav__link">
         
   
   
@@ -1260,7 +1260,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/nft-collection/" class="md-nav__link">
+      <a href="/site/guides/nft-collection/" class="md-nav__link">
         
   
   
@@ -1288,7 +1288,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/defi-protocol/" class="md-nav__link">
+      <a href="/site/guides/defi-protocol/" class="md-nav__link">
         
   
   
@@ -1316,7 +1316,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/custom-network/" class="md-nav__link">
+      <a href="/site/guides/custom-network/" class="md-nav__link">
         
   
   
@@ -1344,7 +1344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/guides/claude-desktop/" class="md-nav__link">
+      <a href="/site/guides/claude-desktop/" class="md-nav__link">
         
   
   
@@ -1420,7 +1420,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/api/" class="md-nav__link ">
+            <a href="/site/api/" class="md-nav__link ">
               
   
   
@@ -1464,7 +1464,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/parser/" class="md-nav__link">
+      <a href="/site/api/parser/" class="md-nav__link">
         
   
   
@@ -1492,7 +1492,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/fetchers/" class="md-nav__link">
+      <a href="/site/api/fetchers/" class="md-nav__link">
         
   
   
@@ -1520,7 +1520,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/mapper/" class="md-nav__link">
+      <a href="/site/api/mapper/" class="md-nav__link">
         
   
   
@@ -1548,7 +1548,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/generator/" class="md-nav__link">
+      <a href="/site/api/generator/" class="md-nav__link">
         
   
   
@@ -1576,7 +1576,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/runtime/" class="md-nav__link">
+      <a href="/site/api/runtime/" class="md-nav__link">
         
   
   
@@ -1604,7 +1604,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/core/" class="md-nav__link">
+      <a href="/site/api/core/" class="md-nav__link">
         
   
   
@@ -1632,7 +1632,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/utils/" class="md-nav__link">
+      <a href="/site/api/utils/" class="md-nav__link">
         
   
   
@@ -1660,7 +1660,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/api/cli/" class="md-nav__link">
+      <a href="/site/api/cli/" class="md-nav__link">
         
   
   
@@ -1728,7 +1728,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/reference/" class="md-nav__link ">
+            <a href="/site/reference/" class="md-nav__link ">
               
   
   
@@ -1772,7 +1772,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/reference/networks/" class="md-nav__link">
+      <a href="/site/reference/networks/" class="md-nav__link">
         
   
   
@@ -1800,7 +1800,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/reference/type-table/" class="md-nav__link">
+      <a href="/site/reference/type-table/" class="md-nav__link">
         
   
   
@@ -1828,7 +1828,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/reference/erc-standards/" class="md-nav__link">
+      <a href="/site/reference/erc-standards/" class="md-nav__link">
         
   
   
@@ -1856,7 +1856,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/reference/errors/" class="md-nav__link">
+      <a href="/site/reference/errors/" class="md-nav__link">
         
   
   
@@ -1922,7 +1922,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/contributing/" class="md-nav__link ">
+            <a href="/site/contributing/" class="md-nav__link ">
               
   
   
@@ -1966,7 +1966,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/contributing/development/" class="md-nav__link">
+      <a href="/site/contributing/development/" class="md-nav__link">
         
   
   
@@ -1994,7 +1994,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/contributing/architecture/" class="md-nav__link">
+      <a href="/site/contributing/architecture/" class="md-nav__link">
         
   
   
@@ -2022,7 +2022,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/contributing/testing/" class="md-nav__link">
+      <a href="/site/contributing/testing/" class="md-nav__link">
         
   
   
@@ -2057,7 +2057,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/changelog/" class="md-nav__link">
+      <a href="/site/changelog/" class="md-nav__link">
         
   
   
@@ -2172,10 +2172,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "/", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "/assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/site/", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "/site/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="/assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="/site/assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

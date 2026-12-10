@@ -405,7 +405,7 @@ config = NetworkConfig(
     name="Ethereum Mainnet",
     rpc="https://eth.llamarpc.com",
     explorer="https://etherscan.io",
-    etherscan_api="https://api.etherscan.io/api",
+    etherscan_api="https://api.etherscan.io/v2/api",
     currency_symbol="ETH",
     is_testnet=False
 )

@@ -56,7 +56,7 @@ abi-to-mcp bridges the gap between smart contracts and AI assistants. To do this
 
     ---
 
-    Detect rug pulls, honeypots, and 50+ risks before connecting your AI agent.
+    Flag rug-pull and honeypot patterns (20 risk checks) before connecting your AI agent.
 
     [:octicons-arrow-right-24: Security Scanner](security-scanner.md)
 

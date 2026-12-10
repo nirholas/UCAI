@@ -1,13 +1,13 @@
 ---
 title: UCAI
-description: The ABI-to-MCP Server Generator — Convert smart contract ABIs to AI-ready MCP servers
+description: UCAI (abi-to-mcp) is a Python CLI that generates MCP servers from smart contract ABIs or addresses so Claude and other AI agents can read and call EVM contracts
 ---
 
 # UCAI
 
 **The ABI-to-MCP Server Generator.** Generate AI-ready interfaces for any smart contract in seconds.
 
-UCAI converts Ethereum smart contract ABIs into [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers, enabling AI assistants like Claude to interact with DeFi protocols, NFTs, tokens, and any on-chain contract.
+UCAI (Universal Contract AI Interface) is a Python command-line tool, published on PyPI as `abi-to-mcp`, that converts EVM smart contract ABIs into [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers, enabling AI assistants like Claude to interact with DeFi protocols, NFTs, tokens, and any on-chain contract.
 
 <div class="grid cards" markdown>
 
@@ -31,11 +31,11 @@ UCAI converts Ethereum smart contract ABIs into [Model Context Protocol (MCP)](h
 
     [:octicons-arrow-right-24: Safety features](concepts/safety.md)
 
--   :material-network:{ .lg .middle } __10+ Networks__
+-   :material-network:{ .lg .middle } __10 Networks__
 
     ---
 
-    Ethereum, Polygon, Arbitrum, Optimism, Base, BSC, Avalanche, and more.
+    Ethereum, Sepolia, Goerli, Polygon, Arbitrum, Optimism, Base, BNB Chain, Avalanche and Fantom.
 
     [:octicons-arrow-right-24: Supported networks](reference/networks.md)
 
@@ -59,7 +59,7 @@ Don't want to install anything? Use the **[Web Builder](https://mcp.ucai.tech)**
 
     ---
 
-    Detect rug pulls, honeypots, and 50+ risks before connecting your AI agent.
+    Flag rug-pull and honeypot patterns (20 risk checks) before connecting your AI agent.
 
     [:octicons-arrow-right-24: Learn more](concepts/security-scanner.md)
 
