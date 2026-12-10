@@ -1,22 +1,35 @@
-# UCAI Development Guidelines
+# UCAI: agent guide
 
-> Universal Contract AI Interface (UCAI) 🔗 ABI to MCP | The open standard for connecting AI agents to blockchain. MCP server generator for smart contracts. Claude + Uniswap, Aave, ERC20, NFTs, DeFi. Python CLI, Web3 integration, transaction simulation. Polygon, Arbitrum, Base, Ethereum EVM chains. Claude, GPT, LLM tooling, Solidity, OpenAI.
+UCAI (Universal Contract AI Interface) is a Python CLI, `abi-to-mcp`, that turns a smart contract ABI or contract address into a standalone Python MCP server. PyPI package: `abi-to-mcp`. Python 3.10 or newer. See README.md for usage.
 
-## Project Overview
+## Layout
 
-UCAI is built with Python. See the README for full documentation.
+- `src/abi_to_mcp/cli/`: Typer CLI (`main.py`, `commands/`)
+- `src/abi_to_mcp/fetchers/`: ABI sources (`etherscan.py` API V2, `sourcify.py` v2, `file.py`, `registry.py` tries them in order and falls back)
+- `src/abi_to_mcp/parser/`, `mapper/`: ABI parsing and Solidity-to-JSON-Schema type mapping
+- `src/abi_to_mcp/generator/`: templates and tool/resource/server generators
+- `src/abi_to_mcp/runtime/`: simulation and signing helpers used by generated servers
+- `src/abi_to_mcp/core/constants.py`: network presets (10)
+- `tests/`: pytest suite (`tests/unit`, `tests/integration`)
+- `web-v2/`: Next.js web builder at https://mcp.ucai.tech (separate from the CLI; `ucai/` and `web/` are older Next.js apps)
+- `docs/`: GitHub Pages / Cloudflare Pages site for https://ucai.tech (Jekyll plus a mkdocs source in `docs/docs/`)
+- `plugins/ucai/`: Claude Code plugin (manifest in `.claude-plugin/`, skill in `skills/abi-to-mcp/`)
 
-### Terminal Management
+## Commands
 
-- **Always use background terminals** (`isBackground: true`) for every command so a terminal ID is returned
-- **Always kill the terminal** after the command completes, whether it succeeds or fails — never leave terminals open
-- Do not reuse foreground shell sessions — stale sessions block future terminal operations in Codespaces
-- In GitHub Codespaces, agent-spawned terminals may be hidden — they still work. Do not assume a terminal is broken if you cannot see it
-- If a terminal appears unresponsive, kill it and create a new one rather than retrying in the same terminal
+```bash
+pip install -e ".[dev]"            # in a virtualenv (make setup creates .venv and installs dev and docs extras)
+python -m pytest tests             # same as make test
+python -m ruff check src tests     # same as make lint
+```
 
-## Contributing
+Fetcher tests use `httpx.MockTransport` with the real response shapes. Etherscan lookups need `ETHERSCAN_API_KEY`; Sourcify does not.
 
-- Follow the existing code style
-- Test changes before submitting PRs
-- Update documentation when adding features
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines
+## Rules
+
+- Follow the existing code style (ruff, line length from `pyproject.toml`).
+- Fix bugs test-first: add a failing test beside the module's existing tests, then fix.
+- Never put a private key in code, tests, docs or logs. `PRIVATE_KEY` is read from the environment only.
+- Keep numbers in docs true: network presets are in `core/constants.py`, and the scanner's check list is in `web-v2/src/lib/security-scanner.ts`.
+- The LICENSE is all rights reserved. Do not change license wording or fields.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.

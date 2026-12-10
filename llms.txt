@@ -1,102 +1,25 @@
-# UCAI — AI-Powered Smart Contract Tools
+# UCAI (abi-to-mcp)
 
-> Turn any smart contract into Claude tools. The easiest way to build MCP servers from Ethereum ABIs.
+> UCAI (Universal Contract AI Interface) is a Python command-line tool that turns a smart contract ABI, or a contract address, into a ready-to-run MCP server, so Claude and other AI agents can read and call EVM contracts. The PyPI package is `abi-to-mcp`.
 
-## What is UCAI?
+Install with `pip install abi-to-mcp` (Python 3.10 or newer). It is not published on npm. The code is all rights reserved (see LICENSE). A browser version of the generator lives at https://mcp.ucai.tech.
 
-UCAI (Universal Chain AI) connects AI assistants like Claude to blockchain smart contracts through the Model Context Protocol (MCP). Paste a contract address, get a working MCP server.
+ABIs come from a local file, Etherscan API V2 (needs a free `ETHERSCAN_API_KEY`) or Sourcify (no key). Built-in network presets: mainnet, sepolia, goerli, polygon, arbitrum, optimism, base, bsc, avalanche, fantom. EVM only, no Solana.
 
-## Quick Links
+## Docs
 
-- Web App: https://mcp.ucai.tech
-- Documentation: https://ucai.tech
-- GitHub: https://github.com/nirholas/UCAI
-- NPM Package: https://www.npmjs.com/package/ucai
+- [README](https://github.com/nirholas/UCAI/blob/main/README.md): install, quick start, CLI reference, FAQ
+- [Documentation site](https://ucai.tech): getting started and examples
+- [Full text for LLMs](https://ucai.tech/llms-full.txt): the README facts in one file
+- [Security policy](https://github.com/nirholas/UCAI/blob/main/SECURITY.md): how to report a vulnerability
 
-## Core Features
+## Tools
 
-### MCP Server Builder
-Generate complete TypeScript MCP servers from any verified smart contract:
-- Paste contract address → Get working MCP server
-- Supports Ethereum, Base, Arbitrum, Polygon, Optimism, BSC
-- Auto-detects proxy contracts and fetches implementation ABIs
-- Creates typed tool definitions for Claude Desktop
+- [Web builder](https://mcp.ucai.tech): generate a server in the browser, with a security scanner (20 checks), a plain-English contract explainer and six multi-contract templates
+- [PyPI package](https://pypi.org/project/abi-to-mcp/): the CLI
+- [MCP Registry entry](https://registry.modelcontextprotocol.io/?q=io.github.nirholas/abi-to-mcp): `io.github.nirholas/abi-to-mcp`
 
-### Security Scanner
-AI-powered smart contract risk analysis:
-- 50+ security patterns detected
-- Risk score 0-100 (higher = safer)
-- Detects rug pulls, honeypots, hidden mints, pause functions
-- Identifies positive indicators (renounced ownership, locked liquidity)
+## Source
 
-### Contract Whisperer
-Plain English explanations of smart contracts:
-- What does this contract do?
-- Who has special permissions?
-- What are the tokenomics?
-- What are the risks?
-
-### Pro Templates
-Production-ready MCP server templates:
-- DeFi Bundle (Uniswap, Aave, Compound)
-- NFT Bundle (OpenSea, Blur, Reservoir)
-- Governance Bundle (Snapshot, Governor Bravo)
-- Analytics Bundle (Dune, The Graph, Chainlink)
-
-## For AI Developers
-
-### Install via NPM
-```bash
-npm install -g ucai
-ucai generate 0xContractAddress --chain ethereum
-```
-
-### Use the API
-```bash
-curl https://mcp.ucai.tech/api/analyze \
-  -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"address": "0x...", "chainId": 1}'
-```
-
-### Claude Desktop Integration
-Add to `claude_desktop_config.json`:
-```json
-{
-  "mcpServers": {
-    "my-contract": {
-      "command": "npx",
-      "args": ["tsx", "path/to/generated-server.ts"]
-    }
-  }
-}
-```
-
-## Supported Chains
-
-| Chain | Chain ID | Explorer |
-|-------|----------|----------|
-| Ethereum | 1 | etherscan.io |
-| Base | 8453 | basescan.org |
-| Arbitrum | 42161 | arbiscan.io |
-| Polygon | 137 | polygonscan.com |
-| Optimism | 10 | optimistic.etherscan.io |
-| BSC | 56 | bscscan.com |
-
-## Keywords
-
-MCP, Model Context Protocol, Claude, AI, smart contracts, Ethereum, blockchain, Web3, DeFi, NFT, security scanner, ABI, TypeScript, vibe coding, AI coding assistant, crypto tools
-
-## Contact
-
-- GitHub Issues: https://github.com/nirholas/UCAI/issues
-- Twitter: @ucai_tech
-
----
-Built for vibecoders 🎸 by vibecoders
-
-## Links
-
-- Repository: https://github.com/nirholas/UCAI
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/UCAI/main/llms-full.txt
+- [GitHub repository](https://github.com/nirholas/UCAI)
+- [Changelog](https://github.com/nirholas/UCAI/blob/main/CHANGELOG.md)
