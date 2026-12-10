@@ -55,6 +55,7 @@
     "@coinbase/cdp-sdk": "~1.52.0",
     "axios@^1": "^1.21.1",
     "deepmerge": "$deepmerge",
-    "decode-uri-component": "$decode-uri-component"
+    "decode-uri-component": "$decode-uri-component",
+    "css-what@<8.1.0": "^8.1.0"
   }
 }
