@@ -2,15 +2,20 @@ cff-version: 1.2.0
 message: "If you use UCAI, please cite it as below."
 type: software
 title: "UCAI"
-abstract: "Universal Contract AI Interface (UCAI) 🔗 ABI to MCP | The open standard for connecting AI agents to blockchain. MCP server generator for smart contracts. Claude + Uniswap, Aave, ERC20, NFTs, DeFi. Python CLI, Web3 integration, transaction simulation. Polygon, Arbitrum, Base, Ethereum EVM chains. Claude, GPT, LLM tooling, Solidity, OpenAI."
+abstract: "UCAI (Universal Contract AI Interface) is a Python command-line tool, published on PyPI as abi-to-mcp, that turns a smart contract ABI or contract address into a ready-to-run MCP server so Claude and other AI agents can read and call EVM contracts."
 authors:
   - alias: nirholas
     name: nirholas
 repository-code: "https://github.com/nirholas/UCAI"
 url: "https://github.com/nirholas/UCAI"
 license-url: "https://github.com/nirholas/UCAI/blob/main/LICENSE"
-version: "1.0.0"
-date-released: "2026-02-11"
+version: "0.1.0"
+date-released: "2026-01-05"
 keywords:
-  - open-source
-  - nirholas
+  - mcp
+  - model-context-protocol
+  - smart-contracts
+  - abi
+  - ethereum
+  - evm
+  - ai-agents

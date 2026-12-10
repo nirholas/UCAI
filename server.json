@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nirholas/abi-to-mcp",
   "title": "UCAI - ABI to MCP",
-  "description": "UCAI — The ABI-to-MCP Server Generator. Convert any smart contract ABI into an AI-ready MCP server.",
+  "description": "UCAI (abi-to-mcp) is a Python CLI that generates MCP servers from smart contract ABIs or addresses so AI agents can read and call EVM contracts.",
   "license": "MIT",
   "authors": [
     {
@@ -38,8 +38,8 @@
       "environmentVariables": [
         {
           "name": "RPC_URL",
-          "description": "Ethereum RPC endpoint URL (e.g., Infura, Alchemy, https://eth.llamarpc.com)",
-          "isRequired": true,
+          "description": "EVM RPC endpoint URL for a generated server (optional, defaults to the network's public RPC)",
+          "isRequired": false,
           "isSecret": false
         },
         {
@@ -50,7 +50,7 @@
         },
         {
           "name": "ETHERSCAN_API_KEY",
-          "description": "Etherscan API key for fetching verified contract ABIs",
+          "description": "Free Etherscan API V2 key for fetching verified contract ABIs by address (optional, Sourcify is the keyless fallback)",
           "isRequired": false,
           "isSecret": true
         }

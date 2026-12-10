@@ -1,7 +1,7 @@
 [project]
 name = "abi-to-mcp"
 version = "0.1.0"
-description = "UCAI — The ABI-to-MCP Server Generator. Convert smart contract ABIs to AI-ready MCP servers."
+description = "UCAI: Python CLI that generates MCP servers from smart contract ABIs or addresses so AI agents can read and call EVM contracts."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -22,7 +22,10 @@ keywords = [
     "llm",
     "claude",
     "defi",
-    "solana",
+    "evm",
+    "abi-to-mcp",
+    "etherscan",
+    "sourcify",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -70,6 +73,8 @@ Homepage = "https://github.com/nirholas/UCAI"
 Documentation = "https://ucai.tech"
 Repository = "https://github.com/nirholas/UCAI"
 Issues = "https://github.com/nirholas/UCAI/issues"
+Changelog = "https://github.com/nirholas/UCAI/blob/main/CHANGELOG.md"
+"Web Builder" = "https://mcp.ucai.tech"
 
 [build-system]
 requires = ["hatchling"]

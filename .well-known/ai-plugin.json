@@ -2,8 +2,8 @@
     "schema_version": "v1",
     "name_for_human": "UCAI",
     "name_for_model": "ucai",
-    "description_for_human": "Universal Contract AI Interface (UCAI) \ud83d\udd17 ABI to MCP | The open standard for connecting AI agents to blockchain. MCP server generator for smart contracts. Claude + Uniswap, Aave, ERC20, NFTs, DeFi. Python CLI, Web3 integration, transaction simulation. Polygon, Arbitrum, Base, Ethereum EVM chains. Claude, GPT, LLM tooling, Solidity, OpenAI.",
-    "description_for_model": "Universal Contract AI Interface (UCAI) \ud83d\udd17 ABI to MCP | The open standard for connecting AI agents to blockchain. MCP server generator for smart contracts. Claude + Uniswap, Aave, ERC20, NFTs, DeFi. Python CLI, Web3 integration, transaction simulation. Polygon, Arbitrum, Base, Ethereum EVM chains. Claude, GPT, LLM tooling, Solidity, OpenAI.",
+    "description_for_human": "UCAI generates MCP servers from smart contract ABIs so AI agents can read and call EVM contracts.",
+    "description_for_model": "UCAI (abi-to-mcp) is a Python CLI that turns a smart contract ABI or contract address into an MCP server for EVM contracts. Install with pip install abi-to-mcp. Docs: https://ucai.tech",
     "auth": {
         "type": "none"
     },

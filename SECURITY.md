@@ -11,7 +11,7 @@
 If you discover a security vulnerability in UCAI, please report it responsibly:
 
 1. **Do NOT** open a public GitHub issue
-2. Email the maintainers directly at [contact@nirholas.dev](mailto:contact@nirholas.dev)
+2. Preferred: open a [private security advisory](https://github.com/nirholas/UCAI/security/advisories/new) on GitHub. Or email the maintainers directly at [contact@nirholas.dev](mailto:contact@nirholas.dev)
 3. Include:
    - Description of the vulnerability
    - Steps to reproduce
@@ -49,15 +49,6 @@ When using UCAI:
 ## Acknowledgments
 
 We appreciate responsible disclosure and will acknowledge security researchers who help improve UCAI's security.
-
-## Reporting a Vulnerability
-
-If you discover a security issue, please report it responsibly:
-
-1. **Do NOT** open a public issue
-2. Email the maintainer or open a private security advisory on GitHub
-3. Include steps to reproduce the vulnerability
-4. Allow reasonable time for a fix before disclosure
 
 <!-- pq-crypto:start -->
 ## Cryptography and post-quantum readiness

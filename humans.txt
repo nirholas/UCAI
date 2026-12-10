@@ -1,10 +1,8 @@
 /* TEAM */
 Creator: nirholas
 GitHub: https://github.com/nirholas
-From: Earth
 
 /* SITE */
-Last update: 2026-02-11
 Language: English
-Doctype: Markdown
-Tools: VS Code, GitHub Codespaces, GitHub Copilot, Claude Code
+Standards: Python 3.10+, Model Context Protocol
+Software: abi-to-mcp (UCAI), https://github.com/nirholas/UCAI

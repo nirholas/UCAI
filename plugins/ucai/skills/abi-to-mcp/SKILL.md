@@ -30,14 +30,14 @@ abi-to-mcp --version
 
 ## Environment variables
 
-- Fetching an ABI by address uses an explorer key: `ETHERSCAN_API_KEY` (mainnet, sepolia, goerli, and the default), `POLYGONSCAN_API_KEY`, `ARBISCAN_API_KEY`, `OPTIMISM_API_KEY`, `BASESCAN_API_KEY`, `BSCSCAN_API_KEY`, `SNOWTRACE_API_KEY`.
+- Fetching an ABI by address tries Etherscan API V2 first, which needs a free `ETHERSCAN_API_KEY` (one key covers every chain V2 lists; the legacy per-chain names `POLYGONSCAN_API_KEY`, `ARBISCAN_API_KEY`, `OPTIMISM_API_KEY`, `BASESCAN_API_KEY`, `BSCSCAN_API_KEY` and `SNOWTRACE_API_KEY` are still read). With no key, or when Etherscan has no verified source, it falls back to Sourcify, which needs no key.
 - Generated servers read `RPC_URL` (defaults to the network's public RPC), `CONTRACT_ADDRESS`, and optionally `PRIVATE_KEY` for write calls.
 - `PRIVATE_KEY` is a secret. Have the user export it in their own shell. Never write it into a file, a command line or this conversation. Prefer `--read-only` unless the user explicitly needs writes.
 
 ## Worked example
 
 ```bash
-export ETHERSCAN_API_KEY=...   # user's own key
+export ETHERSCAN_API_KEY=...   # user's own key; optional when the contract is verified on Sourcify
 abi-to-mcp inspect 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
 abi-to-mcp generate 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 -o ./usdc-mcp --read-only
 cd usdc-mcp
