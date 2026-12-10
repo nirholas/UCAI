@@ -1,6 +1,12 @@
-# Universal Contract AI Interface      
-## The ABI-to-MCP Server Generator  
-  
+# UCAI: the ABI-to-MCP server generator
+
+**UCAI (Universal Contract AI Interface) is a Python command-line tool that turns a smart contract ABI, or a contract address, into a ready-to-run MCP server, so Claude and other AI agents can read and call EVM contracts.** The PyPI package is `abi-to-mcp`.
+
+```bash
+pip install abi-to-mcp
+abi-to-mcp generate 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D -o ./uniswap-server   # Uniswap V2 router, no API key needed
+```
+
 ```
     ██╗   ██╗ ██████╗ █████╗ ██╗
     ██║   ██║██╔════╝██╔══██╗██║
@@ -19,7 +25,7 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://modelcontextprotocol.io)
 [![UCAI Standard](https://img.shields.io/badge/UCAI-Standard-blue.svg)](#-the-ucai-standard)
 <p align="center">
-  <a href="https://ucai.tech"><strong>🙇‍♀️ Universal Contract AI Interface</strong></a>
+  <a href="https://ucai.tech"><strong>Universal Contract AI Interface</strong></a>
   <a href="https://registry.modelcontextprotocol.io/?q=nirholas"><strong>☑️ UCAI in Anthropic MCP Registry</strong></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://mcp.ucai.tech"><strong>🌐 Try the Web Builder →</strong></a>
@@ -31,9 +37,9 @@
 
 ---
 
-## 🌐 Try It Live — No Install Required
+## 🌐 Try It Live, No Install Required
 
-**[mcp.ucai.tech](https://mcp.ucai.tech)** — Generate MCP servers directly in your browser.
+**[mcp.ucai.tech](https://mcp.ucai.tech)**: generate MCP servers directly in your browser.
 
 ```
 +--------------------------------------------------------------------------+
@@ -60,12 +66,12 @@
 ```
 
 **Features:**
-- 🛡️ **Security Scanner** — Detects rug pulls, honeypots, and 50+ risks before you connect
-- 📖 **Contract Whisperer** — Explains contracts in plain English
-- ⚡ **Pro Templates** — Pre-built bundles for Flash Loans, Arbitrage, Yield Aggregators
-- 🌙 **Dark/Light Mode** — Easy on the eyes
-- 📥 **ZIP Download** — Complete server with `server.py`, `requirements.txt`, `README.md`
-- 🔗 **Share Links** — Send `?address=0x...&network=ethereum` to anyone
+- 🛡️ **Security Scanner**: Flags rug-pull and honeypot patterns (20 risk checks) before you connect
+- 📖 **Contract Whisperer**: Explains contracts in plain English
+- ⚡ **Pro Templates**: Six pre-built multi-contract bundles (flash loans, arbitrage, yield, liquidations, Base, Arbitrum)
+- 🌙 **Dark/Light Mode**: Easy on the eyes
+- 📥 **ZIP Download**: Complete server with `server.py`, `requirements.txt`, `README.md`
+- 🔗 **Share Links**: Send `?address=0x...&network=ethereum` to anyone
 
 ---
 
@@ -91,20 +97,22 @@
 
 Found a contract on Etherscan? One command. Claude can now use it.
 
+ABIs are fetched from Etherscan (API V2, needs a free `ETHERSCAN_API_KEY`) and then Sourcify (no key). Contracts verified on Sourcify, such as the two below, work with no key at all.
+
 ```bash
 pip install abi-to-mcp
 
-# Uniswap — Claude can swap tokens
+# Uniswap, Claude can swap tokens
 abi-to-mcp generate 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D -o ~/uniswap-server
 
-# ETH 2.0 Beacon Deposit — Claude can explore staking
+# ETH 2.0 Beacon Deposit, Claude can explore staking
 abi-to-mcp generate 0x00000000219ab540356cBB839Cbe05303d7705Fa -o ~/eth-staking-server
 
 # Any verified contract works
 abi-to-mcp generate <ANY_CONTRACT_ADDRESS>
 ```
 
-**That's it.** Every function, every event, every query — now a Claude tool.
+**That's it.** Every ABI function becomes a Claude tool, and events become resources.
 
 ---
 
@@ -113,6 +121,7 @@ abi-to-mcp generate <ANY_CONTRACT_ADDRESS>
 ### 1. Generate a server
 
 ```bash
+pip install abi-to-mcp
 abi-to-mcp generate 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D -o ~/uniswap-server
 cd ~/uniswap-server && pip install -r requirements.txt
 ```
@@ -137,15 +146,16 @@ Add to your config (`~/Library/Application Support/Claude/claude_desktop_config.
 
 ### 3. Ask Claude anything
 
-- *"What's the best route to swap 1 ETH for USDC?"*
-- *"Get the reserves for the ETH/DAI pool"*
-- *"Show me recent swaps on Uniswap"*
+- *"What's the best route to swap 1 ETH for USDC?"* (calls `get_amounts_out`)
+- *"What is the WETH address this router uses?"* (calls `weth`)
 
-**Claude now speaks DeFi.**
+Generated tool names are the snake_case version of the ABI function names. Run `python server.py` once to check the server starts; Claude Desktop launches it for you from the config above.
 
 ---
 
 ## Example
+
+An illustrative conversation. Figures are examples, not live quotes.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
@@ -160,7 +170,7 @@ Add to your config (`~/Library/Application Support/Claude/claude_desktop_config.
 ├────────────────────────────────────────────────────────────────────────────┤
 │  I'll check the Uniswap router for the best path...                        │
 │                                                                            │
-│  Called: getAmountsOut(1 ETH, [WETH, USDC])                                │
+│  Called: get_amounts_out(1 ETH, [WETH, USDC])                              │
 │                                                                            │
 │  Best route: ETH -> WETH -> USDC                                           │
 │  You would receive: 3,847.23 USDC                                          │
@@ -210,16 +220,16 @@ Add to your config (`~/Library/Application Support/Claude/claude_desktop_config.
 ```
 
 **UCAI defines**
-- 📋 **Tool schemas** — How contract functions become AI-callable tools
-- 🔄 **Type mappings** — Solidity → JSON Schema → Python
-- 🔒 **Safety patterns** — Simulation-first for all state changes
-- 📡 **Event queries** — Historical data access patterns
+- 📋 **Tool schemas**: How contract functions become AI-callable tools
+- 🔄 **Type mappings**: Solidity → JSON Schema → Python
+- 🔒 **Safety patterns**: Simulation-first for all state changes
+- 📡 **Event queries**: Historical data access patterns
 
 **Why UCAI**
-- 🔁 **Repeatable** — Same pattern works for ERC20, ERC721, DeFi, DAOs, Solana, anything
-- 🔒 **Safe by default** — All write operations simulate first
-- 🌐 **Universal** — Works on any chain, with any AI agent
-- 🤖 **AI-native** — Designed specifically for LLM tool-calling
+- 🔁 **Repeatable**: Same pattern works for ERC20, ERC721, DeFi and DAO contracts: any EVM contract with an ABI
+- 🔒 **Safe by default**: All write operations simulate first
+- 🌐 **Universal**: Works on EVM chains, with any MCP-capable AI agent
+- 🤖 **AI-native**: Designed specifically for LLM tool-calling
 
 Every contract becomes AI-accessible through the same interface. No custom code per contract.
 
@@ -240,21 +250,20 @@ Every contract becomes AI-accessible through the same interface. No custom code 
 | Manual Approach | With abi-to-mcp |
 |-----------------|-----------------|
 | Read contract ABI | `abi-to-mcp generate 0x...` |
-| Write 15+ tool functions | ✅ Auto-generated |
+| Write one tool function per ABI function | ✅ Auto-generated |
 | Map types (address → string, uint256 → string) | ✅ Handled |
 | Add transaction simulation | ✅ Built-in |
 | Handle events as resources | ✅ Included |
-| **~2-4 hours per contract** | **~10 seconds** |
 
 ---
 
 ## Use Cases
 
-- **AI Agent Builders** — Give your agent DeFi superpowers (swap, lend, vote)
-- **Wallet Developers** — Let Claude explain and execute transactions
-- **DAO Tooling** — AI-powered proposal creation, voting, treasury management
-- **DeFi Dashboards** — Natural language queries for on-chain data
-- **Vibecoders** — Ship faster with AI-generated blockchain tools
+- **AI Agent Builders**: Give your agent DeFi superpowers (swap, lend, vote)
+- **Wallet Developers**: Let Claude explain and execute transactions
+- **DAO Tooling**: AI-powered proposal creation, voting, treasury management
+- **DeFi Dashboards**: Natural language queries for on-chain data
+- **Vibecoders**: Ship faster with AI-generated blockchain tools
 
 ---
 
@@ -310,7 +319,7 @@ Any verified contract. Any local ABI. One command.
 
 ## 🛡️ Security Scanner
 
-Before you connect Claude to a contract, know what you're dealing with. The security scanner analyzes contracts for **50+ risk patterns**:
+Before you connect Claude to a contract, know what you're dealing with. The security scanner in the web builder runs **20 risk checks** (17 source-code patterns plus verification, proxy and missing-source checks):
 
 ```
 +------------------------------------------------------------------------------+
@@ -352,7 +361,7 @@ Before you connect Claude to a contract, know what you're dealing with. The secu
 - ✅ Ownership renounced
 - ✅ NatSpec documentation
 
-**Try it:** [mcp.ucai.tech](https://mcp.ucai.tech) — Enter any contract address and click "🛡️ Scan"
+**Try it:** [mcp.ucai.tech](https://mcp.ucai.tech): enter any contract address and click "🛡️ Scan". The scanner is part of the web builder, not the CLI.
 
 ---
 
@@ -422,11 +431,11 @@ When you point abi-to-mcp at a contract, it introspects every function and event
 | Contract has... | You get... | Claude can... |
 |-----------------|------------|---------------|
 | `balanceOf(address)` | Read tool | *"Check vitalik.eth's USDC balance"* |
-| `swap(path, amount)` | Write tool (simulated) | *"Swap 1 ETH for DAI"* — simulates first, shows you gas |
+| `swap(path, amount)` | Write tool (simulated) | *"Swap 1 ETH for DAI"*, simulates first, shows you gas |
 | `Transfer` event | Query tool | *"Show me the last 10 transfers over $1M"* |
 | Complex structs | Typed schemas | Handles tuples, arrays, nested data |
 
-**15-30 tools per contract**, fully typed, simulation-protected for writes.
+One tool per ABI function plus a few helpers, fully typed, with simulation on by default for writes. The Uniswap V2 router (24 functions) yields 28 tools; the ETH2 deposit contract yields 9.
 
 ## CLI Reference
 
@@ -449,6 +458,7 @@ abi-to-mcp generate <source> [options]
 - `--read-only`: Only generate read operations
 - `--no-events`: Exclude events as resources
 - `--no-simulate`: Disable simulation by default for writes
+- `-f, --force`: Overwrite the output directory if it exists
 
 ### `abi-to-mcp inspect`
 
@@ -465,6 +475,10 @@ Validate an ABI without generating.
 ```bash
 abi-to-mcp validate ./token-abi.json
 ```
+
+### `abi-to-mcp serve` and `abi-to-mcp networks`
+
+`abi-to-mcp serve [DIR] [-t stdio|http] [-p PORT]` runs a generated server (default directory `.`). `abi-to-mcp networks` lists the built-in network presets.
 
 ## Generated Server Structure
 
@@ -497,10 +511,10 @@ my-mcp-server/
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `RPC_URL` | Web3 RPC endpoint | Yes |
+| `RPC_URL` | Web3 RPC endpoint for the generated server (defaults to the network's public RPC) | No |
 | `CONTRACT_ADDRESS` | Override contract address | No |
 | `PRIVATE_KEY` | For write operations | For writes |
-| `ETHERSCAN_API_KEY` | For fetching from Etherscan | For Etherscan |
+| `ETHERSCAN_API_KEY` | Etherscan API V2 key, one key for every chain (free). Used when generating from an address | No (Sourcify is the keyless fallback) |
 
 ## Supported Networks
 
@@ -514,15 +528,19 @@ my-mcp-server/
 | `base` | Base | 8453 |
 | `bsc` | BNB Chain | 56 |
 | `avalanche` | Avalanche C-Chain | 43114 |
+| `fantom` | Fantom Opera | 250 |
+| `goerli` | Goerli Testnet (deprecated) | 5 |
+
+Etherscan API V2 does not cover every preset (it does not list `goerli` or `fantom`); for those the ABI comes from Sourcify.
 
 ---
 
 ## Security
 
-1. **Private keys** — Only loaded from environment variables, never from files or CLI
-2. **Simulation by default** — Write operations simulate first; set `simulate=False` to execute
-3. **Read-only mode** — Use `--read-only` to completely disable writes
-4. **Gas protection** — Configurable maximum gas price limits
+1. **Private keys**: Read from the `PRIVATE_KEY` environment variable (or a local `.env` file), never accepted as a CLI argument and never written into generated files
+2. **Simulation by default**: Write operations simulate first; set `simulate=False` to execute
+3. **Read-only mode**: Use `--read-only` to completely disable writes
+4. **Gas protection**: Configurable maximum gas price limits
 
 ---
 
@@ -533,7 +551,7 @@ git clone https://github.com/nirholas/UCAI.git
 cd UCAI
 
 make setup    # Install dependencies
-make test     # Run 876 tests (92% coverage)
+make test     # Run the test suite
 make lint     # Check code quality
 make docs     # Build documentation
 ```
@@ -572,24 +590,55 @@ Generate servers for each protocol, Claude handles the rest.
 
 ---
 
+## FAQ
+
+**What is UCAI?**
+A Python CLI (`abi-to-mcp`) that reads a contract ABI, from a local file or fetched by contract address, and writes a standalone Python MCP server project: one tool per ABI function, events as resources, write calls simulated by default. UCAI stands for Universal Contract AI Interface.
+
+**How do I install it?**
+`pip install abi-to-mcp` (Python 3.10 or newer). The package is on PyPI (version 0.1.0 at the time of writing). It is not published on npm.
+
+**Is it free? Does it need an API key?**
+The tool has no price and no account. Fetching an ABI by address uses Etherscan API V2 when `ETHERSCAN_API_KEY` is set (a free Etherscan key works for every supported chain) and otherwise falls back to Sourcify, which needs no key. A local ABI file needs neither. See [LICENSE](LICENSE): the code is all rights reserved, not open source.
+
+**Which chains are supported?**
+EVM chains. The CLI has presets for ten networks (`abi-to-mcp networks`): Ethereum, Sepolia, Goerli, Polygon, Arbitrum, Optimism, Base, BNB Chain, Avalanche and Fantom. It does not support Solana.
+
+**How do I use the generated server in Claude Desktop or Claude Code?**
+Run `pip install -r requirements.txt` in the generated folder, then add `python /path/to/server.py` (with `RPC_URL` in `env`) to `claude_desktop_config.json` as shown in the Quick Start, or run `claude mcp add my-contract -- python /path/to/server.py`.
+
+**Can the AI move my funds?**
+Only if you give the server a `PRIVATE_KEY`. Without one, write tools cannot sign. With one, write tools simulate first unless you generate with `--no-simulate`, and `--read-only` leaves the write tools out entirely. Use a dedicated low-balance wallet.
+
+**How is this different from writing an MCP server by hand?**
+UCAI does the repeated work: Solidity-to-JSON-Schema type mapping, tool and resource definitions, simulation wrapper, gas limits and config. You still choose which contracts to expose and whether to allow writes.
+
+**Does it support proxy contracts?**
+Yes for Etherscan lookups: it checks the EIP-1967 slot, `implementation()` and EIP-1167 minimal proxies and uses the implementation ABI.
+
+**What is the web builder?**
+[mcp.ucai.tech](https://mcp.ucai.tech) is a Next.js app in `web-v2/` that does the same job in the browser, plus a security scanner and plain-English contract explainer. It is separate from the CLI.
+
+---
+
 ## Roadmap
 
 We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 🔴 High Priority
-- **Integration tests for generated servers** — Validate MCP servers import correctly
+- **Integration tests for generated servers**: Validate MCP servers import correctly
 
 ### 🟡 Good First Issues
-- **More EVM chains** — Fantom, zkSync, Cronos, etc.
-- **More ABI sources** — Blockscout, 4byte.directory
-- **Example contracts** — Uniswap, Aave, Compound, OpenSea
+- **More EVM chains**: zkSync, Cronos, etc.
+- **More ABI sources**: Blockscout, 4byte.directory
+- **Example contracts**: Uniswap, Aave, Compound, OpenSea
 
 ### 🚀 Future
-- **UCAI for Solana** — Generate from Anchor IDL
-- **UCAI for REST APIs** — Generate from OpenAPI specs
-- **TypeScript output** — Generate servers in JS/TS
-- **Batch generation** — Multiple contracts at once
-- **Event subscriptions** — Real-time WebSocket streaming
+- **UCAI for Solana**: Generate from Anchor IDL
+- **UCAI for REST APIs**: Generate from OpenAPI specs
+- **TypeScript output**: Generate servers in JS/TS
+- **Batch generation**: Multiple contracts at once
+- **Event subscriptions**: Real-time WebSocket streaming
 
 ---
 
@@ -600,14 +649,14 @@ All rights reserved. See [LICENSE](LICENSE).
 ## Acknowledgments
 
 Built with:
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) — Official Model Context Protocol implementation
-- [web3.py](https://github.com/ethereum/web3.py) — Ethereum interaction
-- [Typer](https://typer.tiangolo.com/) — CLI framework
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), Official Model Context Protocol implementation
+- [web3.py](https://github.com/ethereum/web3.py), Ethereum interaction
+- [Typer](https://typer.tiangolo.com/), CLI framework
 
 ---
 
 <p align="center">
-  <strong>UCAI — The Universal Contract AI Interface</strong><br>
+  <strong>UCAI, The Universal Contract AI Interface</strong><br>
   <em>Let AI talk to any contract, on any chain.</em><br><br>
   <a href="https://github.com/nirholas/UCAI">⭐ Star on GitHub</a> •
   <a href="https://pypi.org/project/abi-to-mcp/">📦 Install from PyPI</a> •
@@ -616,18 +665,9 @@ Built with:
 
 ---
 
-## 🌐 Live HTTP Deployment
+## Hosted lookup endpoint (not the generator)
 
-**UCAI — ABI to MCP** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport — no local installation required.
-
-**Endpoint:**
-```
-https://modelcontextprotocol.name/mcp/ucai
-```
-
-### Connect from any MCP Client
-
-Add to your MCP client configuration (Claude Desktop, Cursor, SperaxOS, etc.):
+The [modelcontextprotocol.name](https://modelcontextprotocol.name) gateway hosts a small HTTP MCP endpoint listed under the UCAI name. It does **not** generate or serve contract-specific servers. It exposes five CoinGecko-backed lookup tools (`lookup_contract`, `get_token_by_contract`, `get_price`, `search_coins`, `get_coin_detail`) over [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http):
 
 ```json
 {
@@ -640,57 +680,17 @@ Add to your MCP client configuration (Claude Desktop, Cursor, SperaxOS, etc.):
 }
 ```
 
-### Available Tools (5)
-
-| Tool | Description |
-|------|-------------|
-| `lookup_contract` | Look up a smart contract |
-| `get_token_by_contract` | Token metadata by contract |
-| `get_price` | Get crypto prices |
-| `search_coins` | Search coins |
-| `get_coin_detail` | Coin details |
-
-### Example Requests
-
-**Look up a smart contract:**
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/ucai \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"lookup_contract","arguments":{"address":"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"}}}'
-```
-
-**Token metadata by contract:**
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/ucai \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_token_by_contract","arguments":{"address":"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"}}}'
-```
-
-**Get crypto prices:**
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/ucai \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"ids":"usd-coin","vs_currencies":"usd"}}}'
-```
-
-### List All Tools
-
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/ucai \
-  -H "Content-Type: application/json" \
+  -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-### Also Available On
-
-- **[SperaxOS](https://chat.sperax.io)** — Browse and install from the [MCP marketplace](https://chat.sperax.io/community/mcp)
-- **All 27 MCP servers** — See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
-
-> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway
+To get tools for a specific contract, generate a server with `abi-to-mcp generate` or the [web builder](https://mcp.ucai.tech). The endpoint is also listed in the [SperaxOS MCP marketplace](https://chat.sperax.io/community/mcp).
 
 ## Documentation
 
-Full documentation site: **https://ucai.tech**
+Documentation site: **https://ucai.tech**
 
 - [Getting started](docs/getting-started.md) covers install and first run.
 - [Examples](docs/examples.md) has copy-paste snippets.
