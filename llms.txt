@@ -15,7 +15,7 @@ ABIs come from a local file, Etherscan API V2 (needs a free `ETHERSCAN_API_KEY`)
 
 ## Tools
 
-- [Web builder](https://mcp.ucai.tech): generate a server in the browser, with a security scanner (20 checks), a plain-English contract explainer and six multi-contract templates
+- [Web builder](https://mcp.ucai.tech): generate a server in the browser, with a security scanner (29 checks), a plain-English contract explainer and six multi-contract templates
 - [PyPI package](https://pypi.org/project/abi-to-mcp/): the CLI
 - [MCP Registry entry](https://registry.modelcontextprotocol.io/?q=io.github.nirholas/abi-to-mcp): `io.github.nirholas/abi-to-mcp`
 

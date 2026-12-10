@@ -38,7 +38,7 @@ Environment variables: RPC_URL (optional, defaults to the network's public RPC),
 
 ## Web builder
 
-https://mcp.ucai.tech is a Next.js app (web-v2/ in the repository) that generates the same kind of server in the browser. It also has a security scanner with 20 risk checks, a plain-English contract explainer and six multi-contract Pro Templates. It is separate from the CLI.
+https://mcp.ucai.tech is a Next.js app (web-v2/ in the repository) that generates the same kind of server in the browser. It also has a security scanner with 29 risk checks, a plain-English contract explainer and six multi-contract Pro Templates. It is separate from the CLI.
 
 ## License
 

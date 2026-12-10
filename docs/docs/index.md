@@ -59,7 +59,7 @@ Don't want to install anything? Use the **[Web Builder](https://mcp.ucai.tech)**
 
     ---
 
-    Flag rug-pull and honeypot patterns (20 risk checks) before connecting your AI agent.
+    Flag rug-pull and honeypot patterns (29 risk checks) before connecting your AI agent.
 
     [:octicons-arrow-right-24: Learn more](concepts/security-scanner.md)
 

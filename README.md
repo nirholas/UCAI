@@ -66,7 +66,7 @@ abi-to-mcp generate 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D -o ./uniswap-serv
 ```
 
 **Features:**
-- 🛡️ **Security Scanner**: Flags rug-pull and honeypot patterns (20 risk checks) before you connect
+- 🛡️ **Security Scanner**: Flags rug-pull and honeypot patterns (29 risk checks) before you connect
 - 📖 **Contract Whisperer**: Explains contracts in plain English
 - ⚡ **Pro Templates**: Six pre-built multi-contract bundles (flash loans, arbitrage, yield, liquidations, Base, Arbitrum)
 - 🌙 **Dark/Light Mode**: Easy on the eyes
@@ -319,7 +319,7 @@ Any verified contract. Any local ABI. One command.
 
 ## 🛡️ Security Scanner
 
-Before you connect Claude to a contract, know what you're dealing with. The security scanner in the web builder runs **20 risk checks** (17 source-code patterns plus verification, proxy and missing-source checks):
+Before you connect Claude to a contract, know what you're dealing with. The security scanner in the web builder runs **29 risk checks** (17 source-code patterns, 3 structural checks such as "not verified" and "no source", and 9 ABI function-name checks):
 
 ```
 +------------------------------------------------------------------------------+

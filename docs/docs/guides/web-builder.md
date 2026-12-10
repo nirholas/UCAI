@@ -11,7 +11,7 @@ description: Generate MCP servers in your browser, no installation required
 
 ### 🛡️ Security Scanner
 
-Before creating an MCP server, the security scanner runs **20 risk checks** on the contract:
+Before creating an MCP server, the security scanner runs **29 risk checks** on the contract:
 
 - **Critical risks:** `selfdestruct`, arbitrary `delegatecall`, `tx.origin` auth
 - **High risks:** Hidden mint functions, pause/freeze, blacklists, adjustable fees

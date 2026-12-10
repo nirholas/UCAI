@@ -5,7 +5,7 @@ description: Detect smart contract risks before connecting your AI agent
 
 # Security Scanner
 
-The UCAI Security Scanner runs **20 risk checks** on smart contracts before you create an MCP server. It helps you avoid connecting Claude to malicious or risky contracts.
+The UCAI Security Scanner runs **29 risk checks** on smart contracts before you create an MCP server. It helps you avoid connecting Claude to malicious or risky contracts.
 
 ## Overview
 
