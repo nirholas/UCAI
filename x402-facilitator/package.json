@@ -14,22 +14,22 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
+    "@hono/node-server": "^2.1.13",
     "@hono/zod-validator": "^0.9.1",
     "hono": "^4.13.16",
     "ioredis": "^5.11.1",
     "lru-cache": "^11.6.0",
-    "viem": "^2.58.13",
+    "viem": "^2.58.14",
     "zod": "^4.6.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
     "@types/node": "^26.6.12",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "tsup": "^9.0.0",
-    "tsx": "^4.19.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12"
   },
   "engines": {
