@@ -16,7 +16,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.13",
     "@hono/zod-validator": "^0.9.1",
-    "hono": "^4.13.16",
+    "hono": "^5.0.3",
     "ioredis": "^5.11.1",
     "lru-cache": "^11.6.0",
     "viem": "^2.58.14",
